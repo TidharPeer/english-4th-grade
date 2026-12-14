@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" font-family="Arial" fill="#182e49">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#75cee7"/><stop offset="1" stop-color="#fff1c2"/></linearGradient>
+<g id="cloud" fill="#fffdf4"><ellipse rx="118" ry="30"/><circle cx="-40" cy="-25" r="39"/><circle cx="29" cy="-32" r="54"/></g>
+<g id="bag" stroke="#192f48" stroke-width="6"><rect x="-22" y="-64" width="44" height="40" rx="17" fill="none"/><rect x="-58" y="-46" width="116" height="110" rx="30"/><rect x="-42" y="7" width="84" height="42" rx="12" fill="#fff" fill-opacity=".32"/><path d="M-40 22H40"/></g>
+</defs>
+<rect width="960" height="600" rx="32" fill="url(#sky)"/>
+<use href="#cloud" x="70" y="245"/><use href="#cloud" x="860" y="183"/>
+<path d="M0 380Q180 240 410 370T960 320V580H0" fill="#599e94"/>
+<rect x="36" y="28" width="888" height="62" rx="31" fill="#172e49"/>
+<g fill="white" font-weight="bold" font-size="22"><text x="64" y="67">SKY POST</text><text x="890" y="67" text-anchor="end">המשימה הראשונה</text></g>
+<g transform="translate(186 216)" stroke="#182e49" stroke-width="5">
+<path d="M-36 54l-18 20m75-20 12 20"/><path fill="#ffb547" d="M-76 24Q-108-99 8-85Q82-82 73-2L105 14L66 28Q33 98-76 50L-112 7Z"/>
+<circle cx="32" cy="-28" r="24" fill="white"/><circle cx="39" cy="-29" r="7"/>
+<path d="M-81-28Q-67-117 15-92L76-66Z" fill="#284d83"/>
+<path d="M-74 1Q10-20-20 33Q-46 58-74 1" fill="#ed7953"/>
+</g>
+<path fill="#fffdf5" d="M324 132Q324 116 346 116H818Q844 116 844 142V252Q844 278 818 278H346Q324 278 324 252V220L295 205L324 190Z"/>
+<text x="369" y="183" font-size="42" font-weight="bold">Find the <tspan fill="#1259b0" text-decoration="underline">blue bag</tspan>.</text>
+<rect x="366" y="207" width="150" height="49" rx="24" fill="#daebff"/><rect x="532" y="207" width="150" height="49" rx="24" fill="#ffe5a0"/>
+<g font-size="22" font-weight="bold" text-anchor="middle"><text x="441" y="239">לשמיעה</text><text x="607" y="239">תרגום</text></g>
+<rect y="426" width="960" height="174" rx="25" fill="#aa6147"/><rect y="406" width="960" height="55" rx="20" fill="#edac6f"/>
+<use href="#bag" x="210" y="370" fill="#ff8266"/><use href="#bag" x="480" y="370" fill="#3789ed"/>
+<g transform="translate(750 382) rotate(-10)" stroke="#182e49" stroke-width="6"><rect x="-60" y="-47" width="120" height="96" rx="9" fill="white"/><rect x="-60" y="-64" width="120" height="98" rx="9" fill="#3789ed"/><path d="M-40-62V34"/><path d="M-16-31H38" stroke="white"/></g>
+<rect x="144" y="493" width="672" height="77" rx="25" fill="#fffdf5"/>
+<text x="480" y="542" text-anchor="middle" font-size="26" font-weight="bold">אפשר לגעת במילה כדי לגלות מה הפירוש שלה</text>
+</svg>

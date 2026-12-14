@@ -1,0 +1,23 @@
+#sea{height:100dvh;position:relative;overflow:hidden;background:#008cc4 url(REEF) center/cover;direction:ltr;touch-action:none;user-select:none}
+#sea .hud{top:10px}
+#sea #call{top:10px}
+#sea #call small{font-size:14px}
+#sea #call button{font-size:clamp(20px,3vw,32px)}
+#sea #notice{top:auto;bottom:10%;font-size:clamp(17px,3vw,29px)}
+.fish{position:absolute;width:clamp(123px,19vw,250px);aspect-ratio:2.2;transform:translate(-50%,-50%);display:grid;place-items:center;pointer-events:none}
+.fish svg{position:absolute;width:100%;filter:drop-shadow(0 7px 4px #001a563a)}
+.fish b{z-index:1;position:relative;font-size:clamp(15px,1.7vw,23px);padding:4px 10px;background:#fffdea;border-radius:16px;box-shadow:0 3px 0 #0002;direction:rtl;top:22%;white-space:nowrap}
+#net{position:absolute;pointer-events:none;border:5px solid #ffdb55;width:78px;height:62px;border-radius:50%;transform:translate(-50%,-50%);background:repeating-linear-gradient(45deg,#fff7 0 2px,transparent 2px 9px),repeating-linear-gradient(-45deg,#fff7 0 2px,transparent 2px 9px);box-shadow:0 3px 0 #a96325;z-index:5}
+#net:before{content:'';position:absolute;bottom:100%;height:100vh;width:3px;background:white;left:50%}
+#sea #cover{background:#05285566}
+#sea #audioMsg{position:absolute;bottom:5px;color:white}
+.bubble{position:absolute;bottom:-30px;border-radius:50%;border:1px solid #fffa;box-shadow:inset 2px 3px #fff9;animation:rise 6s linear infinite;pointer-events:none}
+@keyframes rise{to{translate:18px -110vh}}
+#aim{position:absolute;border:3px dashed white;width:78px;height:60px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}
+#games{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+#games button{font-size:clamp(19px,1.9vw,31px);padding:.55em 1.05em;position:static}
+#games #dive{background:linear-gradient(#73f4fc,#15afd8);box-shadow:0 7px #075899;color:#00365b}
+@media(max-width:700px){#games{position:absolute;bottom:14vh;width:100%;gap:7px}#games button{font-size:17px;padding:10px}#sea #call{top:67px}}
+@media(max-height:500px){#sea #call{top:4px}#sea #call small{display:none}#sea #notice{bottom:1%;left:0;max-width:46%}.fish{width:118px}#sea #route{left:75%}}
+
+#sea #audioMsg:not(:empty){top:23%;bottom:auto;left:50%;transform:translateX(-50%);background:#07375ca6;padding:3px 9px;border-radius:14px;font-size:12px;width:max-content;max-width:90%;direction:rtl;pointer-events:none}

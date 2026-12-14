@@ -1,0 +1,64 @@
+:root{--sky:url(SCENE)}body{background:#65cdf7 var(--sky) center/cover fixed;overflow-x:hidden}
+body.lobby{background-image:url(POSTER)}
+body.flying{background:#9cdeff;overflow:hidden}
+.flying header,.lobby header{display:none}
+.flying main,.lobby main{width:100%;margin:0}
+#title{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;width:47%;margin-right:auto;padding:70px 0 96px}
+#title h1{font:1000 clamp(68px,9.7vw,165px)/.79 'Arial Black',Arial;letter-spacing:-.085em;text-align:center;transform:rotate(-7deg);color:white;-webkit-text-stroke:.075em #113c79;paint-order:stroke fill;text-shadow:0 .07em #133571,0 .1em #102c5d,0 .13em 0 #18457655;margin:0 0 .26em}
+#title h1 span{color:#ffdc3b}
+.ribbon{background:#e74345;color:#fff;font-weight:900;letter-spacing:3px;font-size:clamp(15px,1.6vw,28px);padding:.35em 1.6em;transform:rotate(-5deg);border:3px solid #ffe8bd;box-shadow:0 5px #98243c;border-radius:10px;margin-bottom:5vh}
+#launch,.launch{background:linear-gradient(#fff781 2%,#ffda37 14%,#ffad13);border:4px solid white;box-shadow:0 7px #c76613,0 12px #68363544,inset 0 -5px #fd921a;color:#683205;font-size:clamp(22px,2.2vw,36px);padding:.48em 1.7em;border-radius:42px;font-weight:900}
+#launch:hover{transform:scale(1.06)}
+.dock,.topbar{position:absolute;display:flex;gap:12px;align-items:center;left:4%;right:4%;top:22px;justify-content:space-between}
+.dock{top:auto;bottom:24px;justify-content:center}
+.dock button,.topbar button,.hud button,.badge{background:linear-gradient(#fff,#edf8ff);box-shadow:0 4px #2264a4,0 6px 12px #143e7030;border-radius:30px;padding:10px 20px;font-weight:900;border:2px solid white}
+.badge{color:white;background:#144585;direction:ltr}
+#world{height:100dvh;overflow:hidden;position:relative;touch-action:none;user-select:none;direction:ltr;isolation:isolate}
+.pan{position:absolute;inset:0 auto 0 0;width:max(100vw,160vh);background:var(--sky) center/100% 100%;z-index:-1}
+#pilot{position:absolute;width:clamp(76px,12vw,180px);aspect-ratio:1;background:url(SPRITE) center/contain no-repeat;z-index:4;filter:drop-shadow(0 7px 6px #12446744);pointer-events:none}
+.hud{position:absolute;inset:14px 2% auto;display:flex;align-items:center;justify-content:space-between;z-index:8;pointer-events:none}
+.hud button{pointer-events:auto;padding:8px 15px}
+#call{position:absolute;top:12px;left:50%;transform:translateX(-50%);text-align:center;width:max-content;max-width:58%;z-index:9}
+#call button{background:#10386a;color:white;border:3px solid white;border-radius:32px;padding:7px 24px;font-size:clamp(20px,3vw,40px)}
+#call small{display:block;font-size:15px;color:#ffde60}
+#route{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);color:white;background:#123767e0;padding:8px 16px;border-radius:28px;white-space:nowrap;direction:rtl;z-index:6}
+.obj,.dust{position:absolute;top:0;left:0;will-change:transform;pointer-events:none}
+.star{font-size:clamp(28px,4vw,56px);color:#ffe23c;-webkit-text-stroke:2px #f59704;filter:drop-shadow(0 2px 0 white);text-shadow:0 0 16px #fff394}
+.storm{font-size:clamp(42px,6vw,88px);filter:drop-shadow(0 4px 4px #20236766)}
+.gate{background:linear-gradient(150deg,#ff9857,#df4035);padding:7px 12px 10px;min-width:clamp(106px,16vw,240px);border:3px solid #fffad7;border-radius:18px;text-align:center;box-shadow:0 5px #9b4031,0 10px 12px #19457b40}
+.gate b{display:block;background:#fffbe2;border-radius:9px;color:#452d27;direction:rtl;font-size:clamp(17px,2.2vw,31px);padding:6px}
+.gate:before{content:'✉';color:#fff;font-size:24px}
+.gate.aim{outline:5px solid #fff275;box-shadow:0 0 28px #ffec38}
+.dust{z-index:5;font-size:22px;color:#ffdb34;text-shadow:0 2px #e67e11;animation:burst .7s forwards}
+@keyframes burst{to{translate:var(--x) var(--y);opacity:0;rotate:180deg}}
+#notice{position:absolute;top:17%;width:100%;text-align:center;z-index:7;direction:rtl;pointer-events:none;color:white;font-size:clamp(20px,3vw,38px);text-shadow:0 2px 4px #063169,1px -1px 3px #063169}
+#cover{position:absolute;inset:0;display:grid;place-items:center;background:#16458360;z-index:12;direction:rtl}
+#cover section{max-width:min(92%,490px);max-height:96dvh;overflow:auto;margin:auto}
+#cover .launch{margin:8px}
+#world.boost{box-shadow:inset 0 0 80px #fff377}
+@media(max-width:700px){
+body.lobby{background-position:69% center}
+#title{width:100%;justify-content:flex-start;padding:85px 0 0}
+#title h1{font-size:clamp(56px,10vh,82px);line-height:.9}
+#title h1 br{display:none}
+.ribbon{margin-top:-5px}
+#launch{position:absolute;bottom:114px}
+.dock,.topbar{gap:6px;left:2%;right:2%}
+.dock button,.topbar button,.badge,.hud button{padding:8px 11px;font-size:15px}
+#call{top:74px;max-width:90%}
+#call button{padding:6px 18px}
+#notice{top:21%}
+.gate{padding:3px 6px 6px}
+.gate:before{font-size:18px}
+#route{font-size:14px}
+}
+@media(max-height:520px){#title{padding:50px 0 70px}#title h1{font-size:58px}.ribbon{font-size:12px;margin-bottom:14px}.dock{bottom:10px}.topbar{top:8px}.gate:before{display:none}#call{top:4px}#notice{top:22%}#pilot{width:78px}}
+@media(max-width:700px) and (orientation:portrait){body.lobby{background-position:57% center}#title{justify-content:end;padding-bottom:25vh}#title h1{font-size:18vw}.ribbon{margin-bottom:2vh}#launch{bottom:14vh}}
+#world #audioMsg{position:absolute;bottom:62px;left:50%;transform:translateX(-50%);direction:rtl;color:#fff;background:#133664cf;border-radius:24px;text-align:center;z-index:5;width:max-content;max-width:94%;pointer-events:none}
+#world #audioMsg:not(:empty){padding:5px 12px}
+#pilot:before{content:"";position:absolute;right:86%;width:60vw;height:15%;top:61%;background:linear-gradient(transparent,#fff9,transparent);mask-image:linear-gradient(90deg,transparent,#000);border-radius:50%;z-index:-1}
+.boost #pilot:before{background:linear-gradient(#ff6666,#fff140,#6dffd2,#55bdff);height:23%}
+#pilot:after{content:"✦  ✧  ✦";position:absolute;color:#fffbd2;width:120%;top:54%;right:90%;text-align:right;text-shadow:0 0 8px orange;animation:bob 1.3s infinite}
+#world .pan{background-image:var(--sky)}
+#route{max-width:98%}
+@media(max-height:510px){#world #audioMsg{display:none}#route{bottom:2px;padding:3px 12px;font-size:13px}}

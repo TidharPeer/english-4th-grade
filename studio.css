@@ -1,0 +1,97 @@
+.art{display:inline-block;background-size:400% 400%;background-repeat:no-repeat;aspect-ratio:1;width:100%;pointer-events:none;vertical-align:middle}
+.glint{position:fixed;z-index:25;width:14px;height:14px;clip-path:polygon(50% 0,65% 35%,100% 50%,65% 65%,50% 100%,35% 65%,0 50%,35% 35%);pointer-events:none}
+#arena{padding:10px;gap:8px}
+#arena .bar{z-index:2}
+#arena .bar button,.steer button,.mode2 .row button:not(.gold){background:linear-gradient(white,#dfedff);border:2px solid white;box-shadow:0 4px #165488}
+#arena .ticket{font-weight:900;border:3px solid #fff;padding:8px 24px}
+#arena #stage{gap:12px}
+#arena:has(#cover:not([hidden])) *{animation-play-state:paused!important}
+#arena .caption{box-shadow:0 4px #17335066;background:#092f64e8;font-weight:bold}
+#arena #audioMsg:not(:empty){position:static;font-size:12px;border-radius:12px;padding:3px 8px}
+#arena.mode0:before{height:100%;width:100%;background-size:200% 200%}
+#track{position:relative;width:min(100%,630px);height:clamp(240px,56dvh,680px);direction:ltr;touch-action:none}
+#asphalt{position:absolute;inset:0;width:100%;height:100%;mask-image:linear-gradient(transparent,#000 11%,black 97%,transparent)}
+#track #kart{display:grid;place-items:center;width:28%;height:28%;bottom:1%;z-index:3}
+#kart .art{filter:drop-shadow(0 8px 5px #00102b6b)}
+#track #traffic{left:50%;translate:-50% -50%;justify-content:space-around;pointer-events:none;z-index:4}
+#traffic .laneItem{width:21%;max-width:114px;filter:drop-shadow(0 5px 4px #0005)}
+#traffic .sign{background:linear-gradient(#2354a0,#183676);color:white;padding:10px 1px;border:3px solid white;box-shadow:0 4px #173877}
+.rival{width:13%;position:absolute;translate:-50% -50%;pointer-events:none;filter:drop-shadow(0 4px 4px #17387788)}
+#arena.mode1:before{background-position:100% 0}
+.pirate{display:flex;align-items:center;background:#542812;color:#fff4bf;border:3px solid #ffc057;box-shadow:0 5px #492504;border-radius:30px;font-size:22px;padding:2px 18px;gap:6px}
+.pirate .art{width:70px;margin:-12px 0}
+.dig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:6px}
+.dig button{position:relative;min-height:0;height:clamp(78px,15vh,145px);background:none;box-shadow:none;display:grid;place-items:center;padding:0}
+.dig .art{position:absolute;width:auto;height:100%;filter:drop-shadow(0 6px 5px #39240566)}
+.dig .covered:hover .art{rotate:-6deg;scale:1.08}
+.dig .exposed .art{animation:openBox .35s ease-out}
+.dig .found .art{filter:drop-shadow(0 0 10px #70ffc1)}
+.dig button span:not(.art){position:absolute;bottom:4%;background:#fffbde;color:#633000;padding:6px 12px;box-shadow:0 4px #9c5319;border-radius:18px;border:2px solid #ffcc50;font-size:clamp(16px,2.6vh,22px);max-width:100%}
+.dig button.found span:not(.art){background:#d2ffae;color:#146240;border-color:#33aa75}
+@keyframes openBox{0%{scale:.7;rotate:-8deg}65%{scale:1.1;rotate:4deg}}
+.orderLine{display:flex;align-items:center;justify-content:center;width:100%;gap:8px;direction:ltr}
+.orderLine .guest{width:min(27vw,19dvh,160px);flex-shrink:0;animation:floaty 2s ease-in-out infinite}
+#arena .orderLine .ticket{font-size:clamp(17px,2.6vh,26px);padding:14px;color:#602c18;background:#fff8dc;border:3px solid #e98936;box-shadow:0 4px #924214}
+#stage #pizza{position:relative;width:min(54vw,28dvh,245px);height:auto;aspect-ratio:1;background:none;border:none;box-shadow:none;filter:drop-shadow(0 10px 6px #49231488)}
+#pizza .slice{position:absolute;width:32%;animation:toss .28s ease-out}
+.t1{left:18%;top:25%}.t2{left:50%;top:25%}.t3{left:34%;top:53%}
+@keyframes toss{from{translate:0 100px;rotate:-60deg;scale:.4}}
+.trays{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:100%;padding:9px;background:linear-gradient(#ae5925,#764222);box-shadow:0 6px #472517;border:3px solid #ffc07a;border-radius:24px}
+.trays button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:#fff4cf;padding:5px 1px;border-radius:14px;box-shadow:0 4px #5d392c;font-size:clamp(14px,2.2vw,20px)}
+.trays .art{width:min(100%,10vh,88px)}
+#arena.mode3:before{width:100%;height:100%;background:var(--grove) center/cover}
+#arena.mode3:after{background:linear-gradient(#16002e44,transparent 60%,#1e0747aa)}
+#wyrm{display:block;width:min(74vw,37dvh,380px);filter:drop-shadow(0 6px 13px #62ffdb55);animation:floaty 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes floaty{50%{transform:translateY(-7px)}}
+#wyrm.shine .art{animation:swoop .5s}
+@keyframes swoop{50%{scale:1.12;filter:brightness(1.22)}}
+.comet{position:fixed;z-index:4;width:72px;translate:-50% -50%;filter:drop-shadow(0 0 16px cyan);pointer-events:none}
+#arena .spellbar{background:#1e0f41ed;border:2px solid #b688ff;box-shadow:0 5px #260a49}
+#arena #magic{gap:10px}
+#arena #magic .launch{background:linear-gradient(#bb63ff,#6737ca);border-color:#ffd7fe;box-shadow:0 5px #401682;color:white}
+#magic b{position:relative;z-index:1}
+#magic #rune{background:#ffb40045}
+#sea .fish .art{position:absolute;height:176%;width:auto;filter:drop-shadow(0 6px 4px #00376755)}
+#sea .fish b{top:55%;padding:4px 12px}
+#sea #net .art{width:72px;translate:0 -10px}
+#world .star,#world .storm{font-size:initial;text-shadow:none;line-height:0}
+#world .star .art{width:clamp(30px,4.2vw,60px)}
+#world .storm .art{width:clamp(55px,8vw,110px)}
+#world .gate{background:linear-gradient(45deg,#e23f2f,#ff9949);box-shadow:0 5px #9e3518,0 9px 10px #08234944}
+#world .gate.aim{box-shadow:0 0 26px #ffe033}
+.thumb{position:relative;overflow:hidden}
+.thumb .art,.thumb .coverPip{position:absolute;display:block;left:12%;bottom:2%;width:76%;filter:drop-shadow(0 7px 4px #00235766);transition:transform .2s}
+.thumb .coverPip{height:90%;background:var(--sprite) center/contain no-repeat}
+.arcgrid button:hover .thumb>*{transform:translateY(-6%)}
+@media(max-width:560px){#arena.mode0:before{width:145%;left:50%}.dig button{height:14dvh}.trays{padding:6px;gap:5px}.mode2 .row button{font-size:16px;padding:9px 12px}}
+@media(max-height:650px){#arena #stage{gap:7px}.dig{grid-template-columns:repeat(4,1fr)}.dig button{height:21vh}.dig button span:not(.art){font-size:14px;padding:3px}.orderLine .guest{width:14vh}#stage #pizza{width:21vh}#track{height:44vh;min-height:145px}#wyrm{width:24vh}#arena .bar button,#arena .ticket,#arena .caption{padding:5px 12px;min-height:35px}#arena #magic{gap:4px}#arena .launch{padding:5px 14px}}
+@media(prefers-reduced-motion:reduce){.art,.guest,#wyrm,.glint{animation:none!important}}
+#sea .fish .art{clip-path:inset(0 0 12% 0)}
+#world .storm .art{clip-path:inset(0 0 5% 0)}
+#track #kart{width:min(28%,17dvh);bottom:3%}
+#kart:after{content:'';position:absolute;top:86%;height:20%;width:58%;background:linear-gradient(90deg,#ffd264,transparent 18% 82%,#ffd264);filter:blur(5px);opacity:.64}
+#arena .icon>.art{width:126px}
+.trays button{touch-action:none}
+.dragFood{position:fixed;translate:-50% -50%;z-index:7;width:84px;filter:drop-shadow(0 5px 5px #0006)}
+#stage #pizza.target{filter:drop-shadow(0 0 13px white) drop-shadow(0 0 18px #ffcb31)}
+#arena .trays button:active{transform:translateY(-4px)}
+#arena #stage .orderLine .ticket{max-width:69%;overflow-wrap:anywhere}
+#world .gate{pointer-events:none}
+#arena #magic .caption{background:#130a38d9}
+#arena #magic #rune{background:#ffcf492f}
+@media(max-height:510px) and (orientation:landscape){
+ #arena{gap:4px;padding:4px}
+ #arena #stage{gap:4px}
+ #arena #audioMsg:not(:empty){display:none}
+ #arena #stage.dragon{flex-direction:row;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr}
+ #wyrm{grid-column:1;grid-row:1/3;width:36vh;justify-self:center}
+ #magic{grid-column:2}
+ #arena #stage .ticket{font-size:17px;padding:4px 10px}
+ #arena .trays{padding:4px}
+ .mode2 #stage .row button{padding:4px 10px;min-height:38px}
+ #arena.mode0 #stage{display:grid;grid-template-columns:25% 72%;grid-template-rows:auto auto}
+ #track{grid-column:2;grid-row:1/3;height:61dvh}
+ .steer{grid-column:1}
+ #arena .steer button{padding:4px}
+}
+

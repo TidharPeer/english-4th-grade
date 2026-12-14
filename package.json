@@ -1,0 +1,11 @@
+{
+  "name": "sky-post",
+  "private": true,
+  "scripts": {
+    "start": "node serve.cjs",
+    "build": "node build.cjs --web"
+  },
+  "devDependencies": {
+    "sharp": "0.35.5"
+  }
+}

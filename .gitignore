@@ -1,0 +1,15 @@
+/EnglishJet2Book/
+/tmp/
+/SkyPost.html
+*.zip
+*.log
+*.pdf
+*.jpg
+*.jpeg
+*.heic
+SkyPost-*.json
+node_modules/
+.env*
+.vercel/
+.DS_Store
+Thumbs.db

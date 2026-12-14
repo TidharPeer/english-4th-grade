@@ -1,0 +1,34 @@
+#journey{display:grid;grid-template-columns:1fr minmax(320px,34%);gap:20px;direction:ltr;align-items:center;margin-bottom:24px}
+#journey aside{direction:rtl;text-align:center;padding:18px;background:#fffaf0;border-radius:30px;border:4px solid white;box-shadow:0 7px #13467550}
+#journey h3{margin:15px 0 7px;font-size:19px}
+#journey button{font-size:16px;padding:9px}
+#journey .between{margin:0}
+#islands{background:var(--islands) center/cover;aspect-ratio:1;border-radius:32px;position:relative;border:5px solid white;box-shadow:0 9px #13467588}
+#islands .isle{position:absolute;transform:translate(-50%,-50%);padding:0;display:flex;align-items:center;flex-direction:column;gap:2px;background:none;box-shadow:none}
+.isle b{display:grid;place-items:center;width:clamp(36px,5vw,60px);aspect-ratio:1;color:#793616;font-size:clamp(20px,3vw,32px);background:linear-gradient(#fff080,#ffad13);border-radius:50%;border:3px solid white;box-shadow:0 4px #a34b19,0 7px 10px #24356366}
+.isle span{background:#13386a;color:#fff;padding:4px 10px;white-space:nowrap;border-radius:20px;box-shadow:0 2px 0 #051d45}
+.isle.cleared b{background:#07a678;color:white;box-shadow:0 4px #115640}
+.cleared span:after{content:' ✓';color:#baff5f}
+#islands .secret{position:absolute;top:31%;left:50%;transform:translate(-50%,-50%);font-size:30px;color:#ffec60;background:transparent;text-shadow:0 0 8px white;box-shadow:none}
+.portrait{display:inline-block;flex-shrink:0;aspect-ratio:1;width:54px;border-radius:50%;background-size:200% 200%;box-shadow:0 3px 6px #163d6044;border:3px solid white}
+.portrait.large{display:block;width:clamp(108px,23vh,198px);margin:5px auto 15px;animation:bob 5s infinite}
+.petCard,.guardians,.dailyButtons,.quest,.guardians button,.chest{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.petCard{width:100%;background:#164275;color:white;font-size:20px!important}
+.petCard small{display:block;color:#ffe67b;font-size:15px}
+.guardians button,.dailyButtons button{flex:1;justify-content:center}
+.guardians,.dailyButtons{margin:10px 0 16px}
+.quest{font-size:16px;margin:8px 0}
+.quest b{color:#0e7584}
+progress{width:100%;accent-color:#18ab87;display:block;margin:10px auto 14px}
+.xpStrip{display:grid;gap:9px;justify-items:center;margin:10px 0 15px}
+.xpStrip p{margin:0}
+.swatch{border:4px solid white}
+.ring1{border-color:#ffbe18}.ring2{border-color:#00dbfa}.ring3{border-color:#ff639d}.ring4{border-color:#a579ff}.ring5{border-color:#52cc73}.ring6{border-color:#ff7436}
+#letters{margin-top:12px}
+#letters button{background:#ffe17a;min-width:38px;padding:6px}
+#letters button:disabled{opacity:.45}
+#learnLinks{position:absolute;right:4%;bottom:24px;background:#133e79;color:white;border:3px solid white;box-shadow:0 4px #062451}
+@media(max-width:950px){#journey{display:block;max-width:620px;margin:auto}#journey aside{margin:15px 0}#learnLinks{bottom:88px;right:2%}}
+@media(max-width:700px){#learnLinks{top:76px;bottom:auto;font-size:16px;padding:6px 12px}#islands .isle span{font-size:13px}#journey aside{padding:11px}}
+@media(max-height:510px){#learnLinks{top:60px;bottom:auto}}
+#learnLinks{z-index:3}

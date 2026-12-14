@@ -1,0 +1,20 @@
+.album{text-align:center}.album h2{margin:0}
+.vocabArt{display:block;margin:6px auto;width:min(145px,33vw);aspect-ratio:1;background-size:400% 400%;border-radius:20%;background-color:white;box-shadow:0 0 0 5px white;clip-path:inset(2% round 12%)}
+.shelf,.learnSix{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:14px;margin:16px 0}
+.learnSix{grid-template-columns:repeat(3,1fr)}
+.card,.learnSix button{background:white;padding:8px;display:grid;gap:3px;justify-items:center;border-bottom:5px solid var(--tone);font-size:17px}
+.shelf .vocabArt,.learnSix .vocabArt{width:min(95%,110px)}
+.card small{border-radius:13px;padding:4px 12px;margin:3px;background:var(--tone);color:white}
+.r0{--tone:#566979}.r1{--tone:#aa4330}.r2{--tone:#936113}.r3{--tone:#167652}.r4{--tone:#6444ba}.r4.card{box-shadow:0 0 0 3px #dbccff,0 5px 14px #8f5cff38}
+.filters{margin:24px 0 14px}
+.filters button{font-size:15px;padding:7px 14px;color:var(--tone,#174994);border:2px solid}
+.filters [aria-pressed=true],.dailyLink,.listenBtn{background:#134788;color:white}
+.listenBtn{font-size:24px;margin-bottom:14px}
+#built{background:white;min-height:62px;padding:13px;border-radius:15px;border:2px dashed #78a2c5;font-size:24px}
+.pieces{margin:20px 0}.pieces button{background:#ffdd73;font-size:21px}.pieces button:disabled{opacity:.35}
+#learnLinks{display:flex;flex-direction:column;gap:6px;align-items:center;background:transparent;border:0;box-shadow:none;padding:0}
+#learnLinks button{background:#133e79;color:white;border:3px solid white;box-shadow:0 4px #062451}
+#learnLinks .dailyLink{background:#5b309f}
+#journey .dailyLink{width:100%;margin-top:12px}
+@media(max-width:700px){.learnSix{gap:7px}.learnSix button{font-size:14px;padding:4px}.shelf{grid-template-columns:repeat(2,1fr);gap:10px}.card{font-size:15px}.filters button{font-size:14px;padding:5px 8px}.album h2{font-size:19px}#learnLinks{left:2%;right:2%;flex-direction:row;justify-content:space-between;pointer-events:none}#learnLinks button{pointer-events:auto;font-size:14px;padding:6px 9px;min-height:40px}}
+@media(max-height:520px) and (orientation:landscape){#learnLinks{left:auto;flex-direction:column}}
