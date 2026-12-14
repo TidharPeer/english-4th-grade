@@ -3,7 +3,7 @@ function home(){pendingGame=null;
  document.body.className=''
  render(`<div id="title"><h1>Sky<br> <span>Post</span></h1><div class="ribbon" dir="ltr">${world.name.toUpperCase()}</div><div id="games"><button id="launch" onclick="takeoff()">יוצאים לטיסה ◀</button><button class="launch" id="dive" onclick="dive()">לגונת המילים</button></div></div>
  <div class="topbar"><button id="universe" onclick="selectWorld()">עולמות · יחידה ${unit}</button><button class="who" onclick="players()">${player?player.avatar+' '+esc(player.name):'👤 בחירת שחקן'}</button><span class="badge">★ ${player?.stars||0}</span></div>
- <div id="learnLinks"><button id="mapLaunch" onclick="journey()">✦ מפת ההרפתקה</button>${mobileButton}<button class="dailyLink" onclick="daily()">המסע היומי שלי</button></div><div class="dock"><button onclick="arcade()">🎮 כל המשחקים</button><button onclick="shop()">🛍️ חנות</button><button onclick="book()">📖 מילים</button></div>`)
+ <div id="learnLinks"><button id="mapLaunch" onclick="journey()">✦ מפת ההרפתקה</button><button class="dailyLink" onclick="daily()">המסע היומי שלי</button>${mobileButton}${parentsButton}</div><div class="dock"><button onclick="arcade()">🎮 כל המשחקים</button><button onclick="shop()">🛍️ חנות</button><button onclick="book()">📖 מילים</button></div>`)
  document.body.className='lobby'
 }
 function practice(){if(!player)return players();practiceMap()}

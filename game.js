@@ -33,7 +33,7 @@ function render(body){if(rush){cancelAnimationFrame(rush.raf);rush=null;} if(arc
 const panel=body=>render('<section class="panel focus">'+body+'</section>')
 const back='<button class="pale" onclick="home()">מסך הבית</button>'
 function players(){
- panel('<div class="between"><strong>מי משחק עכשיו?</strong>'+back+'</div>'+mobileButton+profiles().map(id=>{
+ panel('<div class="between"><strong>מי משחק עכשיו?</strong>'+back+'</div><div class="row">'+mobileButton+parentsButton+'</div>'+profiles().map(id=>{
  let p=read(id);return '<button class="wide pale" onclick="selectPlayer(\''+id+'\')">'+p.avatar+' '+esc(p.name)+'<small dir="ltr">⭐ '+p.done.length+' / 18</small></button>'
  }).join('')+'<h3>שחקן חדש</h3><form onsubmit="create(event)"><input id="nickname" maxlength="12" placeholder="כינוי בלבד" aria-label="כינוי" required><p></p><div class="row">'+symbols.map((a,i)=>'<label><input style="min-height:auto" type="radio" name="avatar" value="'+i+'" '+(i===profiles().length%8?'checked':'')+'>'+a+'</label>').join('')+'</div><p></p><button class="gold">יוצאים לדרך</button></form><p class="quiet" style="margin-top:24px">ההתקדמות נשמרת בדפדפן הזה בלבד. כל מי שמשתמש בו יכול לפתוח את השמירה.</p>')
 }

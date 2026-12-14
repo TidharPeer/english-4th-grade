@@ -2,6 +2,34 @@ let installOffer=null,offlineMessage='בודקים את מצב המשחק…'
 const portable=location.protocol==='file:'
 const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone
 const mobileButton='<button class="phoneTools" onclick="mobileMenu()">התקנה וגיבוי</button>'
+const parentsButton='<button class="parentsLink" onclick="parentsInfo()">מידע להורים</button>'
+function parentsInfo(){
+ pendingGame=null
+ panel(`<div class="between">${back}<button class="pale" onclick="players()">בחירת שחקן</button></div>
+ <article id="parentsGuide">
+ <div class="parentsIntro">${mini}
+ <h2 tabindex="-1">מידע להורים</h2>
+ <p>ב־<bdi>Sky Post</bdi> ילדי כיתה ד׳ מתרגלים אוצר מילים באנגלית דרך משחק. התרגול מבוסס על יחידות 1–5 בספר <bdi>Jet 2</bdi>.</p></div>
+ <h3>איך מתחילים היום?</h3>
+ <p>בחרו כינוי לכל ילד או ילדה. במסך הבית לחצו על ״עולמות״ ובחרו את היחידה שלומדים בכיתה. שחקנים חדשים מתחילים ביחידה 2.</p>
+ <p>פנו 5–10 דקות ל״מסע היומי שלי״. מכירים שש מילים, בוחרים משחק ומסיימים בתרגול קצר של האזנה, תרגום מעברית לאנגלית, איות ומשפטים.</p>
+ <details><summary>מה עושים כשנתקלים במילה חדשה?</summary>
+ <p>אפשר להיעזר בתרגום לעברית ולשמוע את ההגייה באנגלית. במילון יש ${Object.keys(data).length} מילים וביטויים. לקראת מבחן אפשר לסמן מילים ולתרגל רק אותן.</p>
+ <p>בקשו מהילדים לבחור מילה שלמדו היום. אם בחרו <bdi lang="en">cloud</bdi>, שאלו למחרת ״איך אומרים ענן באנגלית?״ ותנו להם רגע להיזכר לפני שמגלים את התשובה.</p></details>
+ <details><summary>איך יודעים מה כדאי לתרגל שוב?</summary>
+ <p>המשחק נותן עדיפות למילים שדרשו עזרה ולמילים שהגיע הזמן לחזור עליהן. הצלחות עצמאיות בימים שונים מרחיקות בהדרגה את החזרה הבאה.</p>
+ <p>במסך ״מילים״ אפשר לראות יחד אילו מילים זקוקות לחיזוק. כדי שמילה תגיע לדרגת ״אלופה״ צריך להצליח בכמה סוגי תרגול לאורך שבוע לפחות.</p></details>
+ <details><summary>מה הילדים מרוויחים במשחק?</summary>
+ <p>ב־${titles.length} משחקים שונים הילדים מטיסים את פיפ, צוללים בלגונה ומטפסים במגדל הקרח. במסע בין האיים הם משלימים משימות, צוברים נקודות ניסיון ומגדלים חבר קטן.</p>
+ <p>בכוכבים שמרוויחים אפשר לקנות דמויות ושובלים בחנות המשחק. אין צורך בכסף אמיתי.</p></details>
+ <details><summary>איפה נשמרת ההתקדמות?</summary>
+ <p>לכל כינוי שמירה נפרדת בדפדפן במכשיר הזה. אין צורך בחשבון וכל מי שמשתמש באותו דפדפן יכול לפתוח את השמירות. לכן כדאי לבחור כינוי בלי שם מלא.</p>
+ <p>לפני מחיקת נתוני האתר או מעבר למכשיר אחר, הורידו גיבוי לכל שחקן דרך ״התקנה וגיבוי״. ייבוא הגיבוי יוצר עותק חדש. אין סנכרון אוטומטי בין מכשירים.</p></details>
+ <details><summary>אפשר לשחק גם בלי אינטרנט?</summary>
+ <p>כן. בגרסת האתר פתחו את ״התקנה וגיבוי״ בזמן שיש חיבור לרשת. אחרי ההתקנה פתחו את המשחק והמתינו להודעה שהוא מוכן לשימוש ללא אינטרנט. כדי לשמוע אנגלית בלי חיבור לרשת, יש לוודא שבמכשיר מותקן קול באנגלית.</p></details>
+ </article><div class="row">${mobileButton}${back}</div>`)
+ $('parentsGuide').querySelector('h2').focus({preventScroll:true})
+}
 function reportOffline(msg){
  offlineMessage=msg
  if($('offlineInfo'))$('offlineInfo').textContent=msg

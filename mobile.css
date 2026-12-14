@@ -6,3 +6,28 @@
 #fileNote,.offlineInfo~p{line-height:1.5;margin:14px auto;overflow-wrap:anywhere}
 #backups button{overflow-wrap:anywhere}
 @media(max-width:420px){#learnLinks button{font-size:clamp(12px,3.5vw,14px);padding:5px;flex:1}#learnLinks{align-items:stretch}}
+.parentsLink,#learnLinks .parentsLink{background:#fff4cc;color:#533305}
+#parentsGuide{text-align:right;line-height:1.55;font-weight:400;margin:18px 0}
+.parentsIntro{background:linear-gradient(125deg,#cff5ee,#deefff);border-radius:22px;padding:16px;display:flow-root}
+.parentsIntro .mini{float:left;margin-inline-start:8px;width:min(26%,115px)}
+#parentsGuide h2,#parentsGuide h3{margin:0 0 6px;color:#113f79}
+#parentsGuide h3{margin-top:18px}
+#parentsGuide details{background:#edf5ff;margin:8px 0;border-radius:16px;padding:0 14px}
+#parentsGuide summary{cursor:pointer;font-weight:700;padding:12px 0;color:#134788}
+#parentsGuide p:last-child{margin-bottom:0}
+#parentsGuide details p:last-child{padding-bottom:14px}
+@media(max-width:700px) and (min-height:521px), (max-width:520px) and (orientation:portrait){
+ #learnLinks{align-items:stretch;gap:4px}
+ #learnLinks button{flex:1;padding:4px 2px;line-height:1.15;text-wrap:balance;min-height:46px}
+}
+@media(max-width:520px){.focus:has(#parentsGuide){padding:14px;margin-top:8px}#parentsGuide{font-size:17px}}
+@media(max-height:520px) and (orientation:landscape){
+ #learnLinks{top:64px;bottom:auto;gap:5px}
+ #learnLinks button{font-size:13px;min-height:36px;padding:4px 8px}
+}
+@media(max-width:700px) and (max-height:520px) and (orientation:landscape){
+ #games{left:0;width:72%;bottom:72px}
+ #title{width:72%}
+ #title h1{font-size:clamp(38px,14vh,58px)}
+ #learnLinks button{transition:none}
+}
