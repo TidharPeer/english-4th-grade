@@ -1,3 +1,11 @@
+.gamePicker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:16px 0}
+#hangar .gearSummary button.gold{color:#523208}
+#hangar .gamePicker button:not(.gold){font-size:clamp(12px,2vw,17px);padding:7px 2px;background:#314b87;color:white;line-height:1.2}
+.gamePicker span{display:block;font-size:clamp(22px,4vw,36px);margin-bottom:4px}
+#hangar .gamePicker button[aria-pressed=true]{background:#94f5e2;color:#093955;box-shadow:0 4px #37aaa4}
+.gearSummary{display:flex;align-items:center;justify-content:space-between;background:#102350;border-radius:16px;padding:12px;gap:6px}
+.gearSummary strong{color:#ffdf73}
+@media(max-width:480px){.gamePicker{gap:6px 3px}.gearSummary{font-size:14px}.gearSummary button{white-space:nowrap}}
 #hangar{max-width:970px;margin:0 auto 32px;padding:clamp(10px,2vw,24px);background:linear-gradient(155deg,#203e80,#111d47 68%);border:3px solid #b6e6ff;border-radius:30px;box-shadow:0 9px 0 #10245a,0 20px 42px #00265255;color:white;text-align:center}
 #hangar h2,#hangar h3{margin:0}
 #hangar .between strong,.stockText b{color:#523208;background:#ffdc63;padding:7px 12px;border-radius:25px;white-space:nowrap}

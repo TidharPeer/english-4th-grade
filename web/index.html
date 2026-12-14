@@ -400,6 +400,14 @@ body.lobby{background-position:69% center}
  #title h1{font-size:clamp(38px,14vh,58px)}
  #learnLinks button{transition:none}
 }
+.gamePicker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:16px 0}
+#hangar .gearSummary button.gold{color:#523208}
+#hangar .gamePicker button:not(.gold){font-size:clamp(12px,2vw,17px);padding:7px 2px;background:#314b87;color:white;line-height:1.2}
+.gamePicker span{display:block;font-size:clamp(22px,4vw,36px);margin-bottom:4px}
+#hangar .gamePicker button[aria-pressed=true]{background:#94f5e2;color:#093955;box-shadow:0 4px #37aaa4}
+.gearSummary{display:flex;align-items:center;justify-content:space-between;background:#102350;border-radius:16px;padding:12px;gap:6px}
+.gearSummary strong{color:#ffdf73}
+@media(max-width:480px){.gamePicker{gap:6px 3px}.gearSummary{font-size:14px}.gearSummary button{white-space:nowrap}}
 #hangar{max-width:970px;margin:0 auto 32px;padding:clamp(10px,2vw,24px);background:linear-gradient(155deg,#203e80,#111d47 68%);border:3px solid #b6e6ff;border-radius:30px;box-shadow:0 9px 0 #10245a,0 20px 42px #00265255;color:white;text-align:center}
 #hangar h2,#hangar h3{margin:0}
 #hangar .between strong,.stockText b{color:#523208;background:#ffdc63;padding:7px 12px;border-radius:25px;white-space:nowrap}
@@ -924,7 +932,7 @@ function reefGo(){
 function swim(dt){
  let s=sea
  for(let f of s.fish){
- f.phase+=dt*f.v
+ f.phase+=dt*f.v*(gameGear(5)==='coral'?.7:1)
  f.x=.5+Math.min(.36,.49-68/innerWidth)*Math.sin(f.phase)
  f.el.style.left=f.x*100+'%';f.el.style.top=f.y*100+'%'
  f.el.firstChild.style.transform='scaleX('+(Math.cos(f.phase)>0?1:-1)+') rotate('+Math.sin(f.phase*6)*4+'deg)'
@@ -932,7 +940,7 @@ function swim(dt){
 }
 function cast(x,y){
  if(sea.cast)return
- sea.cast={x,y,t:0}
+ sea.cast={x,y,t:0,duration:gameGear(5)==='net'?.16:.32}
  $('net').hidden=false;$('net').style.left=x*100+'%';$('net').style.top='0'
 }
 function reefTick(now){
@@ -942,8 +950,8 @@ function reefTick(now){
  let c=s.cast
  if(c){
  c.t+=dt
- $('net').style.top=(c.y*100*Math.min(1,c.t/.32))+'%'
- if(c.t>=.32&&!c.checked){
+ $('net').style.top=(c.y*100*Math.min(1,c.t/c.duration))+'%'
+ if(c.t>=c.duration&&!c.checked){
  c.checked=true
  let f=s.fish.find(f=>Math.abs(f.y-c.y)<.094&&Math.abs(f.x-c.x)*innerWidth<Math.max(62,f.el.offsetWidth*.43))
  c.ok=f?.k===s.key
@@ -1057,7 +1065,7 @@ function result(ok){
  if(ok){
  if(a.mode===0)glitter($('kart'));
  a.deck.shift();a.streak++;reward(1,a.streak%3?5:10)
- if(a.mode===3){player.dragonXP=(player.dragonXP||0)+1;save();castFlare()}
+ if(a.mode===3){player.dragonXP=(player.dragonXP||0)+(gameGear(3)==='scale'?2:1);save();castFlare()}
  }else{
  a.deck.push(a.deck.shift());a.streak=0;chime(160)
  }
@@ -1069,7 +1077,7 @@ function arcEnd(){
  panel(completeGame(a.mode,a.z)+'<div class="icon">'+(a.mode===2?plate(15):art([0,5,0,12+dragonTier()][a.mode]))+'</div><h2>'+titles[a.mode]+' · הצלחת!</h2><p>★ '+a.points+' כוכבים חדשים</p><p>סה״כ '+player.stars+' כוכבים</p><div class="row">'+shopBtn+'<button onclick="arcade()">משחקים</button><button class="gold" onclick="beginArc('+a.mode+','+((a.z+1)%6)+')">השלב הבא</button></div>')
 }
 function showOrder(){
- let a=arc;a.hideAt=a.elapsed+4
+ let a=arc;a.hideAt=a.elapsed+(gameGear(2)==='recipe'?8:4)
  $('stage').querySelector('.ticket').textContent=a.order.map(k=>data[k].en).join(' → ')
  speakArc(a.order.map(k=>data[k].en).join(', '))
 }
@@ -1078,7 +1086,7 @@ function serve(){
  if(a.chosen.join()!==a.order.join()){
  a.help=true;feedback('נסו שוב לפי הסדר משמאל לימין');clearPizza();showOrder();return
  }
- let bonus=a.elapsed<15?4:0
+ let bonus=a.elapsed<(gameGear(2)==='oven'?25:15)?4:0
  a.order.forEach(k=>noteWord(k,true,'read',a.help));reward(a.order.length,a.order.length*5+bonus);a.deck.splice(0,a.order.length)
  feedback(bonus?'🔥 פיצה חמה! בונוס 4 כוכבים':'🍕 בתיאבון!')
  celebrateOrder()
@@ -1091,7 +1099,7 @@ function dragon(){
  moveRune()
 }
 function moveRune(){
- let a=arc,x=.5+.35*Math.sin(a.elapsed*(1.12+.05*a.won)+a.seed)
+ let a=arc,x=.5+.35*Math.sin(a.elapsed*(1.12+.05*a.won)*(gameGear(3)==='wand'?.7:1)+a.seed)
  a.rune=Math.floor(3*x)
  $('rune').style.left=x*100+'%'
 }
@@ -1592,11 +1600,11 @@ function paintRoad(t){
  rival.style.left=x(-.66,q)+'px';rival.style.top=q*h+'px'
 }
 function drive(){
- let a=arc,t=a.elapsed/(a.obstacle?2.15:3.65)
+ let a=arc,t=a.elapsed/(a.obstacle?2.15:gameGear(0)==='brakes'?4.65:3.65)
  paintRoad(t)
  if(t<1)return
  if(!a.obstacle)return result(a.opts[a.lane]===a.key)
- if(a.safe===a.lane){a.points+=2;bank(2);feedback('★ +2');chime(500);glitter($('kart'))}
+ if(a.safe===a.lane){const bonus=gameGear(0)==='rims'?4:2;a.points+=bonus;bank(bonus);feedback('★ +'+bonus);chime(500);glitter($('kart'))}
  else{chime(130);feedback('זהירות! בחרו את התרגום הנכון');a.streak=0}
  a.elapsed=0;a.obstacle=false
  $('traffic').innerHTML=a.opts.map((k,i)=>'<b class="sign sign'+i+'">'+data[k].he+'</b>').join('')
@@ -1618,9 +1626,9 @@ function flipCard(i){
  if(c.k===a.cards[j].k){
  c.found=a.cards[j].found=true
  for(let n of [i,j]){btn[n].className='found';glitter(btn[n],'#7bffed',.7)}
- noteWord(c.k,true,'exposure');reward(1,6);feedback('◆ '+data[c.k].en+' = '+data[c.k].he)
+ noteWord(c.k,true,'exposure');reward(1,gameGear(1)==='coins'?8:6);feedback('◆ '+data[c.k].en+' = '+data[c.k].he)
  if(a.cards.every(x=>x.found))later(arcRound)
- }else later(()=>{for(let n of [i,j]){btn[n].className='covered';btn[n].innerHTML=art(4);btn[n].ariaLabel='תיבה '+(n+1)}},1.05)
+ }else later(()=>{for(let n of [i,j]){btn[n].className='covered';btn[n].innerHTML=art(4);btn[n].ariaLabel='תיבה '+(n+1)}},gameGear(1)==='lens'?2:1.05)
 }
 function kitchen(){
  let a=arc,n=a.deck.length===6&&a.total===8?3:Math.min(2,a.deck.length)
@@ -1701,7 +1709,8 @@ class Highway{
  if((k==='↑'||k==='⤒')&&!this.air){this.air=.94;chime(350)}
  }
  tick(dt){
- this.x+=clamp(this.lane-this.x,-dt*7,dt*7)
+ const step=dt*(gameGear(6)==='steer'?11:7)
+ this.x+=clamp(this.lane-this.x,-step,step)
  this.air=Math.max(0,this.air-dt)
  for(let row of this.rows){
  if(row.past||this.g.time<row.at)continue
@@ -1759,7 +1768,7 @@ class Highway{
 class Rafts{
  constructor(g){
  this.g=g;this.x=4.5;this.y=9;this.delay=0
- this.lanes=Array.from({length:10},(_,i)=>({vel:(i%2?1:-1)*(1.05+Math.random()*.75+(i>5?.65:0)),offset:Math.random()*5,spacing:i>5?4.6:4.15,width:i>5?1.6:2.75-g.level*.14}))
+ this.lanes=Array.from({length:10},(_,i)=>({vel:(i%2?1:-1)*(gameGear(7)==='current'?.75:1)*(1.05+Math.random()*.75+(i>5?.65:0)),offset:Math.random()*5,spacing:i>5?4.6:4.15,width:i>5?1.6:2.75-g.level*.14+(gameGear(7)==='logs'?.5:0)}))
  }
  key(k){
  if(this.delay>0)return
@@ -1811,7 +1820,7 @@ class Rafts{
 }
 class GlowTrail{
  constructor(g){
- this.g=g;this.body=Array.from({length:3+g.correct},(_,i)=>[wrap(7-i,15),7]);this.dir=1;this.queue=[];this.clock=-.6;this.walls=new Set()
+ this.g=g;this.body=Array.from({length:3+(gameGear(8)==='tail'?0:g.correct)},(_,i)=>[wrap(7-i,15),7]);this.dir=1;this.queue=[];this.clock=-.6;this.walls=new Set()
  for(let x of [3,11])for(let y of [3,11]){
  for(let i=0;i<3;i++){
  this.walls.add((x+(x===3?i:-i))+','+y)
@@ -1834,8 +1843,9 @@ class GlowTrail{
  }
  tick(dt){
  this.clock+=dt
- if(this.clock<.24)return
- this.clock-=.24;this.dir=this.queue.shift()??this.dir
+ const interval=gameGear(8)==='snail'?.32:.24
+ if(this.clock<interval)return
+ this.clock-=interval;this.dir=this.queue.shift()??this.dir
  let [x,y]=this.body[0]
  x+=[0,1,0,-1][this.dir];y+=[-1,0,1,0][this.dir]
  if(y===7)x=wrap(x,15)
@@ -1873,7 +1883,7 @@ class CloudClimb{
  this.steps=[{x:270,y:0,w:180}]
  for(let i=1;i<=5+Math.floor(g.correct/2);i++){
  x=wrap(x+(Math.random()>.5?1:-1)*(105+Math.random()*65),540)
- this.steps.push({x,y:i*94,w:132-g.level*10,move:i%2===0?32:0})
+ this.steps.push({x,y:i*94,w:(gameGear(9)==='ledge'?164:132)-g.level*10,move:i%2===0&&gameGear(9)!=='freeze'?32:0})
  }
  for(let i=0;i<3;i++)this.steps.push({x:90+i*180,y:(this.steps.length-i)*94,w:150,goal:i})
  }
@@ -1935,7 +1945,7 @@ function startRush(game,z){
  <div id="pad" dir="ltr">${(mode===0?['←','⤒','→']:mode===3?['←','→']:['←','↑','↓','→']).map(d=>'<button data-key="'+d+'">'+d+'</button>').join('')}</div>
  <div id="rstatus"></div><div id="audioMsg"></div><div id="veil"></div></div>`)
  document.body.className='flying'
- const g=rush={game,mode,z,pool,mixed:mixStart,dailyId:specialPool?today():null,deck:adaptive(pool),level:player.pace?.[game]??1,hearts:3,score:0,chain:0,correct:0,held:{},paused:true,time:0,ctx:$('field').getContext('2d')}
+ const g=rush={game,mode,z,pool,mixed:mixStart,dailyId:specialPool?today():null,deck:adaptive(pool),level:player.pace?.[game]??1,hearts:gameGear(game)==='airbag'?4:3,score:0,chain:0,correct:0,held:{},paused:true,time:0,ctx:$('field').getContext('2d')}
  g.ctx.scale(2,2);loadHeroes()
  rushQuestion()
  for(const b of $('pad').children){
@@ -2408,7 +2418,27 @@ const goods=[['🐲','דרקון',30],['🦁','אריה',45],['🦋','פרפר',
  ["🦸","גיבור על",135,"avatar"],
  ["👑","כתר המלוכה",200,"avatar"]]
 const hangarTabs={craft:'כלי טיס',course:'אתגרים',sky:'שמיים',style:'סגנון',crew:'צוות'}
+const gameBadges=['🏎️','🏴‍☠️','🍕','🐉','✈️','🐠','🛣️','🛶','🐍','🧊']
+const gameGear=game=>player?.hangar?.['game'+game]
 const hangarItems=[
+ ['brakes','game0','בלמי זמן',65,'עוד שנייה לבחירת הנתיב עם התרגום הנכון.','⏱️'],
+ ['rims','game0','גלגלי זהב',145,'ארבעה כוכבים במקום שניים על כל מעבר בטוח במחסום.','🛞'],
+ ['lens','game1','זכוכית מגדלת',45,'קלפים שלא התאימו נשארים גלויים לשתי שניות.','🔎'],
+ ['coins','game1','מטבעות פיראטים',150,'שמונה כוכבים במקום שישה על כל זוג שמצאתם.','🪙'],
+ ['recipe','game2','ספר מתכונים',55,'ההזמנה נשארת גלויה שמונה שניות במקום ארבע.','📖'],
+ ['oven','game2','תנור לבנים',120,'הפיצה נשארת חמה לבונוס במשך 25 שניות במקום 15.','🔥'],
+ ['wand','game3','שרביט הירח',80,'האור הזהוב נע לאט יותר ב־30%.','🪄'],
+ ['scale','game3','קשקש עתיק',185,'הדרקון צובר פי שניים ניסיון בכל הצלחה.','🐲'],
+ ['coral','game5','שונית רגועה',70,'הדגים שוחים לאט יותר ב־30%.','🪸'],
+ ['net','game5','רשת בזק',135,'הרשת מגיעה לדגים בחצי מהזמן.','⚡'],
+ ['steer','game6','הגה ספורט',85,'עוברים בין נתיבים מהר יותר.','🏎️'],
+ ['airbag','game6','כרית אוויר',160,'מתחילים את המשחק עם ארבעה לבבות במקום שלושה.','❤️'],
+ ['logs','game7','רפסודה רחבה',95,'הרפסודות בנהר רחבות יותר בחצי משבצת.','🪵'],
+ ['current','game7','עוגן קסום',125,'הזרם והמכשולים נעים לאט יותר ב־25%.','⚓'],
+ ['snail','game8','שעון חילזון',75,'הזנב נע לאט יותר ב־25%.','🐌'],
+ ['tail','game8','זנב קצר',155,'הזנב חוזר לאורך ההתחלתי בתחילת כל סיבוב.','🦎'],
+ ['ledge','game9','מדפי קרח',90,'משטחי הקפיצה רחבים יותר.','❄️'],
+ ['freeze','game9','גביש קפוא',140,'משטחי הקרח מפסיקים לנוע מצד לצד.','💎'],
  ['jet','craft','בז הברק',75,'טורבו וכוכבים כפולים אחרי שתי תשובות עצמאיות ברצף במקום שלוש.'],
  ['orb','craft','צלחת המגנט',160,'מושכת כוכבים ממרחק גדול יותר. עדיין צריך להתחמק מברקים!'],
  ['ace','craft','כנפי המגן',240,'מגן מפני ברק אחד. כל תשובה נכונה בלי עזרה מטעינה אותו מחדש.'],
@@ -2478,17 +2508,22 @@ function shopScene(it){
  <span class="sample trail${trail}">${aircraft(craft)}</span>
  ${[0,1,2].map(i=>'<i style="--n:'+i+'">★</i>').join('')}${course==='weave'?'<b>🌩️</b>':''}</span>`
 }
-function shop(tab='craft',message=''){
+function shop(tab='game0',message=''){
  if(!player){pendingGame='shop';return players()}
  pendingGame=null
  const style=tab==='style'||tab==='trail'
  const items=hangarItems.filter(it=>it.slot===(tab==='style'?'avatar':tab))
- const gear=Object.values(player.hangar||{}).map(id=>hangarItem(id).name)
+ const game=tab.startsWith('game')?Number(tab.slice(4)):4
+ const equipped=hangarItem(gameGear(game))
+ const flightTab=game===4&&!style&&tab!=='crew'
+ const gear=['craft','course','sky'].map(slot=>hangarItem(player.hangar?.[slot])?.name).filter(Boolean)
  render(`<section id="hangar">
  <div class="between">${back}<h2>חנות הכוכבים</h2><strong dir="ltr">★ ${player.stars||0}</strong></div>
- <div class="runway">${shopScene()}<div><small>הטיסה שלי · ${hangarItems.filter(hasItem).length} מתוך ${hangarItems.length} באוסף</small>
- <h3>${gear.join(' · ')||'פיפ בשמי הפארק'}</h3><button class="gold" onclick="takeoff()">לטיסה ◀</button></div></div>
- <div class="departments">${Object.entries(hangarTabs).map(([key,label])=>`<button aria-pressed="${(style?'style':tab)===key}" onclick="shop('${key}')">${label}</button>`).join('')}</div>
+ <div class="gamePicker">${titles.map((name,i)=>`<button aria-pressed="${game===i&&!style&&tab!=='crew'}" onclick="shop('${i===4?'craft':'game'+i}')"><span>${gameBadges[i]}</span>${name}</button>`).join('')}</div>
+ <small>★ ${hangarItems.filter(hasItem).length} מתוך ${hangarItems.length} באוסף</small>
+ ${game!==4?`<div class="gearSummary"><div><strong>${titles[game]}</strong><br>${equipped?equipped.icon+' '+equipped.name:'בחרו שדרוג אחד למשחק'}</div><button class="gold" onclick="pickGame(${game})">למשחק ◀</button></div>`:!flightTab?'':`<div class="runway">${shopScene()}<div><small>הטיסה שלי</small>
+ <h3>${gear.join(' · ')||'פיפ בשמי הפארק'}</h3><button class="gold" onclick="takeoff()">לטיסה ◀</button></div></div>`}
+ <div class="departments" ${flightTab?'':'style="grid-template-columns:1fr 1fr"'}>${Object.entries(hangarTabs).filter(([key])=>flightTab||['style','crew'].includes(key)).map(([key,label])=>`<button aria-pressed="${(style?'style':tab)===key}" onclick="shop('${key}')">${label}</button>`).join('')}</div>
  ${style?`<div class="departments" style="grid-template-columns:1fr 1fr"><button aria-pressed="${tab==='style'}" onclick="shop('style')">דמויות</button><button aria-pressed="${tab==='trail'}" onclick="shop('trail')">שובלים</button></div>`:''}
  <div role="status">${message||(tab==='crew'?'בוחרים חבר צוות אחד לכל עשרת המשחקים':'בחרו פריט לתצוגה מקדימה · כל קנייה נשארת באוסף')}</div>
  <div class="stock">${items.map(it=>{
@@ -2498,13 +2533,13 @@ function shop(tab='craft',message=''){
  <span class="stockText"><strong>${it.name}</strong><small>${it.info}</small>
  <b class="${active?'using':owned?'bought':''}">${active?'✓ בשימוש':owned?'באוסף':it.cost+' ★'}</b></span></button>`
  }).join('')}</div>
- <div class="row"><button class="pale" onclick="resetLook('${tab}')">איפוס הבחירה בלי לאבד פריטים</button><button onclick="arcade()">למשחקים</button></div>
+ <div class="row"><button class="pale" onclick="resetLook('${tab}')">הסרת הציוד מכל המשחקים בלי לאבד פריטים</button><button onclick="arcade()">למשחקים</button></div>
  <dialog id="itemDialog" aria-labelledby="itemTitle"></dialog></section>`)
 }
 function inspectItem(index,tab){
  const it=hangarItems[index],owned=hasItem(it),active=wearing(it),left=(player.stars||0)-it.cost
  const d=$('itemDialog')
- d.innerHTML=`${(it.slot==='avatar'||it.slot==='crew')?'<span class="swatchShop">'+it.icon+'</span>':shopScene(it)}
+ d.innerHTML=`${(it.icon&&it.slot!=='trail')?'<span class="swatchShop">'+it.icon+'</span>':shopScene(it)}
  <h2 id="itemTitle">${it.name}</h2><p>${it.info}</p>
  ${owned?'':left<0?'<p>חסרים לך '+(-left)+' כוכבים</p>':'<p>אחרי הקנייה יישארו לך '+left+' כוכבים</p>'}
  <div class="row"><button class="pale" onclick="this.closest('dialog').close()">חזרה</button>
@@ -2664,7 +2699,7 @@ function validateProfile(payload){
  if('unlocks' in p)check(list(p.unlocks,k=>typeof k==='string'&&!!hangarItem(k)))
  if('hangar' in p){
  check(obj(p.hangar))
- for(const [slot,id] of Object.entries(p.hangar))check(['craft','sky','course','crew'].includes(slot)&&p.unlocks?.includes(id)&&hangarItem(id)?.slot===slot)
+ for(const [slot,id] of Object.entries(p.hangar))check((['craft','sky','course','crew'].includes(slot)||/^game[0-35-9]$/.test(slot))&&p.unlocks?.includes(id)&&hangarItem(id)?.slot===slot)
  }
  if(p.pace)check(Object.values(p.pace).every(v=>num(v)&&v<3))
  if('learning' in p){

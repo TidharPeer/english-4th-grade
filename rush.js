@@ -11,7 +11,8 @@ class Highway{
  if((k==='↑'||k==='⤒')&&!this.air){this.air=.94;chime(350)}
  }
  tick(dt){
- this.x+=clamp(this.lane-this.x,-dt*7,dt*7)
+ const step=dt*(gameGear(6)==='steer'?11:7)
+ this.x+=clamp(this.lane-this.x,-step,step)
  this.air=Math.max(0,this.air-dt)
  for(let row of this.rows){
  if(row.past||this.g.time<row.at)continue
@@ -69,7 +70,7 @@ class Highway{
 class Rafts{
  constructor(g){
  this.g=g;this.x=4.5;this.y=9;this.delay=0
- this.lanes=Array.from({length:10},(_,i)=>({vel:(i%2?1:-1)*(1.05+Math.random()*.75+(i>5?.65:0)),offset:Math.random()*5,spacing:i>5?4.6:4.15,width:i>5?1.6:2.75-g.level*.14}))
+ this.lanes=Array.from({length:10},(_,i)=>({vel:(i%2?1:-1)*(gameGear(7)==='current'?.75:1)*(1.05+Math.random()*.75+(i>5?.65:0)),offset:Math.random()*5,spacing:i>5?4.6:4.15,width:i>5?1.6:2.75-g.level*.14+(gameGear(7)==='logs'?.5:0)}))
  }
  key(k){
  if(this.delay>0)return
@@ -121,7 +122,7 @@ class Rafts{
 }
 class GlowTrail{
  constructor(g){
- this.g=g;this.body=Array.from({length:3+g.correct},(_,i)=>[wrap(7-i,15),7]);this.dir=1;this.queue=[];this.clock=-.6;this.walls=new Set()
+ this.g=g;this.body=Array.from({length:3+(gameGear(8)==='tail'?0:g.correct)},(_,i)=>[wrap(7-i,15),7]);this.dir=1;this.queue=[];this.clock=-.6;this.walls=new Set()
  for(let x of [3,11])for(let y of [3,11]){
  for(let i=0;i<3;i++){
  this.walls.add((x+(x===3?i:-i))+','+y)
@@ -144,8 +145,9 @@ class GlowTrail{
  }
  tick(dt){
  this.clock+=dt
- if(this.clock<.24)return
- this.clock-=.24;this.dir=this.queue.shift()??this.dir
+ const interval=gameGear(8)==='snail'?.32:.24
+ if(this.clock<interval)return
+ this.clock-=interval;this.dir=this.queue.shift()??this.dir
  let [x,y]=this.body[0]
  x+=[0,1,0,-1][this.dir];y+=[-1,0,1,0][this.dir]
  if(y===7)x=wrap(x,15)
@@ -183,7 +185,7 @@ class CloudClimb{
  this.steps=[{x:270,y:0,w:180}]
  for(let i=1;i<=5+Math.floor(g.correct/2);i++){
  x=wrap(x+(Math.random()>.5?1:-1)*(105+Math.random()*65),540)
- this.steps.push({x,y:i*94,w:132-g.level*10,move:i%2===0?32:0})
+ this.steps.push({x,y:i*94,w:(gameGear(9)==='ledge'?164:132)-g.level*10,move:i%2===0&&gameGear(9)!=='freeze'?32:0})
  }
  for(let i=0;i<3;i++)this.steps.push({x:90+i*180,y:(this.steps.length-i)*94,w:150,goal:i})
  }
@@ -245,7 +247,7 @@ function startRush(game,z){
  <div id="pad" dir="ltr">${(mode===0?['←','⤒','→']:mode===3?['←','→']:['←','↑','↓','→']).map(d=>'<button data-key="'+d+'">'+d+'</button>').join('')}</div>
  <div id="rstatus"></div><div id="audioMsg"></div><div id="veil"></div></div>`)
  document.body.className='flying'
- const g=rush={game,mode,z,pool,mixed:mixStart,dailyId:specialPool?today():null,deck:adaptive(pool),level:player.pace?.[game]??1,hearts:3,score:0,chain:0,correct:0,held:{},paused:true,time:0,ctx:$('field').getContext('2d')}
+ const g=rush={game,mode,z,pool,mixed:mixStart,dailyId:specialPool?today():null,deck:adaptive(pool),level:player.pace?.[game]??1,hearts:gameGear(game)==='airbag'?4:3,score:0,chain:0,correct:0,held:{},paused:true,time:0,ctx:$('field').getContext('2d')}
  g.ctx.scale(2,2);loadHeroes()
  rushQuestion()
  for(const b of $('pad').children){

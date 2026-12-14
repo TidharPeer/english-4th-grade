@@ -23,7 +23,27 @@ const goods=[['🐲','דרקון',30],['🦁','אריה',45],['🦋','פרפר',
  ["🦸","גיבור על",135,"avatar"],
  ["👑","כתר המלוכה",200,"avatar"]]
 const hangarTabs={craft:'כלי טיס',course:'אתגרים',sky:'שמיים',style:'סגנון',crew:'צוות'}
+const gameBadges=['🏎️','🏴‍☠️','🍕','🐉','✈️','🐠','🛣️','🛶','🐍','🧊']
+const gameGear=game=>player?.hangar?.['game'+game]
 const hangarItems=[
+ ['brakes','game0','בלמי זמן',65,'עוד שנייה לבחירת הנתיב עם התרגום הנכון.','⏱️'],
+ ['rims','game0','גלגלי זהב',145,'ארבעה כוכבים במקום שניים על כל מעבר בטוח במחסום.','🛞'],
+ ['lens','game1','זכוכית מגדלת',45,'קלפים שלא התאימו נשארים גלויים לשתי שניות.','🔎'],
+ ['coins','game1','מטבעות פיראטים',150,'שמונה כוכבים במקום שישה על כל זוג שמצאתם.','🪙'],
+ ['recipe','game2','ספר מתכונים',55,'ההזמנה נשארת גלויה שמונה שניות במקום ארבע.','📖'],
+ ['oven','game2','תנור לבנים',120,'הפיצה נשארת חמה לבונוס במשך 25 שניות במקום 15.','🔥'],
+ ['wand','game3','שרביט הירח',80,'האור הזהוב נע לאט יותר ב־30%.','🪄'],
+ ['scale','game3','קשקש עתיק',185,'הדרקון צובר פי שניים ניסיון בכל הצלחה.','🐲'],
+ ['coral','game5','שונית רגועה',70,'הדגים שוחים לאט יותר ב־30%.','🪸'],
+ ['net','game5','רשת בזק',135,'הרשת מגיעה לדגים בחצי מהזמן.','⚡'],
+ ['steer','game6','הגה ספורט',85,'עוברים בין נתיבים מהר יותר.','🏎️'],
+ ['airbag','game6','כרית אוויר',160,'מתחילים את המשחק עם ארבעה לבבות במקום שלושה.','❤️'],
+ ['logs','game7','רפסודה רחבה',95,'הרפסודות בנהר רחבות יותר בחצי משבצת.','🪵'],
+ ['current','game7','עוגן קסום',125,'הזרם והמכשולים נעים לאט יותר ב־25%.','⚓'],
+ ['snail','game8','שעון חילזון',75,'הזנב נע לאט יותר ב־25%.','🐌'],
+ ['tail','game8','זנב קצר',155,'הזנב חוזר לאורך ההתחלתי בתחילת כל סיבוב.','🦎'],
+ ['ledge','game9','מדפי קרח',90,'משטחי הקפיצה רחבים יותר.','❄️'],
+ ['freeze','game9','גביש קפוא',140,'משטחי הקרח מפסיקים לנוע מצד לצד.','💎'],
  ['jet','craft','בז הברק',75,'טורבו וכוכבים כפולים אחרי שתי תשובות עצמאיות ברצף במקום שלוש.'],
  ['orb','craft','צלחת המגנט',160,'מושכת כוכבים ממרחק גדול יותר. עדיין צריך להתחמק מברקים!'],
  ['ace','craft','כנפי המגן',240,'מגן מפני ברק אחד. כל תשובה נכונה בלי עזרה מטעינה אותו מחדש.'],
@@ -93,17 +113,22 @@ function shopScene(it){
  <span class="sample trail${trail}">${aircraft(craft)}</span>
  ${[0,1,2].map(i=>'<i style="--n:'+i+'">★</i>').join('')}${course==='weave'?'<b>🌩️</b>':''}</span>`
 }
-function shop(tab='craft',message=''){
+function shop(tab='game0',message=''){
  if(!player){pendingGame='shop';return players()}
  pendingGame=null
  const style=tab==='style'||tab==='trail'
  const items=hangarItems.filter(it=>it.slot===(tab==='style'?'avatar':tab))
- const gear=Object.values(player.hangar||{}).map(id=>hangarItem(id).name)
+ const game=tab.startsWith('game')?Number(tab.slice(4)):4
+ const equipped=hangarItem(gameGear(game))
+ const flightTab=game===4&&!style&&tab!=='crew'
+ const gear=['craft','course','sky'].map(slot=>hangarItem(player.hangar?.[slot])?.name).filter(Boolean)
  render(`<section id="hangar">
  <div class="between">${back}<h2>חנות הכוכבים</h2><strong dir="ltr">★ ${player.stars||0}</strong></div>
- <div class="runway">${shopScene()}<div><small>הטיסה שלי · ${hangarItems.filter(hasItem).length} מתוך ${hangarItems.length} באוסף</small>
- <h3>${gear.join(' · ')||'פיפ בשמי הפארק'}</h3><button class="gold" onclick="takeoff()">לטיסה ◀</button></div></div>
- <div class="departments">${Object.entries(hangarTabs).map(([key,label])=>`<button aria-pressed="${(style?'style':tab)===key}" onclick="shop('${key}')">${label}</button>`).join('')}</div>
+ <div class="gamePicker">${titles.map((name,i)=>`<button aria-pressed="${game===i&&!style&&tab!=='crew'}" onclick="shop('${i===4?'craft':'game'+i}')"><span>${gameBadges[i]}</span>${name}</button>`).join('')}</div>
+ <small>★ ${hangarItems.filter(hasItem).length} מתוך ${hangarItems.length} באוסף</small>
+ ${game!==4?`<div class="gearSummary"><div><strong>${titles[game]}</strong><br>${equipped?equipped.icon+' '+equipped.name:'בחרו שדרוג אחד למשחק'}</div><button class="gold" onclick="pickGame(${game})">למשחק ◀</button></div>`:!flightTab?'':`<div class="runway">${shopScene()}<div><small>הטיסה שלי</small>
+ <h3>${gear.join(' · ')||'פיפ בשמי הפארק'}</h3><button class="gold" onclick="takeoff()">לטיסה ◀</button></div></div>`}
+ <div class="departments" ${flightTab?'':'style="grid-template-columns:1fr 1fr"'}>${Object.entries(hangarTabs).filter(([key])=>flightTab||['style','crew'].includes(key)).map(([key,label])=>`<button aria-pressed="${(style?'style':tab)===key}" onclick="shop('${key}')">${label}</button>`).join('')}</div>
  ${style?`<div class="departments" style="grid-template-columns:1fr 1fr"><button aria-pressed="${tab==='style'}" onclick="shop('style')">דמויות</button><button aria-pressed="${tab==='trail'}" onclick="shop('trail')">שובלים</button></div>`:''}
  <div role="status">${message||(tab==='crew'?'בוחרים חבר צוות אחד לכל עשרת המשחקים':'בחרו פריט לתצוגה מקדימה · כל קנייה נשארת באוסף')}</div>
  <div class="stock">${items.map(it=>{
@@ -113,13 +138,13 @@ function shop(tab='craft',message=''){
  <span class="stockText"><strong>${it.name}</strong><small>${it.info}</small>
  <b class="${active?'using':owned?'bought':''}">${active?'✓ בשימוש':owned?'באוסף':it.cost+' ★'}</b></span></button>`
  }).join('')}</div>
- <div class="row"><button class="pale" onclick="resetLook('${tab}')">איפוס הבחירה בלי לאבד פריטים</button><button onclick="arcade()">למשחקים</button></div>
+ <div class="row"><button class="pale" onclick="resetLook('${tab}')">הסרת הציוד מכל המשחקים בלי לאבד פריטים</button><button onclick="arcade()">למשחקים</button></div>
  <dialog id="itemDialog" aria-labelledby="itemTitle"></dialog></section>`)
 }
 function inspectItem(index,tab){
  const it=hangarItems[index],owned=hasItem(it),active=wearing(it),left=(player.stars||0)-it.cost
  const d=$('itemDialog')
- d.innerHTML=`${(it.slot==='avatar'||it.slot==='crew')?'<span class="swatchShop">'+it.icon+'</span>':shopScene(it)}
+ d.innerHTML=`${(it.icon&&it.slot!=='trail')?'<span class="swatchShop">'+it.icon+'</span>':shopScene(it)}
  <h2 id="itemTitle">${it.name}</h2><p>${it.info}</p>
  ${owned?'':left<0?'<p>חסרים לך '+(-left)+' כוכבים</p>':'<p>אחרי הקנייה יישארו לך '+left+' כוכבים</p>'}
  <div class="row"><button class="pale" onclick="this.closest('dialog').close()">חזרה</button>

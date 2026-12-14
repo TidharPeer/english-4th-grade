@@ -62,11 +62,11 @@ function paintRoad(t){
  rival.style.left=x(-.66,q)+'px';rival.style.top=q*h+'px'
 }
 function drive(){
- let a=arc,t=a.elapsed/(a.obstacle?2.15:3.65)
+ let a=arc,t=a.elapsed/(a.obstacle?2.15:gameGear(0)==='brakes'?4.65:3.65)
  paintRoad(t)
  if(t<1)return
  if(!a.obstacle)return result(a.opts[a.lane]===a.key)
- if(a.safe===a.lane){a.points+=2;bank(2);feedback('★ +2');chime(500);glitter($('kart'))}
+ if(a.safe===a.lane){const bonus=gameGear(0)==='rims'?4:2;a.points+=bonus;bank(bonus);feedback('★ +'+bonus);chime(500);glitter($('kart'))}
  else{chime(130);feedback('זהירות! בחרו את התרגום הנכון');a.streak=0}
  a.elapsed=0;a.obstacle=false
  $('traffic').innerHTML=a.opts.map((k,i)=>'<b class="sign sign'+i+'">'+data[k].he+'</b>').join('')
@@ -88,9 +88,9 @@ function flipCard(i){
  if(c.k===a.cards[j].k){
  c.found=a.cards[j].found=true
  for(let n of [i,j]){btn[n].className='found';glitter(btn[n],'#7bffed',.7)}
- noteWord(c.k,true,'exposure');reward(1,6);feedback('◆ '+data[c.k].en+' = '+data[c.k].he)
+ noteWord(c.k,true,'exposure');reward(1,gameGear(1)==='coins'?8:6);feedback('◆ '+data[c.k].en+' = '+data[c.k].he)
  if(a.cards.every(x=>x.found))later(arcRound)
- }else later(()=>{for(let n of [i,j]){btn[n].className='covered';btn[n].innerHTML=art(4);btn[n].ariaLabel='תיבה '+(n+1)}},1.05)
+ }else later(()=>{for(let n of [i,j]){btn[n].className='covered';btn[n].innerHTML=art(4);btn[n].ariaLabel='תיבה '+(n+1)}},gameGear(1)==='lens'?2:1.05)
 }
 function kitchen(){
  let a=arc,n=a.deck.length===6&&a.total===8?3:Math.min(2,a.deck.length)

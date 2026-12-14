@@ -130,7 +130,7 @@ function validateProfile(payload){
  if('unlocks' in p)check(list(p.unlocks,k=>typeof k==='string'&&!!hangarItem(k)))
  if('hangar' in p){
  check(obj(p.hangar))
- for(const [slot,id] of Object.entries(p.hangar))check(['craft','sky','course','crew'].includes(slot)&&p.unlocks?.includes(id)&&hangarItem(id)?.slot===slot)
+ for(const [slot,id] of Object.entries(p.hangar))check((['craft','sky','course','crew'].includes(slot)||/^game[0-35-9]$/.test(slot))&&p.unlocks?.includes(id)&&hangarItem(id)?.slot===slot)
  }
  if(p.pace)check(Object.values(p.pace).every(v=>num(v)&&v<3))
  if('learning' in p){

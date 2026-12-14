@@ -1,4 +1,4 @@
-const version="3aff863a95300e972066c2deaa131a179b376e277f9e90355bcafc2dda56ddb7",files=["planets.webp","guides.webp","sheet3.webp","sheet4.webp","sheet5.webp","sheet6.webp","rushHeroes.webp","rushArt.webp","playArt.webp","foodArt.webp","grove.webp","poster.webp","sprite.webp","sheet0.webp","sheet1.webp","sheet2.webp","islands.webp","pet.webp","loot.webp","atlas.webp","sky.webp","lagoon.webp","pip-180.png","pip-192.png","pip-512.png","manifest.webmanifest","index.html"];
+const version="7187c07c610b8ba57441ecae25b0ae91a10a754d581c305d54665554fcb51db0",files=["planets.webp","guides.webp","sheet3.webp","sheet4.webp","sheet5.webp","sheet6.webp","rushHeroes.webp","rushArt.webp","playArt.webp","foodArt.webp","grove.webp","poster.webp","sprite.webp","sheet0.webp","sheet1.webp","sheet2.webp","islands.webp","pet.webp","loot.webp","atlas.webp","sky.webp","lagoon.webp","pip-180.png","pip-192.png","pip-512.png","manifest.webmanifest","index.html"];
 const prefix='skypost:'+self.registration.scope+':'
 const cacheName=prefix+version
 const urls=new Set(files.map(name=>new URL(name,self.registration.scope).href))

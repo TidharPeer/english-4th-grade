@@ -66,7 +66,7 @@ function result(ok){
  if(ok){
  if(a.mode===0)glitter($('kart'));
  a.deck.shift();a.streak++;reward(1,a.streak%3?5:10)
- if(a.mode===3){player.dragonXP=(player.dragonXP||0)+1;save();castFlare()}
+ if(a.mode===3){player.dragonXP=(player.dragonXP||0)+(gameGear(3)==='scale'?2:1);save();castFlare()}
  }else{
  a.deck.push(a.deck.shift());a.streak=0;chime(160)
  }
@@ -78,7 +78,7 @@ function arcEnd(){
  panel(completeGame(a.mode,a.z)+'<div class="icon">'+(a.mode===2?plate(15):art([0,5,0,12+dragonTier()][a.mode]))+'</div><h2>'+titles[a.mode]+' · הצלחת!</h2><p>★ '+a.points+' כוכבים חדשים</p><p>סה״כ '+player.stars+' כוכבים</p><div class="row">'+shopBtn+'<button onclick="arcade()">משחקים</button><button class="gold" onclick="beginArc('+a.mode+','+((a.z+1)%6)+')">השלב הבא</button></div>')
 }
 function showOrder(){
- let a=arc;a.hideAt=a.elapsed+4
+ let a=arc;a.hideAt=a.elapsed+(gameGear(2)==='recipe'?8:4)
  $('stage').querySelector('.ticket').textContent=a.order.map(k=>data[k].en).join(' → ')
  speakArc(a.order.map(k=>data[k].en).join(', '))
 }
@@ -87,7 +87,7 @@ function serve(){
  if(a.chosen.join()!==a.order.join()){
  a.help=true;feedback('נסו שוב לפי הסדר משמאל לימין');clearPizza();showOrder();return
  }
- let bonus=a.elapsed<15?4:0
+ let bonus=a.elapsed<(gameGear(2)==='oven'?25:15)?4:0
  a.order.forEach(k=>noteWord(k,true,'read',a.help));reward(a.order.length,a.order.length*5+bonus);a.deck.splice(0,a.order.length)
  feedback(bonus?'🔥 פיצה חמה! בונוס 4 כוכבים':'🍕 בתיאבון!')
  celebrateOrder()
@@ -100,7 +100,7 @@ function dragon(){
  moveRune()
 }
 function moveRune(){
- let a=arc,x=.5+.35*Math.sin(a.elapsed*(1.12+.05*a.won)+a.seed)
+ let a=arc,x=.5+.35*Math.sin(a.elapsed*(1.12+.05*a.won)*(gameGear(3)==='wand'?.7:1)+a.seed)
  a.rune=Math.floor(3*x)
  $('rune').style.left=x*100+'%'
 }

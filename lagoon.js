@@ -52,7 +52,7 @@ function reefGo(){
 function swim(dt){
  let s=sea
  for(let f of s.fish){
- f.phase+=dt*f.v
+ f.phase+=dt*f.v*(gameGear(5)==='coral'?.7:1)
  f.x=.5+Math.min(.36,.49-68/innerWidth)*Math.sin(f.phase)
  f.el.style.left=f.x*100+'%';f.el.style.top=f.y*100+'%'
  f.el.firstChild.style.transform='scaleX('+(Math.cos(f.phase)>0?1:-1)+') rotate('+Math.sin(f.phase*6)*4+'deg)'
@@ -60,7 +60,7 @@ function swim(dt){
 }
 function cast(x,y){
  if(sea.cast)return
- sea.cast={x,y,t:0}
+ sea.cast={x,y,t:0,duration:gameGear(5)==='net'?.16:.32}
  $('net').hidden=false;$('net').style.left=x*100+'%';$('net').style.top='0'
 }
 function reefTick(now){
@@ -70,8 +70,8 @@ function reefTick(now){
  let c=s.cast
  if(c){
  c.t+=dt
- $('net').style.top=(c.y*100*Math.min(1,c.t/.32))+'%'
- if(c.t>=.32&&!c.checked){
+ $('net').style.top=(c.y*100*Math.min(1,c.t/c.duration))+'%'
+ if(c.t>=c.duration&&!c.checked){
  c.checked=true
  let f=s.fish.find(f=>Math.abs(f.y-c.y)<.094&&Math.abs(f.x-c.x)*innerWidth<Math.max(62,f.el.offsetWidth*.43))
  c.ok=f?.k===s.key
