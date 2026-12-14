@@ -37,10 +37,14 @@ function completeGame(game,z){
  const p=prog(),old=level(p),first=!session?.dailyId&&!p.islands.includes(z)
  if(first)p.islands.push(z)
  if(!p.day.games.includes(game))p.day.games.push(game)
- const gain=first?40:20
- p.xp+=gain;p.energy+=2
+ const crew=player.hangar?.crew
+ const gain=(first?40:20)+(crew==='scout'?10:['chef','pirate'].includes(crew)?5:0),food=['snack','chef'].includes(crew)?3:2
+ if(crew==='pirate')player.stars=(player.stars||0)+3
+ if(crew==='keeper')player.stars=(player.stars||0)+5
+ const partner=crew?hangarItem(crew):null
+ p.xp+=gain;p.energy+=food
  save()
- return nextLearn+'<div class="xpStrip"><strong>+'+gain+' XP · 2 מנות מזון</strong>'+(first?'<p>האי נוסף למפה שלך!</p>':'')+(old<level(p)?'<p>עלית לדרגה '+level(p)+'!</p>':'')+mapBtn+'</div>'
+ return nextLearn+'<div class="xpStrip"><strong>+'+gain+' XP · '+food+' מנות מזון</strong>'+(partner?'<div class="crewReward">'+partner.icon+partner.name+' · '+({chef:'מנת מזון נוספת ו־5 נקודות ניסיון',pirate:'3 כוכבים ו־5 נקודות ניסיון',keeper:'5 כוכבים נוספים',scout:'כולל 10 נקודות ניסיון נוספות',snack:'כולל מנת מזון נוספת'})[crew]+'</div>':'')+(first?'<p>האי נוסף למפה שלך!</p>':'')+(old<level(p)?'<p>עלית לדרגה '+level(p)+'!</p>':'')+mapBtn+'</div>'
 }
 function journey(){
  if(!player){pendingGame='journey';return players()}

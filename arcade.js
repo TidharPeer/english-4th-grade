@@ -14,28 +14,6 @@ function pickGame(i){
  if(i===5)return reefMenu()
  panel('<div class="between"><button onclick="arcade()">המשחקים</button>'+titles[i]+'</div><p>'+tips[i]+'</p>'+themes.map((t,z)=>`<button class="wide pale" onclick="beginArc(${i},${z})">${t}<small>★ ${player.arcBest?.[i+'-'+z]||0}</small></button>`).join(''))
 }
-const goods=[['🐲','דרקון',30],['🦁','אריה',45],['🦋','פרפר',60],['🌸','שובל ורוד',80],['🌊','שובל ים',100]]
-function shop(){
- if(!player){pendingGame='shop';return players()}
- pendingGame=null
- panel('<div class="between">'+back+'<strong>★ '+(player.stars||0)+'</strong></div><h2>חנות הכוכבים</h2><p>דמויות לפרופיל ושובלים לטיסה</p>'+goods.map(([icon,name,cost],i)=>{
- let owned=player.owned?.includes(i),active=i<3?player.avatar===icon:player.trail===i-2
- return `<div class="shopItem"><span>${icon} ${name}</span><button onclick="equip(${i})" ${active||(!owned&&(player.stars||0)<cost)?'disabled':''}>${active?'בשימוש':owned?'לבחור':'★ '+cost}</button></div>`
- }).join('')+'<button class="pale" onclick="resetLook()">מראה מקורי</button><button onclick="arcade()">למשחקים</button>')
-}
-function equip(i){
- let [icon,name,cost]=goods[i]
- player.owned??=[]
- if(!player.owned.includes(i)){
- if((player.stars||0)<cost||!confirm('לקנות '+name+' תמורת '+cost+' כוכבים?'))return
- player.owned.push(i);player.stars-=cost
- }
- player.original??=player.avatar
- if(i<3)player.avatar=icon
- else player.trail=i-2
- save();shop()
-}
-function resetLook(){player.avatar=player.original||player.avatar;player.trail=0;save();shop()}
 function beginArc(mode,z){
  try{audioCtx??=new AudioContext();audioCtx.resume()}catch{}
  render(`<section id="arena" class="mode${mode}" style="--pos:${pos(mode)}"><div class="bar"><button onclick="arcade()">משחקים</button><span id="arcPts"></span><button onclick="arcHelp()">עזרה</button></div><div id="stage"></div><div class="caption" id="feedbackArc" role="status"></div><div id="audioMsg"></div><div id="cover" hidden></div></section>`)

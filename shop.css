@@ -1,0 +1,88 @@
+#hangar{max-width:970px;margin:0 auto 32px;padding:clamp(10px,2vw,24px);background:linear-gradient(155deg,#203e80,#111d47 68%);border:3px solid #b6e6ff;border-radius:30px;box-shadow:0 9px 0 #10245a,0 20px 42px #00265255;color:white;text-align:center}
+#hangar h2,#hangar h3{margin:0}
+#hangar .between strong,.stockText b{color:#523208;background:#ffdc63;padding:7px 12px;border-radius:25px;white-space:nowrap}
+#hangar button:not(.gold){color:#172e59}
+.runway,.showroom,.swatchShop{display:block;position:relative;overflow:hidden;border-radius:19px;isolation:isolate}
+.showroom,.swatchShop{background:var(--sky) center/cover;height:165px;direction:ltr}
+.swatchShop{display:grid;place-items:center;font-size:72px;background:radial-gradient(#fff,#ccefff 53%,#7dbdff)}
+.showroom:before,#world .pan:before{content:"";position:absolute;inset:0}
+.showroom.sunset:before,#world.sunset .pan:before{background:linear-gradient(#a634b5aa,#ff745899 45%,#ffb81133);box-shadow:inset 0 -18px 45px #fb4f5233}
+.showroom.orbit,#world.orbit .pan{background:radial-gradient(ellipse at bottom,#8844ce,#21205f 64%,#101332)}
+.showroom.orbit:before,#world.orbit .pan:before{background:radial-gradient(circle,#fffbce 1px,transparent 2px) 0 0/53px 49px,radial-gradient(circle,#fff9 1px,transparent 1.5px) 0 0/29px 35px}
+.showroom.orbit:after,#world.orbit .pan:after{content:"";position:absolute;top:10%;transform:rotate(-22deg);background:radial-gradient(ellipse 50% 13%,transparent 75%,#ffd89a 77%,#c7797e 86%,#ffdc88 91%,transparent 93%),radial-gradient(circle at 50% 50%,#ffbf6b 0%,#ff985e 24%,#d75369 39%,#803077 42%,transparent 43%);box-shadow:none;width:32%;right:5%;aspect-ratio:1.65;border-radius:0}
+.showroom.polar:before,#world.polar .pan:before{background:repeating-linear-gradient(114deg,#00ffd82e 0%,#56ffdca1 12%,#642de160 24%,#00ffd82e 34%),linear-gradient(#101258,#163e86a1 68%,#31cfff66)}
+.sample{display:grid;place-items:center;position:absolute;width:min(44%,190px);height:90%;left:12%;top:5%;z-index:2;animation:bob 4s ease-in-out infinite}
+.shopPip{background:var(--sprite) center/contain no-repeat;width:100%;height:100%}
+.machine{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 3px #1420534a)}
+.sample:before{content:"";position:absolute;right:85%;top:50%;height:12%;width:70%;background:linear-gradient(transparent,#fff,transparent);z-index:-1}
+.sample.trail1:before{background:linear-gradient(#ff478a,#fff48b,#ff478a)}
+.sample.trail2:before{background:linear-gradient(#52ffac,#d2fffe,#2461ff)}
+.showroom i,.showroom b{position:absolute;left:calc(57% + var(--n)*13%);top:calc(55% - var(--n)*12%);color:#ffe747;font:900 26px Arial;text-shadow:0 2px #975316;z-index:1;-webkit-text-stroke:1px #dd7700}
+.showroom b{left:70%;top:5%;font-size:40px}
+.tide i{animation:swell 1.5s ease-in-out infinite alternate;animation-delay:calc(var(--n)*-.6s)}
+@keyframes swell{from{transform:translateY(-21px)}to{transform:translateY(21px)}}
+.runway>div{position:absolute;right:0;inset-block:0;background:linear-gradient(90deg,transparent,#0c2056e8 23%);width:60%;padding:14px 4% 10px 15%;display:grid;align-content:center;justify-items:start;text-align:right;gap:9px}
+#hangar .gold{font-size:18px;padding:8px 20px}
+.departments,.stock{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0}
+#hangar .departments button{background:#344e8b;color:white;padding:6px}
+#hangar .departments [aria-pressed=true]{background:#94f5e2;color:#093955;box-shadow:0 4px #37aaa4}
+.stock{grid-template-columns:repeat(auto-fit,minmax(235px,1fr))}
+#hangar .stockItem{padding:6px;text-align:right;display:flex;flex-direction:column;box-shadow:0 5px #85bfe5}
+.stockItem>span{width:100%}
+.stockText{padding:12px;display:grid;align-content:start;gap:7px;flex:1;grid-template-rows:auto 1fr auto}
+.stockText small{line-height:1.45;color:#41597a}
+.stockText b{justify-self:start}
+.stockText .using{background:#aff4d9;color:#075e57}
+.stockText .bought{background:#dceeff;color:#214277}
+#itemDialog{border:0;border-radius:26px;padding:16px;width:min(94%,420px);text-align:center;color:#133260}
+#itemDialog::backdrop{background:#041835b8}
+#itemDialog>span{margin-bottom:18px}
+#itemDialog button:disabled{background:#ddd;box-shadow:none;color:#666}
+#pilot.hasCraft{background:none}
+#pilot.shielded{border-radius:50%;box-shadow:inset 0 0 13px 4px #81fffc,0 0 12px #fff;outline:2px solid white}
+@media(max-width:830px){
+ #hangar .between{gap:4px;font-size:14px}
+ #hangar h2{font-size:19px}
+ #hangar .between button,#hangar .between strong{padding:6px 9px}
+ .stock{grid-template-columns:1fr}
+ #hangar .stockItem{flex-direction:row-reverse;align-items:stretch}
+ .stockItem .showroom,.stockItem .swatchShop{width:37%;height:auto;min-height:110px;font-size:42px}
+ .stockItem .sample{width:72%;left:8%}
+ .stockItem .showroom i{font-size:15px}
+ .stockText{padding:6px 9px;font-size:16px}
+ .stockText b{font-size:14px}
+
+ #hangar .departments button{padding:4px 1px}
+ .runway>div{font-size:15px;width:63%;padding:8px 4% 8px 8%}
+ .runway .sample{left:3%;width:39%}
+ #hangar [role=status]{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.showroom .sample,.showroom i{animation:none}}
+
+.swatchShop .portrait{width:min(80%,124px)}
+.crewReward{display:flex;gap:10px;align-items:center;justify-content:center;margin:12px auto}
+.runway .showroom i,.runway .showroom b{display:none}
+
+@media(max-width:830px){
+ .departments{gap:3px}
+ #hangar .departments button{font-size:clamp(12px,3.5vw,15px)}
+ .runway .showroom{height:185px}
+ .runway h3{line-height:1.15}
+ .runway>div{gap:6px}
+}
+
+.sample.trail3:before,#pilot.trail3:before{background:linear-gradient(#dc143c,#ff9014,#fff997,#ff9014,#dc143c)}
+.sample.trail4:before,#pilot.trail4:before{background:linear-gradient(#ff4774,#ffad31,#fff86e,#45edab,#36cfff,#9e58fc)}
+.sample.trail5:before,#pilot.trail5:before{background:linear-gradient(#4930cb,#69eaff,white,#69eaff,#4930cb)}
+.sample.trail6:before,#pilot.trail6:before{background:linear-gradient(#27bb61,#eaffbe,#ff4264 45% 100%)}
+.sample.trail7:before,#pilot.trail7:before{background:repeating-linear-gradient(135deg,#ff62af 0 12%,white 12% 24%)}
+.sample.trail8:before,#pilot.trail8:before{background:repeating-linear-gradient(45deg,#58baff 0 10%,white 10% 15%,#a4ffff 15% 25%)}
+.sample.trail9:before,#pilot.trail9:before{background:linear-gradient(#15104e,#9631ec,#ff75ed,#47199e)}
+.sample.trail10:before,#pilot.trail10:before{background:linear-gradient(#b36700,#ffe644,white,#ffe644,#b36700)}
+.showroom.moonlit:before,#world.moonlit .pan:before{background:radial-gradient(circle at 72% 24%,#ffffde 0 6%,#b8ddff88 6.5%,transparent 16%),linear-gradient(#09154f,#3356ba88)}
+.showroom.peach:before,#world.peach .pan:before{background:radial-gradient(circle at 68% 62%,#fff8ba 7%,transparent 24%),linear-gradient(#fc83c8aa,#ffbd8499 60%,#ff657233)}
+.showroom.mintsky:before,#world.mintsky .pan:before{background:repeating-linear-gradient(125deg,transparent 0 8%,#ffffac44 10%,transparent 14%),linear-gradient(#006c58dd,#58ffaf66)}
+.showroom.eclipse:before,#world.eclipse .pan:before{background:radial-gradient(circle at 70% 30%,#211140 0 9%,#fff7aa 9.5%,#ff7623 10%,transparent 19%),linear-gradient(#230842,#87329699)}
+.showroom.snowfall:before,#world.snowfall .pan:before{background:radial-gradient(circle,white 2px,transparent 3px) 0 0/57px 47px,radial-gradient(circle,#fffc 1px,transparent 2px) 0 0/37px 31px,linear-gradient(#356ccacc,#d6ffff66)}
+.glide i{top:45%}
+.dash i{text-shadow:-6px 0 #ffc40099,-12px 0 #ffc40055}

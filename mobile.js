@@ -21,7 +21,7 @@ function parentsInfo(){
  <p>במסך ״מילים״ אפשר לראות יחד אילו מילים זקוקות לחיזוק. כדי שמילה תגיע לדרגת ״אלופה״ צריך להצליח בכמה סוגי תרגול לאורך שבוע לפחות.</p></details>
  <details><summary>מה הילדים מרוויחים במשחק?</summary>
  <p>ב־${titles.length} משחקים שונים הילדים מטיסים את פיפ, צוללים בלגונה ומטפסים במגדל הקרח. במסע בין האיים הם משלימים משימות, צוברים נקודות ניסיון ומגדלים חבר קטן.</p>
- <p>בכוכבים שמרוויחים אפשר לקנות דמויות ושובלים בחנות המשחק. אין צורך בכסף אמיתי.</p></details>
+ <p>בכוכבים שמרוויחים אפשר לקנות כלי טיס עם יכולות מיוחדות, אתגרי טיסה, חברי צוות שנותנים בונוס בכל משחק, שמיים חדשים, דמויות ושובלים. אין צורך בכסף אמיתי.</p></details>
  <details><summary>איפה נשמרת ההתקדמות?</summary>
  <p>לכל כינוי שמירה נפרדת בדפדפן במכשיר הזה. אין צורך בחשבון וכל מי שמשתמש באותו דפדפן יכול לפתוח את השמירות. לכן כדאי לבחור כינוי בלי שם מלא.</p>
  <p>לפני מחיקת נתוני האתר או מעבר למכשיר אחר, הורידו גיבוי לכל שחקן דרך ״התקנה וגיבוי״. ייבוא הגיבוי יוצר עותק חדש. אין סנכרון אוטומטי בין מכשירים.</p></details>
@@ -123,9 +123,15 @@ function validateProfile(payload){
  check(!('unit' in p)||[1,2,3,4,5].includes(p.unit))
  for(const k of ['stars','dragonXP','trail'])if(k in p)check(num(p[k]))
  for(const k of ['fav','test'])if(k in p)check(list(p[k]))
- for(const k of ['owned','reading'])if(k in p)check(list(p[k],zone))
+ if('reading' in p)check(list(p.reading,zone))
+ if('owned' in p)check(list(p.owned,n=>num(n)&&n<goods.length))
  check(obj(p.words))
  for(const [k,s] of Object.entries(p.words))check(id(k)&&obj(s))
+ if('unlocks' in p)check(list(p.unlocks,k=>typeof k==='string'&&!!hangarItem(k)))
+ if('hangar' in p){
+ check(obj(p.hangar))
+ for(const [slot,id] of Object.entries(p.hangar))check(['craft','sky','course','crew'].includes(slot)&&p.unlocks?.includes(id)&&hangarItem(id)?.slot===slot)
+ }
  if(p.pace)check(Object.values(p.pace).every(v=>num(v)&&v<3))
  if('learning' in p){
  check(obj(p.learning))

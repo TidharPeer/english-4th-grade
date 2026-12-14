@@ -7,9 +7,10 @@ function home(){pendingGame=null;
  document.body.className='lobby'
 }
 function practice(){if(!player)return players();practiceMap()}
+function flightRecord(zone,course){return course?zone+'-'+course:zone}
 function routes(){
  if(!player)return players()
- panel('<div class="between">יחידה '+unit+' · טיסות '+back+'</div>'+themes.map((t,i)=>'<button class="wide pale" onclick="takeoff('+i+')">'+t+'<small>★ '+(player.scores?.[i]||0)+'</small></button>').join('')+'<p>כל טיסה מתרגלת מילים אחרות</p>')
+ panel('<div class="between">יחידה '+unit+' · טיסות '+back+'</div>'+themes.map((t,i)=>'<button class="wide pale" onclick="takeoff('+i+')">'+t+'<small>★ '+(player.scores?.[flightRecord(i,player.hangar?.course)]||0)+'</small></button>').join('')+'<p>כל טיסה מתרגלת מילים אחרות</p>')
 }
 function chime(freq,duration=.14){
  if(!audioCtx||!(flight?.sound??((sea||arc||rush)&&player.sound!==false)))return
@@ -28,10 +29,19 @@ function takeoff(zone=player?.zone||0){
  const pool=specialPool||ids(3*zone+2),list=adaptive(pool)
  flight={mixed:mixStart,dailyId:specialPool?today():null,zone,pool,list,total:list.length,score:0,combo:0,correct:0,y:.54,target:.54,t:0,age:0,scroll:0,objects:[],paused:true,sound:player.sound!==false,phase:'trail',misses:[],boost:false}
  let w=$('world')
+ const {craft,sky,course}=player.hangar||{}
+ Object.assign(flight,{craft,course,shield:craft==='ace'})
+ if(sky)w.classList.add(sky)
+ if(craft){
+ $('pilot').classList.add('hasCraft')
+ $('pilot').innerHTML=aircraft(craft)
+ $('pilot').classList.toggle('shielded',flight.shield)
+ }
+ const loadout=[craft,course].filter(Boolean).map(id=>'<p class="quiet"><strong>'+hangarItem(id).name+'</strong> · '+hangarItem(id).info+'</p>').join('')
  const steer=e=>{if(!flight||flight.paused||e.target.closest('button'))return;flight.target=Math.max(.22,Math.min(.9,e.clientY/innerHeight))}
  w.onpointerdown=e=>{steer(e);if(!flight.paused&&!e.target.closest('button'))w.setPointerCapture(e.pointerId)}
  w.onpointermove=e=>{if(e.buttons||e.pointerType==='touch')steer(e)}
- if(player.trail)$('pilot').classList.add('trail'+player.trail);drawBird();showCover('<h2>'+themes[zone]+'</h2><p>לוחצים או גוררים למעלה ולמטה או משתמשים בחצים.</p><p>אוספים כוכבים, מתחמקים מענני ברק וטסים אל התרגום הנכון.</p><p class="quiet">לחיצה על המילה עוצרת את הטיסה ומגלה את הפירוש.</p>','ממריאים')
+ if(player.trail)$('pilot').classList.add('trail'+player.trail);drawBird();showCover('<h2>'+themes[zone]+'</h2>'+loadout+'<p>לוחצים או גוררים למעלה ולמטה או משתמשים בחצים.</p><p>אוספים כוכבים, מתחמקים מענני ברק וטסים אל התרגום הנכון.</p><p class="quiet">לחיצה על המילה עוצרת את הטיסה ומגלה את הפירוש.</p>','ממריאים')
  trail()
 }
 function showCover(text,label){
@@ -76,20 +86,33 @@ function burst(x,y){if(lessMotion())return
  }
 }
 function clearSky(){flight.objects.forEach(o=>o.el.remove());flight.objects=[]}
+const flightChallenges={glide:{goal:6,reward:1},dash:{goal:6,reward:4},weave:{goal:5,reward:3},tide:{goal:7,reward:5}}
 function trail(){
- let f=flight;clearSky();f.phase='trail';f.age=0;f.boost=f.combo>0&&f.combo%3===0
+ let f=flight;clearSky();f.phase='trail';f.age=0;f.boost=f.combo>0&&f.combo%(f.craft==='jet'?2:3)===0;f.picked=0;f.struck=false
  $('world').classList.toggle('boost',f.boost)
  $('call').innerHTML='';let dir=Math.random()>.5?1:-1
  for(let i=0;i<(f.boost?19:9);i++){
  let y=.54+dir*.21*Math.sin(i*.68)
+ if(f.course==='weave'&&!f.boost)y=.54+dir*.19*Math.cos(i*Math.PI/3)
  spawn('star',.55+i*(f.boost?.095:.158),y,art(3))
- if(!f.boost&&(i===2||i===7))spawn('storm',.55+i*.158,.54-dir*.22*Math.sign(Math.sin(i*.68)),art(11))
+ if(f.course==='tide'){
+ const star=f.objects.at(-1)
+ star.base=y;star.offset=i*.8
+ }
+ if(!f.boost&&f.course==='weave'&&i%2===0)spawn('storm',.55+i*.158,.54-Math.sign(y-.54)*.20,art(11))
+ else if(!f.boost&&f.course!=='weave'&&f.course!=='glide'&&(i===2||i===7))spawn('storm',.55+i*.158,.54-dir*.22*Math.sign(Math.sin(i*.68)),art(11))
  }
  if(f.boost)$('notice').textContent='⚡ טורבו! כוכבים כפולים'
 }
 function gate(){
+ const challenge=flightChallenges[flight.course]
+ const bonus=challenge&&!flight.struck&&flight.picked>=challenge.goal?challenge.reward:0
+ if(bonus){
+ bank(bonus);burst(.2,flight.y)
+ }
  let f=flight;clearSky();f.phase='gate';f.age=0;f.k=f.list.shift();f.help=false
  $('world').classList.remove('boost');$('notice').textContent=''
+ f.bonus=bonus
  $('call').innerHTML='<button onclick="pauseRun(true)">'+data[f.k].en+'<small>תרגום</small></button>'
  if(f.sound)say(data[f.k].en)
  let choices=shuffle([f.k,...shuffle(f.pool.filter(k=>k!==f.k)).slice(0,2)])
@@ -99,6 +122,7 @@ function resolveGate(){
  let f=flight,k=f.objects[nearest(f.y)].key,w=data[f.k],hit=k===f.k
  noteWord(f.k,hit,'read',f.help);save();f.combo=hit&&!f.help?f.combo+1:0
  if(hit){
+ if(f.craft==='ace'&&!f.help){f.shield=true;$('pilot').classList.add('shielded')}
  f.correct++;f.score+=100+Math.min(f.combo,5)*20;burst(.22,f.y);chime(720)
  }else{
  chime(170,.3)
@@ -117,23 +141,31 @@ function frame(now){
  let f=flight;if(!f||f.paused)return
  let dt=Math.max(0,Math.min(.045,(now-f.last)/1000));f.last=now;f.age+=dt;f.t+=dt
  f.y+=(f.target-f.y)*(1-Math.exp(-12*dt));drawBird()
- let speed=f.phase==='gate'?.175:f.boost?.82:.52
+ const speed=f.phase==='gate' ? .175 : f.boost||f.course==='dash' ? .82 : f.course==='glide' ? .38 : f.course==='weave' ? .68 : .52
  f.scroll+=dt*speed*innerWidth*.12
  let pans=document.querySelectorAll('.pan'),width=pans[0].offsetWidth
  pans.forEach((el,i)=>el.style.transform='translateX('+((i*width-f.scroll+width*100)%(width*2)-width)*(i?-1:1)+'px)')
  if(f.phase==='trail'&&f.age>1.4)$('notice').textContent=''
  f.objects.forEach((o,i)=>{
  o.x-=dt*speed
+ if(o.base!==undefined)o.y=o.base+.11*Math.sin(3*f.t+o.offset)
+ const magnet=f.craft==='orb'&&o.type==='star'
  if(o.type==='gate')o.el.classList.toggle('aim',nearest(f.y)===i)
- else if(!o.hit&&Math.abs(o.x-.2)<.045&&Math.abs(f.y-o.y)<.096){
+ else if(!o.hit&&Math.abs(o.x-.2)<.045&&Math.abs(f.y-o.y)<(magnet ? .18 : .096)){
  o.hit=true;o.el.remove()
- if(o.type==='star'){bank(f.boost?2:1);f.score+=f.boost?20:10;chime(480+i*48);burst(.2,f.y)}
- else{f.combo=0;chime(105,.32);$('notice').textContent='ברק! הרצף מתחיל מחדש';$('pilot').animate([{opacity:.2},{opacity:1}],350)}
+ if(o.type==='star'){f.picked++;bank(f.boost?2:1);f.score+=f.boost?20:10;chime(480+i*48);burst(.2,f.y)}
+ else if(f.shield){
+ f.struck=true;f.shield=false;$('pilot').classList.remove('shielded')
+ $('notice').textContent='המגן שמר על הרצף!';burst(.2,f.y);chime(320)
+ }
+ else{f.struck=true;f.combo=0;chime(105,.32);$('notice').textContent='ברק! הרצף מתחיל מחדש';$('pilot').animate([{opacity:.2},{opacity:1}],350)}
  }
  o.el.style.transform='translate('+o.x*innerWidth+'px,'+o.y*innerHeight+'px) translate(-50%,-50%)'
  })
- $('points').textContent='★ '+f.score+(f.combo?' · ×'+f.combo:'')
- $('route').textContent=themes[f.zone]+'   •   '+f.correct+' מתוך '+f.total+' משלוחים'
+ $('points').textContent='★ '+f.score+(f.combo?' · ×'+f.combo:'')+(f.phase==='gate'&&f.bonus?' · +'+f.bonus+'★':'')
+ const goal=flightChallenges[f.course]?.goal
+ const label=goal&&f.phase==='trail'&&!f.struck?'★ '+Math.min(f.picked,goal)+' / '+goal:themes[f.zone]
+ $('route').textContent=label+'   •   '+f.correct+' מתוך '+f.total+' משלוחים'
  if(f.phase==='trail'&&f.objects.at(-1).x<.06)gate()
  else if(f.phase==='gate'&&f.objects[0].x<=.2)resolveGate()
  else if(f.phase==='result'&&f.age>1.45){
@@ -144,9 +176,10 @@ function frame(now){
 }
 function land(){
  let f=flight
- player.scores??={};let best=player.scores[f.zone]||0
- if(!f.dailyId){player.scores[f.zone]=Math.max(best,f.score);player.zone=(f.zone+1)%6;}save()
+ const recordKey=flightRecord(f.zone,f.course)
+ player.scores??={};let best=player.scores[recordKey]||0
+ if(!f.dailyId){player.scores[recordKey]=Math.max(best,f.score);player.zone=(f.zone+1)%6;}save()
  chime(820,.45)
- panel(completeGame(4,f.zone)+'<div class="icon">🏆</div><h2>'+(f.score>best?'שיא חדש!':'נחיתה מוצלחת!')+' '+f.score+'</h2><p>'+f.correct+' משלוחים הגיעו ליעד</p>'+f.misses.map(k=>'<p>'+data[k].en+' = '+data[k].he+'</p>').join('')+'<div class="row">'+back+'<button onclick="takeoff('+f.zone+')">שוב</button><button class="gold" onclick="takeoff()">לטיסה הבאה</button></div>')
+ panel(completeGame(4,f.zone)+'<div class="icon">🏆</div><h2>'+(f.score>best?'שיא חדש!':'נחיתה מוצלחת!')+' '+f.score+'</h2><p>'+f.correct+' משלוחים הגיעו ליעד</p>'+f.misses.map(k=>'<p>'+data[k].en+' = '+data[k].he+'</p>').join('')+'<div class="row">'+back+shopBtn+'<button onclick="takeoff('+f.zone+')">שוב</button><button class="gold" onclick="takeoff()">לטיסה הבאה</button></div>')
 }
 
