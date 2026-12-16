@@ -45,11 +45,53 @@ function bee(c,t){
  box(c,-10,-16,6,32,'#542942',3)
  dot(c,9,-4,6,'white');dot(c,11,-4,3,'#222342');dot(c,8,6,3,'#ff9463')
 }
+// Keep word records separate from the old fixed-length point scores.
+const beeRecordId=()=>rushId()+'-words'
+const beeBest=()=>player.rushBest?.[beeRecordId()]||0
+const beeRound=g=>1+Math.floor(g.correct/g.pool.length)
+function beeIntro(g){
+ rushDialog(`<h2>🐝 ${titles[g.game]}</h2><p>${rushTips[g.mode]}</p>
+ <p>אחרי כל ${g.pool.length} מילים מתחיל סיבוב מהיר יותר. התנגשות או תרגום שגוי עולים בלב.</p>
+ <div class="row">${levels.map((l,i)=>`<button class="${i===g.level?'chosen':'pale'}" onclick="rush.level=${i};rushIntro()">${l}</button>`).join('')}</div>
+ <p>🏆 שיא אישי: ${beeBest()} מילים</p>`,'יוצאים לדרך','rushStart()')
+}
+function beeStatus(g){
+ $('rstatus').textContent='סיבוב '+beeRound(g)+' · מילים '+g.correct+' · 🏆 '+(g.correct>g.previousBest?'שיא חדש! ':'שיא ')+beeBest()
+}
+function continueBee(g){
+ const last=g.key
+ if(!g.deck.length){
+ if(!g.gain)g.gain=completeGame(g.game,g.z)
+ g.deck=shuffle(g.pool)
+ if(g.deck[0]===last)g.deck.push(g.deck.shift())
+ }
+ rushQuestion(true)
+ g.world.nextStretch()
+ if(g.endless)beeStatus(g)
+ else $('rstatus').textContent=levels[g.level]+' · '+g.correct+' מתוך '+g.pool.length+' · '+g.score+' נקודות'
+ chime(710,.15)
+ if(player.sound!==false)say(data[g.key].en)
+}
+function finishBee(g){
+ panel(`<h2>${g.correct>g.previousBest?'🏆 שיא אישי חדש!':'🐝 הטיסה הסתיימה'}</h2>
+ <p>${g.correct} מילים · סיבוב ${beeRound(g)} · ★ ${g.correct*5}</p>
+ <p>שיא אישי: ${beeBest()} מילים · ${levels[g.level]}</p>
+ ${g.gain||''}<div class="row"><button onclick="arcade()">משחקים</button>
+ <button class="gold" onclick="startRush(10,${g.z})">לטיסה נוספת</button></div>`)
+}
 class BeeFlight{
  constructor(g){
  this.g=g;this.y=270;this.v=0;this.distance=0;this.flying=false
- this.gap=210-g.level*16+(gameGear(10)==='bloom'?44:0)
- this.gates=[440,760].map(x=>({x,y:195+Math.random()*150}))
+ this.nextStretch()
+ }
+ nextStretch(){
+ const g=this.g,step=Math.min(8,beeRound(g)-1)
+ this.start=this.distance
+ this.speed=175+step*12
+ this.gap=210-g.level*16-step*6+(gameGear(10)==='bloom'?44:0)
+ this.gates=[this.flying?590:440,this.flying?910:760].map(x=>({x,y:195+Math.random()*150}))
+ this.finish=this.flying?1250:1100
+ this.notice=this.flying?(g.endless&&g.correct%g.pool.length===0?'סיבוב '+beeRound(g)+' ⚡':'✓  +5 ★'):''
  }
  key(k){
  if(k!=='⤒'&&k!=='↑')return
@@ -57,19 +99,25 @@ class BeeFlight{
  }
  tick(dt){
  if(!this.flying)return
- this.distance+=dt*175
+ this.distance+=dt*this.speed
+ const travel=this.distance-this.start
  this.v=Math.min(gameGear(10)==='feather'?185:340,this.v+920*dt)
  this.y+=this.v*dt
  if(this.y<16||this.y>524)return rushResult('crash')
  for(const gate of this.gates){
- if(Math.abs(gate.x-this.distance-110)<42&&Math.abs(this.y-gate.y)>this.gap/2-16)return rushResult('crash')
+ if(Math.abs(gate.x-travel-110)<42&&Math.abs(this.y-gate.y)>this.gap/2-16)return rushResult('crash')
  }
- if(this.distance>=990)rushResult('answer',Math.floor(this.y/180))
+ if(travel>=this.finish-110)rushResult('answer',Math.floor(this.y/180))
  }
  draw(c){
  meadow(c,this.distance)
- for(const gate of this.gates)flowers(c,gate.x-this.distance,gate.y,this.gap)
- const finish=1100-this.distance
+ const travel=this.distance-this.start
+ for(const gate of this.gates)flowers(c,gate.x-travel,gate.y,this.gap)
+ if(this.notice&&travel<150){
+ box(c,179,14,182,45,'#102553e8',18)
+ txt(c,this.notice,270,37,25,'#ffed81')
+ }
+ const finish=this.finish-travel
  if(finish<540)for(const y of [180,360])box(c,finish-50,y-2,100,4,'#ffffffcc',2)
  for(let i=0;i<3;i++){
  box(c,finish-24,180*i+3,48,174,tones[i]+'dc',16)

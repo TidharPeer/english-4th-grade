@@ -255,7 +255,10 @@ function startRush(game,z){
  document.body.className='flying'
  const g=rush={game,mode,z,pool,mixed:mixStart,dailyId:specialPool?today():null,deck:adaptive(pool),level:player.pace?.[game]??1,hearts:gameGear(game)==='airbag'?4:3,score:0,chain:0,correct:0,held:{},paused:true,time:0,ctx:$('field').getContext('2d')}
  g.ctx.scale(2,2);loadHeroes()
- if(mode===4)$('pad').firstChild.textContent='לעוף ↑'
+ if(mode===4){
+ $('pad').firstChild.textContent='לעוף ↑'
+ g.endless=!g.dailyId&&!g.mixed
+ }
  if(mode===5){g.level=1;g.earned=0}
  rushQuestion()
  for(const b of $('pad').children){
@@ -275,11 +278,15 @@ function startRush(game,z){
 }
 function rushIntro(){
  let g=rush
+ if(g.endless)return beeIntro(g)
  if(g.mode===5)return rushDialog('<h2>⚽ '+titles[g.game]+'</h2><p>'+rushTips[g.mode]+'</p><p>שיא אישי: '+(player.rushBest?.[rushId()]||0)+'</p>','למגרש','rushStart()')
  rushDialog(`<h2>${titles[g.game]}</h2><p>${rushTips[g.mode]}</p><p class="quiet">לחיצה על המילה עוצרת את המשחק ומגלה את התרגום</p><div class="row">${levels.map((l,i)=>`<button class="${i===g.level?'chosen':'pale'}" onclick="rush.level=${i};rushIntro()">${l}</button>`).join('')}</div><p>שיא אישי: ${player.rushBest?.[rushId()]||0}</p>`,'יוצאים לדרך','rushStart()')
 }
 function rushId(){return [rush.game,rush.mixed?'mix':rush.dailyId?'daily':rush.z,rush.level].join('-')}
-function rushStart(){player.pace??={};player.pace[rush.game]=rush.level;save();rushReset();rushResume()}
+function rushStart(){
+ if(rush.endless)rush.previousBest=beeBest()
+ player.pace??={};player.pace[rush.game]=rush.level;save();rushReset();rushResume()
+}
 function rushDialog(html,label,action){
  let g=rush;g.paused=true;g.held={};cancelAnimationFrame(g.raf);speech?.cancel()
  $('veil').hidden=false
@@ -296,17 +303,18 @@ function rushResume(){
  if(player.sound!==false)say(data[g.key].en)
  g.raf=requestAnimationFrame(rushFrame)
 }
-function rushQuestion(){
+function rushQuestion(keepFlying=false){
  let g=rush;g.key=g.deck[0];g.help=false;g.opts=g.mode>=4?sportsChoices(g):shuffle([g.key,...shuffle(g.pool.filter(k=>k!==g.key)).slice(0,2)])
  $('rtarget').textContent=data[g.key].en
  $('legend').innerHTML=g.mode===5?'':g.opts.map((k,i)=>'<span style="--c:'+tones[i]+'"><b>'+(i+1)+'</b>'+data[k].he+'</span>').join('')
- rushReset()
+ if(!keepFlying)rushReset()
 }
 function rushReset(){
  let g=rush;g.wait=0;g.time=0;g.held={};g.speed=[.8,1,1.21][g.level]*(1+g.correct*.042)
  g.world=new [Highway,Rafts,GlowTrail,CloudClimb,BeeFlight,Penalties][g.mode](g)
  if(g.mode===5)return penaltyStatus(g)
  $('health').textContent='♥'.repeat(g.hearts)
+ if(g.endless)return beeStatus(g)
  $('rstatus').textContent=levels[g.level]+' · '+g.correct+' מתוך '+g.pool.length+' · '+g.score+' נקודות'
 }
 function rushResult(kind,n){
@@ -317,12 +325,20 @@ function rushResult(kind,n){
  noteWord(g.key,ok,'read',g.help)
  if(ok){
  g.deck.shift();g.correct++;g.chain++;g.score+=(100+g.chain*10)*(g.level+1)
+ if(g.endless){
+ player.rushBest??={}
+ player.rushBest[beeRecordId()]=Math.max(beeBest(),g.correct)
+ }
  const stars=g.mode===5&&!g.help&&gameGear(11)==='boots'?7:5
  if(g.mode===5)g.earned+=stars
  bank(stars)
  }
- else{g.help=true;g.chain=0;save()}
+ else{
+ if(g.endless){g.hearts--;$('health').textContent='♥'.repeat(g.hearts)||'–'}
+ g.help=true;g.chain=0;save()
  }
+ }
+ if(ok&&g.mode===4&&(g.endless||g.deck.length))return continueBee(g)
  g.wait=crash?.85:1.35;g.out=crash?'crash':ok?'win':'retry'
  g.message=crash?'עוד ניסיון!':data[g.key].en+' = '+data[g.key].he
  if(g.mode===5){
@@ -335,6 +351,7 @@ function rushResult(kind,n){
 function rushNext(){
  let g=rush
  if(!g.hearts){
+ if(g.endless)return finishBee(g)
  rushDialog('<h2>נגמרו הלבבות</h2><p>אפשר להמשיך מאותה מילה עם שלושה לבבות חדשים.</p>','עוד ניסיון','rush.hearts=3;rushReset();rushResume()')
  return
  }
