@@ -99,7 +99,7 @@ function validateProfile(payload){
  const list=(a,f=id)=>Array.isArray(a)&&a.every(f)
  const zone=n=>num(n)&&n<6
  const mission=n=>num(n)&&n<18
- const game=n=>num(n)&&n<10
+ const game=n=>num(n)&&n<titles.length
  check(payload?.format==='SkyPost.player'&&payload.version===1)
  const p=payload.profile
  check(obj(p)&&p.v===1&&typeof p.name==='string'&&p.name.trim()&&p.name.length<=12)
@@ -130,7 +130,7 @@ function validateProfile(payload){
  if('unlocks' in p)check(list(p.unlocks,k=>typeof k==='string'&&!!hangarItem(k)))
  if('hangar' in p){
  check(obj(p.hangar))
- for(const [slot,id] of Object.entries(p.hangar))check((['craft','sky','course','crew'].includes(slot)||/^game[0-35-9]$/.test(slot))&&p.unlocks?.includes(id)&&hangarItem(id)?.slot===slot)
+ for(const [slot,id] of Object.entries(p.hangar))check((['craft','sky','course','crew'].includes(slot)||/^game(?:[0-35-9]|10|11)$/.test(slot))&&p.unlocks?.includes(id)&&hangarItem(id)?.slot===slot)
  }
  if(p.pace)check(Object.values(p.pace).every(v=>num(v)&&v<3))
  if('learning' in p){

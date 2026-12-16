@@ -32,18 +32,40 @@ function render(body){if(rush){cancelAnimationFrame(rush.raf);rush=null;} if(arc
 }
 const panel=body=>render('<section class="panel focus">'+body+'</section>')
 const back='<button class="pale" onclick="home()">מסך הבית</button>'
+const lastPlayerKey='skyPost:v1:lastPlayer'
+function rememberPlayer(){
+ try{localStorage.setItem(lastPlayerKey,pid)}catch{warn()}
+}
+function welcome(){
+ const ids=profiles()
+ if(!ids.length)return home()
+ let id
+ try{id=localStorage.getItem(lastPlayerKey)}catch{warn()}
+ // Older saves have no selection history. Suggest the most frequently saved profile.
+ if(!ids.includes(id))id=ids.reduce((best,k)=>read(k).rev>read(best).rev?k:best)
+ const p=read(id),name='<bdi>'+esc(p.name)+'</bdi>'
+ panel(`<div class="returnPlayer">
+ <div aria-hidden="true">${p.avatar}</div>
+ <button class="gold" onclick="selectPlayer('${id}')"><strong>להמשיך עם ${name}</strong> ◀</button>
+ <button class="pale" onclick="players()">לא ${name}? החלפת שחקן</button>
+ </div><div class="row">${mobileButton}${parentsButton}</div>`)
+}
 function players(){
- panel('<div class="between"><strong>מי משחק עכשיו?</strong>'+back+'</div><div class="row">'+mobileButton+parentsButton+'</div>'+profiles().map(id=>{
+ const saved=profiles()
+ panel('<div class="between"><strong>מי משחק עכשיו?</strong>'+back+'</div><div class="row">'+mobileButton+parentsButton+'</div>'+saved.map(id=>{
  let p=read(id);return '<button class="wide pale" onclick="selectPlayer(\''+id+'\')">'+p.avatar+' '+esc(p.name)+'<small dir="ltr">⭐ '+p.done.length+' / 18</small></button>'
- }).join('')+'<h3>שחקן חדש</h3><form onsubmit="create(event)"><input id="nickname" maxlength="12" placeholder="כינוי בלבד" aria-label="כינוי" required><p></p><div class="row">'+symbols.map((a,i)=>'<label><input style="min-height:auto" type="radio" name="avatar" value="'+i+'" '+(i===profiles().length%8?'checked':'')+'>'+a+'</label>').join('')+'</div><p></p><button class="gold">יוצאים לדרך</button></form><p class="quiet" style="margin-top:24px">ההתקדמות נשמרת בדפדפן הזה בלבד. כל מי שמשתמש בו יכול לפתוח את השמירה.</p>')
+ }).join('')+(saved.length?'<details class="newPlayer"><summary>＋ יצירת שחקן חדש</summary>':'<h3>שחקן חדש</h3>')+'<form onsubmit="create(event)"><input id="nickname" maxlength="12" placeholder="כינוי בלבד" aria-label="כינוי" required><p></p><div class="row">'+symbols.map((a,i)=>'<label><input style="min-height:auto" type="radio" name="avatar" value="'+i+'" '+(i===saved.length%8?'checked':'')+'>'+a+'</label>').join('')+'</div><p></p><button class="gold">יוצאים לדרך</button></form>'+(saved.length?'</details>':'')+'<p class="quiet" style="margin-top:24px">ההתקדמות נשמרת בדפדפן הזה בלבד. כל מי שמשתמש בו יכול לפתוח את השמירה.</p>')
 }
 function create(e){
  e.preventDefault();let name=$('nickname').value.trim();if(!name)return
  pid=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)
  player={v:1,rev:0,name,avatar:symbols[+new FormData(e.target).get('avatar')],done:[],words:{},runs:{},current:null}
- save();applyUnit();if(pendingGame==='worlds')selectWorld();else if(pendingGame==='dictionary')dictionary();else if(pendingGame==='daily')daily();else if(pendingGame==='book')book();else if(pendingGame==='journey')journey();else if(pendingGame==='arcade')arcade();else if(pendingGame==='shop')shop();else if(pendingGame==='dive')dive();else takeoff()
+ save();rememberPlayer();applyUnit();if(pendingGame==='worlds')selectWorld();else if(pendingGame==='dictionary')dictionary();else if(pendingGame==='daily')daily();else if(pendingGame==='book')book();else if(pendingGame==='journey')journey();else if(pendingGame==='arcade')arcade();else if(pendingGame==='shop')shop();else if(pendingGame==='dive')dive();else takeoff()
 }
-function selectPlayer(id){pid=id;player=read(id);applyUnit();if(pendingGame==='worlds')selectWorld();else if(pendingGame==='dictionary')dictionary();else if(pendingGame==='daily')daily();else if(pendingGame==='book')book();else if(pendingGame==='journey')journey();else if(pendingGame==='arcade')arcade();else if(pendingGame==='shop')shop();else if(pendingGame==='dive')dive();else home()}
+function selectPlayer(id){
+ const selected=read(id)
+ if(!selected)return players()
+ pid=id;player=selected;rememberPlayer();applyUnit();if(pendingGame==='worlds')selectWorld();else if(pendingGame==='dictionary')dictionary();else if(pendingGame==='daily')daily();else if(pendingGame==='book')book();else if(pendingGame==='journey')journey();else if(pendingGame==='arcade')arcade();else if(pendingGame==='shop')shop();else if(pendingGame==='dive')dive();else home()}
 function next(){return player?.current??missions.findIndex((_,n)=>!player?.done.includes(n))}
 function practiceMap(){
  let n=next(),count=player?.done.length||0

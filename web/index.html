@@ -332,6 +332,44 @@ body.lobby{background-position:69% center}
 #rush #audioMsg:empty{visibility:hidden}
 #rstatus{font-size:17px;color:#ffffff;text-shadow:0 2px 4px #0e1433}
 
+
+@media(min-width:651px){.rushGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rushGrid img.thumb{display:block;width:100%;height:auto;object-fit:cover}
+#rush.skill4:before,#rush.skill5:before{display:none}
+#rush.skill5{background:radial-gradient(ellipse at top,#236982,#101736 85%)}
+.skill5 #legend,.skill5 #pad{display:none}
+.skill5 #health{font-size:18px;color:#ffdd64}
+#pitch{position:relative;direction:ltr;width:min(95vw,calc(100dvh - 175px),720px);aspect-ratio:1;container-type:inline-size}
+#pitch #field{display:block;width:100%;height:100%}
+#corners button{position:absolute;width:34%;height:17%;left:4%;top:13.5%;padding:2px;font-size:clamp(13px,4.4cqw,27px);line-height:1.05;overflow-wrap:anywhere;border:2px solid #b9edff;background:#fff;color:#15264b;box-shadow:0 4px #407bb9}
+#corners button:nth-child(even){left:62%}
+#corners button:nth-child(n+3){top:42%}
+#corners small{color:#17699a;font-size:.75em}
+#corners button:disabled{opacity:.38;text-decoration:line-through}
+#corners.shooting button{opacity:0;pointer-events:none}
+#corners.shooting .goalWord{background:#85ffb6;opacity:1}
+#rush.skill4 #pad button{font-size:22px}
+@media(max-height:550px) and (orientation:landscape){
+ #pitch{grid-column:2;grid-row:1/6;width:min(47vw,90dvh)}
+}
+
+.cupCard{display:block;position:relative;background:var(--nightPitch) center/cover!important}
+.cupCard:before,.cupCard:after{content:"";position:absolute;background:var(--tigerKit) no-repeat;aspect-ratio:1}
+.cupCard:before{width:89%;left:5%;top:3%;background-size:200%;background-position:0 0}
+.cupCard:after{width:50%;right:0;bottom:-6%;background-size:200%;background-position:100% 100%}
+#rush.skill5{background:linear-gradient(#04154170,#041039e8),var(--nightPitch) center/cover}
+#rush.skill5:before{display:block;background:#06113960;inset:0;width:100%;height:100%;backdrop-filter:blur(12px);opacity:1;filter:none}
+.skill5 .rbar{padding:6px 9px;border:1px solid #88cfff85;border-radius:22px;background:#061a49cf;margin-bottom:9px}
+.skill5 #rtarget{background:linear-gradient(#2463c9,#10357c);box-shadow:0 4px #041838;border-color:#65caff}
+.skill5 #health{background:#071739;border-radius:14px;padding:9px;color:#ffdf73}
+#corners button{width:30%;height:15%;top:20%;left:5%;font-size:clamp(12px,4.1cqw,26px);border-radius:14px;background:linear-gradient(155deg,#fff,#d5f2ff);border:2px solid white;box-shadow:0 4px #388bd1,0 6px 12px #08164380}
+#corners button:nth-child(even){left:65%}
+#corners button:nth-child(n+3){top:44%}
+
+#corners button small{display:inline-block;border-radius:50%;color:white;background:#1452ab;width:1.35em;line-height:1.35}
+.skill5 #rstatus{background:#051538dd;border-radius:20px;padding:8px 18px;margin-top:12px;border:1px solid #5ec2ff75}
+
+@media(min-height:640px) and (orientation:portrait){.skill5 .rbar:before{content:"🏆  גביע הכוכבים";position:absolute;bottom:calc(100% + 16px);width:100%;left:0;color:#ffde70;text-align:center;font-size:21px;font-weight:900;text-shadow:0 2px 6px #000;direction:rtl}.skill5 .rbar{position:relative}}
 .galaxy{padding:24px;border-radius:32px;background:radial-gradient(ellipse at 35% 50%,#514291,transparent 62%),radial-gradient(circle at 10px 16px,#ffffff80 1px,transparent 2px) 0 0/63px 73px,#121c4d;color:white;text-align:center;margin-bottom:30px}
 .galaxy button{color:#153252}
 .planets{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;margin:24px auto}
@@ -367,6 +405,11 @@ body.lobby{background-position:69% center}
 .dictRow span.unitTag{font-size:12px;color:#406395}
 @media(min-width:850px){.galaxy .planet{width:18%;padding:14px 4px}.planet strong{font-size:17px}.planets{gap:12px}.galaxy{padding-block:38px}.galaxy .planets{margin-block:55px}}
 @media(max-width:560px){.galaxy .planet{width:46%;padding:8px 2px}.planet strong{font-size:14px}.planet span{max-width:92px}.galaxy .row{gap:10px}.galaxy .row button{font-size:15px;padding:8px 10px}}
+.returnPlayer{display:grid;justify-items:center;gap:16px;margin:8px auto 28px}
+.returnPlayer>div{font-size:72px;line-height:1.2}
+.returnPlayer .gold{font-size:clamp(22px,5vw,32px);font-weight:900;padding:16px 24px;overflow-wrap:anywhere}
+.returnPlayer .pale{font-size:17px}
+.newPlayer summary{cursor:pointer;color:#174888;font-weight:700;padding:18px 0}
 .phoneTools,.filePick,#learnLinks .phoneTools{background:#066c74;color:white}
 .filePick{display:block;position:relative;overflow:hidden;border-radius:20px;padding:15px;margin:18px 0;cursor:pointer}
 .filePick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
@@ -400,13 +443,14 @@ body.lobby{background-position:69% center}
  #title h1{font-size:clamp(38px,14vh,58px)}
  #learnLinks button{transition:none}
 }
-.gamePicker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:16px 0}
+.gamePicker{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:16px 0}
 #hangar .gearSummary button.gold{color:#523208}
 #hangar .gamePicker button:not(.gold){font-size:clamp(12px,2vw,17px);padding:7px 2px;background:#314b87;color:white;line-height:1.2}
 .gamePicker span{display:block;font-size:clamp(22px,4vw,36px);margin-bottom:4px}
 #hangar .gamePicker button[aria-pressed=true]{background:#94f5e2;color:#093955;box-shadow:0 4px #37aaa4}
 .gearSummary{display:flex;align-items:center;justify-content:space-between;background:#102350;border-radius:16px;padding:12px;gap:6px}
 .gearSummary strong{color:#ffdf73}
+@media(max-width:650px){.gamePicker{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:480px){.gamePicker{gap:6px 3px}.gearSummary{font-size:14px}.gearSummary button{white-space:nowrap}}
 #hangar{max-width:970px;margin:0 auto 32px;padding:clamp(10px,2vw,24px);background:linear-gradient(155deg,#203e80,#111d47 68%);border:3px solid #b6e6ff;border-radius:30px;box-shadow:0 9px 0 #10245a,0 20px 42px #00265255;color:white;text-align:center}
 #hangar h2,#hangar h3{margin:0}
@@ -496,7 +540,7 @@ body.lobby{background-position:69% center}
 .showroom.snowfall:before,#world.snowfall .pan:before{background:radial-gradient(circle,white 2px,transparent 3px) 0 0/57px 47px,radial-gradient(circle,#fffc 1px,transparent 2px) 0 0/37px 31px,linear-gradient(#356ccacc,#d6ffff66)}
 .glide i{top:45%}
 .dash i{text-shadow:-6px 0 #ffc40099,-12px 0 #ffc40055}
-:root{--planets:url("./planets.webp");--guides:url("./guides.webp");--sheet3:url("./sheet3.webp");--sheet4:url("./sheet4.webp");--sheet5:url("./sheet5.webp");--sheet6:url("./sheet6.webp");--rushHeroes:url("./rushHeroes.webp");--rushArt:url("./rushArt.webp");--playArt:url("./playArt.webp");--foodArt:url("./foodArt.webp");--grove:url("./grove.webp");--poster:url("./poster.webp");--sprite:url("./sprite.webp");--sheet0:url("./sheet0.webp");--sheet1:url("./sheet1.webp");--sheet2:url("./sheet2.webp");--islands:url("./islands.webp");--pet:url("./pet.webp");--loot:url("./loot.webp");--atlas:url("./atlas.webp");--sky:url("./sky.webp");--lagoon:url("./lagoon.webp");}</style>
+:root{--nightPitch:url("./nightPitch.webp");--tigerKit:url("./tigerKit.webp");--planets:url("./planets.webp");--guides:url("./guides.webp");--sheet3:url("./sheet3.webp");--sheet4:url("./sheet4.webp");--sheet5:url("./sheet5.webp");--sheet6:url("./sheet6.webp");--rushHeroes:url("./rushHeroes.webp");--rushArt:url("./rushArt.webp");--playArt:url("./playArt.webp");--foodArt:url("./foodArt.webp");--grove:url("./grove.webp");--poster:url("./poster.webp");--sprite:url("./sprite.webp");--sheet0:url("./sheet0.webp");--sheet1:url("./sheet1.webp");--sheet2:url("./sheet2.webp");--islands:url("./islands.webp");--pet:url("./pet.webp");--loot:url("./loot.webp");--atlas:url("./atlas.webp");--sky:url("./sky.webp");--lagoon:url("./lagoon.webp");}</style>
 <div id="warn" role="alert"></div><header><button class="logo" onclick="home()">✉ Sky Post</button><nav id="nav"></nav></header><main id="app"></main>
 <script>const data={"address":{"en":"address","he":"כתובת","unit":1,"set":7,"tile":-1,"icon":"✉️"},"again":{"en":"again","he":"שוב","tile":-1,"icon":"🔁"},"all":{"en":"all","he":"כל","tile":-1,"icon":"♾️"},"and":{"en":"and","he":"ו־","tile":-1,"icon":"➕"},"angry":{"en":"angry","he":"כועס","unit":4,"set":12,"tile":-1,"icon":"😠"},"animal":{"en":"animal","he":"בעל חיים","unit":3,"set":6,"tile":-1,"icon":"🐾"},"another":{"en":"another","he":"נוסף","tile":-1,"icon":"➕"},"apple":{"en":"apple","he":"תפוח","unit":4,"set":1,"tile":80,"icon":"🔤"},"arabic":{"en":"Arabic","he":"ערבית","unit":3,"set":11,"tile":-1,"icon":"🔤"},"are_you":{"en":"Are you …?","he":"האם את/ה …?","tile":-1,"icon":"❓"},"arm":{"en":"arm","he":"זרוע","unit":5,"set":4,"tile":-1,"icon":"💪"},"art":{"en":"art","he":"אמנות","unit":1,"set":8,"tile":-1,"icon":"🎨"},"at":{"en":"at","he":"ב־","tile":-1,"icon":"🔤"},"autumn":{"en":"autumn","he":"סתיו","unit":2,"set":1,"tile":0,"icon":"🔤"},"baby":{"en":"baby","he":"תינוק","unit":5,"set":4,"tile":102,"icon":"🔤"},"back":{"en":"back","he":"חזרה","tile":-1,"icon":"↩️"},"bag":{"en":"bag","he":"תיק","tile":-1,"icon":"🎒"},"bake":{"en":"bake","he":"לאפות","unit":5,"set":1,"tile":-1,"icon":"🧁"},"bakery":{"en":"bakery","he":"מאפייה","unit":5,"set":1,"tile":96,"icon":"🔤"},"ball":{"en":"ball","he":"כדור","tile":-1,"icon":"⚽"},"band":{"en":"band","he":"להקה","unit":5,"set":11,"tile":-1,"icon":"🎸"},"basketball":{"en":"basketball","he":"כדורסל","unit":2,"set":6,"tile":1,"icon":"🔤"},"bath":{"en":"bath","he":"אמבטיה","unit":3,"set":1,"tile":64,"icon":"🔤"},"be_careful":{"en":"be careful","he":"להיזהר","unit":4,"set":8,"tile":-1,"icon":"⚠️"},"beach":{"en":"beach","he":"חוף ים","unit":3,"set":8,"tile":-1,"icon":"🏖️"},"bear":{"en":"bear","he":"דוב","unit":5,"set":5,"tile":104,"icon":"🔤"},"beautiful":{"en":"beautiful","he":"יפה מאוד","unit":2,"set":8,"tile":2,"icon":"🔤"},"bed":{"en":"bed","he":"מיטה","tile":-1,"icon":"🛏️"},"bedroom":{"en":"bedroom","he":"חדר שינה","unit":4,"set":5,"tile":-1,"icon":"🛏️"},"bee":{"en":"bee","he":"דבורה","unit":5,"set":5,"tile":105,"icon":"🔤"},"behind":{"en":"behind","he":"מאחורי","unit":3,"set":5,"tile":-1,"icon":"🫣"},"best":{"en":"best","he":"הכי טוב","unit":5,"set":12,"tile":-1,"icon":"🏅"},"big":{"en":"big","he":"גדול","tile":-1,"icon":"🐘"},"bike":{"en":"bike","he":"אופניים","unit":3,"set":5,"tile":71,"icon":"🔤"},"bird":{"en":"bird","he":"ציפור","unit":1,"set":5,"tile":62,"icon":"🔤"},"birthday":{"en":"birthday","he":"יום הולדת","unit":3,"set":9,"tile":-1,"icon":"🎂"},"black":{"en":"black","he":"שחור","tile":-1,"icon":"⚫"},"blue":{"en":"blue","he":"כחול","tile":-1,"icon":"🔵"},"board":{"en":"board","he":"לוח","unit":1,"set":2,"tile":52,"icon":"🔤"},"boat":{"en":"boat","he":"סירה","unit":4,"set":10,"tile":-1,"icon":"⛵"},"book":{"en":"book","he":"ספר","unit":1,"set":1,"tile":48,"icon":"🔤"},"boots":{"en":"boots","he":"מגפיים","unit":2,"set":1,"tile":3,"icon":"🔤"},"box":{"en":"box","he":"קופסה","tile":-1,"icon":"📦"},"boy":{"en":"boy","he":"ילד","tile":-1,"icon":"👦"},"bread":{"en":"bread","he":"לחם","unit":4,"set":1,"tile":81,"icon":"🔤"},"bring":{"en":"bring","he":"להביא","unit":3,"set":9,"tile":-1,"icon":"🎁"},"brother":{"en":"brother","he":"אח","unit":1,"set":4,"tile":59,"icon":"🔤"},"brown":{"en":"brown","he":"חום","tile":-1,"icon":"🟤"},"bus":{"en":"bus","he":"אוטובוס","tile":-1,"icon":"🚌"},"bus_stop":{"en":"bus stop","he":"תחנת אוטובוס","unit":4,"set":7,"tile":-1,"icon":"🚏"},"but":{"en":"but","he":"אבל","unit":4,"set":12,"tile":-1,"icon":"↔️"},"buy":{"en":"buy","he":"לקנות","unit":4,"set":4,"tile":-1,"icon":"🛒"},"by":{"en":"by …","he":"באמצעות …","tile":-1,"icon":"💬"},"cake":{"en":"cake","he":"עוגה","unit":3,"set":9,"tile":79,"icon":"🔤"},"call":{"en":"call","he":"להתקשר","tile":-1,"icon":"☎️"},"camp":{"en":"camp","he":"מחנה","unit":5,"set":6,"tile":-1,"icon":"⛺"},"can":{"en":"can","he":"יכול/ה","tile":-1,"icon":"💪"},"can_you":{"en":"Can you …?","he":"האם את/ה יכול/ה …?","tile":-1,"icon":"❓"},"cape":{"en":"cape","he":"גלימה","unit":4,"set":6,"tile":-1,"icon":"🦸"},"car":{"en":"car","he":"מכונית","unit":4,"set":7,"tile":92,"icon":"🔤"},"card":{"en":"card","he":"כרטיס","tile":-1,"icon":"🆔"},"carrot":{"en":"carrot","he":"גזר","tile":-1,"icon":"🥕"},"carry":{"en":"carry","he":"לסחוב","unit":5,"set":2,"tile":-1,"icon":"🫴"},"cat":{"en":"cat","he":"חתול","tile":-1,"icon":"🐱"},"chair":{"en":"chair","he":"כיסא","unit":1,"set":2,"tile":53,"icon":"🔤"},"check":{"en":"check","he":"לבדוק","tile":-1,"icon":"✅"},"cheese":{"en":"cheese","he":"גבינה","unit":4,"set":1,"tile":82,"icon":"🔤"},"chicken":{"en":"chicken","he":"עוף","unit":4,"set":3,"tile":87,"icon":"🔤"},"child":{"en":"child","he":"ילד/ה","tile":-1,"icon":"🧒"},"children":{"en":"children","he":"ילדים","unit":2,"set":5,"tile":4,"icon":"🔤"},"chips":{"en":"chips","he":"צ׳יפס","tile":-1,"icon":"🍟"},"chocolate":{"en":"chocolate","he":"שוקולד","unit":4,"set":3,"tile":88,"icon":"🔤"},"choose":{"en":"choose","he":"לבחור","tile":-1,"icon":"☑️"},"class":{"en":"class","he":"כיתה","unit":1,"set":3,"tile":-1,"icon":"🏫"},"clean":{"en":"clean","he":"לנקות","unit":3,"set":1,"tile":-1,"icon":"🧼"},"climb":{"en":"climb","he":"לטפס","unit":2,"set":8,"tile":5,"icon":"🔤"},"close":{"en":"close","he":"לסגור","unit":5,"set":8,"tile":-1,"icon":"🔒"},"clothes":{"en":"clothes","he":"בגדים","unit":4,"set":5,"tile":-1,"icon":"👚"},"cloud":{"en":"cloud","he":"ענן","unit":2,"set":3,"tile":6,"icon":"🔤"},"cloudy":{"en":"cloudy","he":"מעונן","tile":-1,"icon":"☁️"},"coat":{"en":"coat","he":"מעיל","unit":2,"set":1,"tile":7,"icon":"🔤"},"coffee":{"en":"coffee","he":"קפה","unit":5,"set":1,"tile":97,"icon":"🔤"},"cola":{"en":"cola","he":"קולה","tile":-1,"icon":"🥤"},"cold":{"en":"cold","he":"קר","unit":2,"set":1,"tile":8,"icon":"🔤"},"color":{"en":"color","he":"צבע","unit":4,"set":12,"tile":-1,"icon":"🎨"},"come":{"en":"come","he":"לבוא","unit":2,"set":7,"tile":9,"icon":"🔤"},"come_back":{"en":"come back","he":"לחזור","tile":-1,"icon":"🔁"},"come_from":{"en":"come from","he":"לבוא מ־","tile":-1,"icon":"🔤"},"come_in":{"en":"come in","he":"להיכנס","unit":4,"set":5,"tile":-1,"icon":"🚪"},"come_on":{"en":"come on","he":"קדימה","tile":-1,"icon":"👋"},"computer":{"en":"computer","he":"מחשב","unit":1,"set":2,"tile":54,"icon":"🔤"},"cookie":{"en":"cookie","he":"עוגייה","unit":4,"set":4,"tile":89,"icon":"🔤"},"cool":{"en":"cool","he":"מגניב","unit":3,"set":10,"tile":-1,"icon":"😎"},"cross_the_street":{"en":"cross the street","he":"לחצות את הכביש","unit":4,"set":7,"tile":-1,"icon":"🚦"},"cut":{"en":"cut","he":"לחתוך","tile":-1,"icon":"✂️"},"dad":{"en":"dad","he":"אבא","tile":-1,"icon":"👨"},"dance":{"en":"dance","he":"לרקוד","unit":3,"set":10,"tile":-1,"icon":"💃"},"day":{"en":"day","he":"יום","unit":1,"set":11,"tile":-1,"icon":"📅"},"desk":{"en":"desk","he":"שולחן כתיבה","tile":-1,"icon":"📚"},"dinner":{"en":"dinner","he":"ארוחת ערב","unit":3,"set":2,"tile":66,"icon":"🔤"},"dirty":{"en":"dirty","he":"מלוכלך","unit":3,"set":1,"tile":65,"icon":"🔤"},"do":{"en":"do","he":"לעשות","tile":-1,"icon":"🔤"},"do_you_have":{"en":"Do you have …?","he":"יש לך …?","tile":-1,"icon":"❓"},"do_you_like":{"en":"Do you like …?","he":"את/ה אוהב/ת …?","tile":-1,"icon":"❓"},"do_you_want":{"en":"Do you want …?","he":"את/ה רוצה …?","tile":-1,"icon":"❓"},"doctor":{"en":"doctor","he":"רופא/ה","unit":3,"set":4,"tile":69,"icon":"🔤"},"does":{"en":"does","he":"עושה","tile":-1,"icon":"🔤"},"does_he":{"en":"Does he …?","he":"האם הוא …?","tile":-1,"icon":"❓"},"does_she":{"en":"Does she …?","he":"האם היא …?","tile":-1,"icon":"❓"},"dog":{"en":"dog","he":"כלב","tile":-1,"icon":"🐕"},"dolphin":{"en":"dolphin","he":"דולפין","tile":-1,"icon":"🐬"},"door":{"en":"door","he":"דלת","unit":5,"set":8,"tile":109,"icon":"🔤"},"down":{"en":"down","he":"למטה","tile":-1,"icon":"⬇️"},"draw":{"en":"draw","he":"לצייר","unit":5,"set":11,"tile":-1,"icon":"🎨"},"dress":{"en":"dress","he":"שמלה","unit":2,"set":4,"tile":10,"icon":"🔤"},"drink:n":{"en":"drink","he":"משקה","tile":-1,"icon":"🥤"},"drink:v":{"en":"drink","he":"לשתות","unit":3,"set":2,"tile":67,"icon":"🔤"},"drive":{"en":"drive","he":"לנהוג","tile":-1,"icon":"🚌"},"driver":{"en":"driver","he":"נהג/ת","unit":4,"set":7,"tile":-1,"icon":"🚌"},"duck":{"en":"duck","he":"ברווז","tile":-1,"icon":"🦆"},"ears":{"en":"ears","he":"אוזניים","unit":4,"set":6,"tile":-1,"icon":"👂"},"east":{"en":"east","he":"מזרח","unit":5,"set":9,"tile":-1,"icon":"🌅"},"eat":{"en":"eat","he":"לאכול","unit":2,"set":9,"tile":11,"icon":"🔤"},"egg":{"en":"egg","he":"ביצה","tile":-1,"icon":"🍳"},"eight":{"en":"eight","he":"שמונה","tile":-1,"icon":"🔢"},"elephant":{"en":"elephant","he":"פיל","unit":3,"set":6,"tile":72,"icon":"🔤"},"eleven":{"en":"eleven","he":"אחת עשרה","tile":-1,"icon":"🔢"},"england":{"en":"England","he":"אנגליה","tile":-1,"icon":"🇬🇧"},"english":{"en":"English","he":"אנגלית","unit":1,"set":8,"tile":-1,"icon":"🔤"},"eraser":{"en":"eraser","he":"מחק","unit":1,"set":1,"tile":49,"icon":"🔤"},"ethiopia":{"en":"Ethiopia","he":"אתיופיה","tile":-1,"icon":"🇪🇹"},"excuse_me_please":{"en":"Excuse me, please.","he":"סליחה, בבקשה","tile":-1,"icon":"🔤"},"eyes":{"en":"eyes","he":"עיניים","unit":2,"set":11,"tile":12,"icon":"🔤"},"face":{"en":"face","he":"פנים","unit":3,"set":3,"tile":-1,"icon":"🙂"},"family":{"en":"family","he":"משפחה","unit":1,"set":4,"tile":-1,"icon":"👨‍👩‍👧"},"farm":{"en":"farm","he":"חווה","unit":3,"set":6,"tile":73,"icon":"🔤"},"fast":{"en":"fast","he":"מהיר","tile":-1,"icon":"⚡"},"fat":{"en":"fat","he":"שמן","unit":5,"set":5,"tile":-1,"icon":"🔤"},"father":{"en":"father","he":"אבא","unit":2,"set":10,"tile":13,"icon":"🔤"},"favorite":{"en":"favorite","he":"אהוב, מועדף","unit":1,"set":9,"tile":-1,"icon":"❤️"},"feel":{"en":"feel","he":"להרגיש","tile":-1,"icon":"💭"},"finish":{"en":"finish","he":"סוף","tile":-1,"icon":"🏁"},"fire":{"en":"fire","he":"אש","unit":5,"set":6,"tile":107,"icon":"🔤"},"fish":{"en":"fish","he":"דג","tile":-1,"icon":"🦈"},"five":{"en":"five","he":"חמש","tile":-1,"icon":"🔢"},"floor":{"en":"floor","he":"רצפה","unit":3,"set":12,"tile":-1,"icon":"🪵"},"fly":{"en":"fly","he":"לעוף, לטוס","unit":1,"set":5,"tile":-1,"icon":"🕊️"},"food":{"en":"food","he":"אוכל","unit":1,"set":11,"tile":-1,"icon":"🍱"},"football":{"en":"football","he":"כדורגל","tile":-1,"icon":"⚽"},"for":{"en":"for","he":"עבור","tile":-1,"icon":"🔤"},"fork":{"en":"fork","he":"מזלג","unit":5,"set":2,"tile":98,"icon":"🔤"},"four":{"en":"four","he":"ארבע","tile":-1,"icon":"🔢"},"friday":{"en":"Friday","he":"יום שישי","tile":-1,"icon":"📅"},"friend":{"en":"friend","he":"חבר/ה","unit":1,"set":6,"tile":-1,"icon":"🤝"},"from":{"en":"from","he":"מ־","unit":4,"set":11,"tile":-1,"icon":"⬅️"},"fruit":{"en":"fruit","he":"פירות","unit":4,"set":3,"tile":-1,"icon":"🍇"},"fun":{"en":"fun","he":"כיף","tile":-1,"icon":"🎊"},"funny":{"en":"funny","he":"מצחיק","unit":2,"set":8,"tile":14,"icon":"🔤"},"game":{"en":"game","he":"משחק","unit":2,"set":6,"tile":15,"icon":"🔤"},"garden":{"en":"garden","he":"גינה","unit":5,"set":7,"tile":-1,"icon":"🌷"},"gift":{"en":"gift","he":"מתנה","tile":-1,"icon":"🎁"},"girl":{"en":"girl","he":"ילדה","tile":-1,"icon":"👧"},"go":{"en":"go","he":"ללכת, לנסוע","tile":-1,"icon":"🚶"},"go_down":{"en":"go down","he":"לרדת","unit":4,"set":11,"tile":-1,"icon":"⬇️"},"go_up":{"en":"go up","he":"לעלות","unit":4,"set":11,"tile":-1,"icon":"⬆️"},"going_to":{"en":"going to","he":"בדרך ל־","unit":4,"set":10,"tile":-1,"icon":"➡️"},"good":{"en":"good","he":"טוב","tile":-1,"icon":"✅"},"good_for_you":{"en":"good for you","he":"בריא","unit":2,"set":9,"tile":16,"icon":"🔤"},"good_idea":{"en":"Good idea.","he":"רעיון טוב","tile":-1,"icon":"💡"},"good_morning":{"en":"Good morning.","he":"בוקר טוב","tile":-1,"icon":"👋"},"goodbye":{"en":"Goodbye","he":"להתראות","tile":-1,"icon":"👋"},"grade":{"en":"grade","he":"כיתה","unit":1,"set":10,"tile":-1,"icon":"🏫"},"grandma":{"en":"grandma","he":"סבתא","tile":-1,"icon":"👵"},"grandpa":{"en":"grandpa","he":"סבא","tile":-1,"icon":"👴"},"grass":{"en":"grass","he":"דשא","unit":5,"set":6,"tile":-1,"icon":"🌿"},"gray":{"en":"gray","he":"אפור","tile":-1,"icon":"🩶"},"great":{"en":"great","he":"נהדר","unit":3,"set":10,"tile":-1,"icon":"🎉"},"green":{"en":"green","he":"ירוק","tile":-1,"icon":"🟢"},"ground":{"en":"ground","he":"קרקע","unit":5,"set":7,"tile":-1,"icon":"🌿"},"guitar":{"en":"guitar","he":"גיטרה","tile":-1,"icon":"🎸"},"hair":{"en":"hair","he":"שיער","unit":5,"set":4,"tile":-1,"icon":"💇"},"half_past":{"en":"half past","he":"השעה … וחצי","tile":-1,"icon":"⏰"},"hand":{"en":"hand","he":"יד","tile":-1,"icon":"✋"},"happy":{"en":"happy","he":"שמח","unit":1,"set":6,"tile":63,"icon":"🔤"},"has":{"en":"has","he":"יש ל־","tile":-1,"icon":"🔤"},"hat":{"en":"hat","he":"כובע","tile":-1,"icon":"🧢"},"have":{"en":"have","he":"יש ל־","tile":-1,"icon":"🔤"},"he":{"en":"he","he":"הוא","tile":-1,"icon":"👨"},"he_doesnt":{"en":"He doesn’t …","he":"הוא לא …","tile":-1,"icon":"💬"},"hebrew":{"en":"Hebrew","he":"עברית","unit":3,"set":11,"tile":-1,"icon":"🔤"},"hello":{"en":"hello","he":"שלום","tile":-1,"icon":"👋"},"helmet":{"en":"helmet","he":"קסדה","unit":4,"set":8,"tile":93,"icon":"🔤"},"help":{"en":"help","he":"לעזור","tile":-1,"icon":"🙌"},"hen":{"en":"hen","he":"תרנגולת","tile":-1,"icon":"🐔"},"her":{"en":"her","he":"שלה","tile":-1,"icon":"🔤"},"here":{"en":"here","he":"כאן","tile":-1,"icon":"📍"},"hero":{"en":"hero","he":"גיבור","unit":5,"set":3,"tile":103,"icon":"🔤"},"hi":{"en":"hi","he":"היי","tile":-1,"icon":"👋"},"high":{"en":"high","he":"גבוה","tile":-1,"icon":"⬆️"},"hippo":{"en":"hippo","he":"היפופוטם","tile":-1,"icon":"🦛"},"his":{"en":"his","he":"שלו","unit":5,"set":4,"tile":-1,"icon":"🔤"},"home":{"en":"home","he":"בית","unit":2,"set":7,"tile":17,"icon":"🔤"},"homework":{"en":"homework","he":"שיעורי בית","unit":1,"set":10,"tile":-1,"icon":"📓"},"horse":{"en":"horse","he":"סוס","unit":3,"set":6,"tile":74,"icon":"🔤"},"hospital":{"en":"hospital","he":"בית חולים","unit":3,"set":4,"tile":70,"icon":"🔤"},"hot":{"en":"hot","he":"חם","tile":-1,"icon":"🌞"},"hotel":{"en":"hotel","he":"בית מלון","unit":5,"set":7,"tile":-1,"icon":"🏨"},"house":{"en":"house","he":"בית","unit":1,"set":4,"tile":61,"icon":"🔤"},"how":{"en":"how","he":"איך","tile":-1,"icon":"❓"},"how_are_you":{"en":"How are you?","he":"מה שלומך?","tile":-1,"icon":"❓"},"how_are_you_going_to":{"en":"How are you going to …?","he":"איך את/ה נוסע/ת ל…?","tile":-1,"icon":"❓"},"how_do_you_feel":{"en":"How do you feel?","he":"איך את/ה מרגיש/ה?","tile":-1,"icon":"❓"},"how_many":{"en":"How many …?","he":"כמה …?","tile":-1,"icon":"❓"},"how_much":{"en":"How much …?","he":"כמה …?","tile":-1,"icon":"❓"},"how_old_are_you":{"en":"How old are you?","he":"בן כמה אתה או בת כמה את?","tile":-1,"icon":"❓"},"hungry":{"en":"hungry","he":"רעב","unit":3,"set":2,"tile":-1,"icon":"😋"},"i_can":{"en":"I can …","he":"אני יכול/ה …","tile":-1,"icon":"💬"},"i_cant":{"en":"I can’t …","he":"אני לא יכול/ה …","tile":-1,"icon":"💬"},"i_dont_have":{"en":"I don’t have …","he":"אין לי …","tile":-1,"icon":"💬"},"i_dont_know":{"en":"I don’t know …","he":"אני לא יודע/ת …","tile":-1,"icon":"💬"},"i_dont_want":{"en":"I don’t want …","he":"אני לא רוצה …","tile":-1,"icon":"💬"},"i_go_to_school":{"en":"I go to … school.","he":"אני לומד/ת בבית הספר …","tile":-1,"icon":"💬"},"i_know":{"en":"I know …","he":"אני יודע/ת …","tile":-1,"icon":"💬"},"i_live_in":{"en":"I live in …","he":"אני גר/ה ב…","tile":-1,"icon":"💬"},"i_want":{"en":"I want …","he":"אני רוצה …","tile":-1,"icon":"💬"},"im_fine":{"en":"I’m fine","he":"אני בסדר","tile":-1,"icon":"😌"},"ice_cream":{"en":"ice cream","he":"גלידה","unit":2,"set":9,"tile":18,"icon":"🔤"},"id_card":{"en":"ID card","he":"תעודת זהות","tile":-1,"icon":"🆔"},"idea":{"en":"idea","he":"רעיון","tile":-1,"icon":"💡"},"im_years_old":{"en":"I’m … years old.","he":"אני בן/בת …","tile":-1,"icon":"💬"},"im_good_at":{"en":"I’m good at …","he":"אני טוב/ה ב…","tile":-1,"icon":"💬"},"in":{"en":"in","he":"ב־","tile":-1,"icon":"🔤"},"in_front_of":{"en":"in front of","he":"לפני","unit":5,"set":7,"tile":-1,"icon":"👣"},"israel":{"en":"Israel","he":"ישראל","tile":-1,"icon":"🇮🇱"},"it":{"en":"it","he":"זה","tile":-1,"icon":"🔤"},"its":{"en":"it’s","he":"זה","tile":-1,"icon":"🔤"},"its_oclock":{"en":"It’s … o’clock.","he":"השעה …","tile":-1,"icon":"⏰"},"its_street":{"en":"It’s … Street.","he":"זהו רחוב …","tile":-1,"icon":"💬"},"its_half_past":{"en":"It’s half past …","he":"השעה … וחצי","tile":-1,"icon":"⏰"},"jerusalem":{"en":"Jerusalem","he":"ירושלים","tile":-1,"icon":"🇮🇱"},"juice":{"en":"juice","he":"מיץ","unit":4,"set":1,"tile":83,"icon":"🔤"},"jump":{"en":"jump","he":"לקפוץ","tile":-1,"icon":"🦘"},"karate":{"en":"karate","he":"קראטה","tile":-1,"icon":"🥋"},"key":{"en":"key","he":"מפתח","unit":5,"set":8,"tile":110,"icon":"🔤"},"kid":{"en":"kid","he":"ילד/ה","unit":5,"set":12,"tile":-1,"icon":"🧒"},"king":{"en":"king","he":"מלך","unit":5,"set":3,"tile":100,"icon":"🔤"},"kitchen":{"en":"kitchen","he":"מטבח","unit":4,"set":4,"tile":91,"icon":"🔤"},"kite":{"en":"kite","he":"עפיפון","tile":-1,"icon":"🪁"},"kitten":{"en":"kitten","he":"חתלתול","unit":3,"set":7,"tile":75,"icon":"🔤"},"knife":{"en":"knife","he":"סכין","unit":5,"set":2,"tile":99,"icon":"🔤"},"know":{"en":"know","he":"לדעת","tile":-1,"icon":"💭"},"lake":{"en":"lake","he":"אגם","unit":5,"set":6,"tile":108,"icon":"🔤"},"lamp":{"en":"lamp","he":"מנורה","tile":-1,"icon":"💡"},"learn":{"en":"learn","he":"ללמוד","unit":1,"set":9,"tile":-1,"icon":"🔤"},"left":{"en":"left","he":"שמאל","unit":5,"set":9,"tile":-1,"icon":"⬅️"},"lesson":{"en":"lesson","he":"שיעור","unit":1,"set":9,"tile":-1,"icon":"🏫"},"lets":{"en":"Let’s","he":"בואו","tile":-1,"icon":"🔤"},"lets_go":{"en":"Let’s go …","he":"בואו נלך …","tile":-1,"icon":"💬"},"letter":{"en":"letter","he":"אות","tile":-1,"icon":"✉️"},"like":{"en":"like","he":"לאהוב","tile":-1,"icon":"❤️"},"lion":{"en":"lion","he":"אריה","unit":3,"set":7,"tile":76,"icon":"🔤"},"listen":{"en":"listen","he":"להאזין","unit":3,"set":4,"tile":-1,"icon":"👂"},"little":{"en":"little","he":"קטן","unit":4,"set":4,"tile":-1,"icon":"🐣"},"live":{"en":"live","he":"לגור","tile":-1,"icon":"🏠"},"living_room":{"en":"living room","he":"סלון","unit":4,"set":5,"tile":-1,"icon":"🛋️"},"long":{"en":"long","he":"ארוך","tile":-1,"icon":"📏"},"look":{"en":"look","he":"להסתכל","tile":-1,"icon":"👀"},"lots_of":{"en":"lots of …","he":"הרבה …","tile":-1,"icon":"💬"},"lunch":{"en":"lunch","he":"ארוחת צהריים","unit":1,"set":11,"tile":-1,"icon":"🍱"},"mad":{"en":"mad","he":"כועס","tile":-1,"icon":"😠"},"magic":{"en":"magic","he":"קסם","unit":4,"set":6,"tile":-1,"icon":"🪄"},"make":{"en":"make","he":"להכין","unit":2,"set":9,"tile":19,"icon":"🔤"},"man":{"en":"man","he":"איש","tile":-1,"icon":"👨"},"math":{"en":"math","he":"מתמטיקה","unit":1,"set":8,"tile":-1,"icon":"➕"},"me":{"en":"me","he":"אותי, לי","unit":1,"set":12,"tile":-1,"icon":"🙋"},"meal":{"en":"meal","he":"ארוחה","unit":5,"set":1,"tile":-1,"icon":"🍱"},"meat":{"en":"meat","he":"בשר","unit":4,"set":3,"tile":-1,"icon":"🥩"},"meet":{"en":"meet","he":"לפגוש","unit":1,"set":6,"tile":-1,"icon":"🤝"},"men":{"en":"men","he":"גברים","tile":-1,"icon":"👥"},"menu":{"en":"menu","he":"תפריט","unit":4,"set":2,"tile":-1,"icon":"📜"},"mexico":{"en":"Mexico","he":"מקסיקו","tile":-1,"icon":"🇲🇽"},"mice":{"en":"mice","he":"עכברים","tile":-1,"icon":"🐁"},"milk":{"en":"milk","he":"חלב","tile":-1,"icon":"🥛"},"mom":{"en":"mom","he":"אמא","tile":-1,"icon":"👩"},"monday":{"en":"Monday","he":"יום שני","tile":-1,"icon":"📅"},"monkey":{"en":"monkey","he":"קוף","unit":4,"set":6,"tile":90,"icon":"🔤"},"morning":{"en":"morning","he":"בוקר","tile":-1,"icon":"🌅"},"mother":{"en":"mother","he":"אמא","unit":2,"set":10,"tile":20,"icon":"🔤"},"mouse":{"en":"mouse","he":"עכבר","unit":5,"set":5,"tile":106,"icon":"🔤"},"mouth":{"en":"mouth","he":"פה","unit":2,"set":11,"tile":21,"icon":"🔤"},"mr":{"en":"Mr.","he":"מר","tile":-1,"icon":"🧑"},"music":{"en":"music","he":"מוזיקה","unit":1,"set":8,"tile":-1,"icon":"🎵"},"my":{"en":"my","he":"שלי","tile":-1,"icon":"🔤"},"my_favorite_is":{"en":"My favorite … is …","he":"ה… האהוב עליי הוא …","tile":-1,"icon":"💬"},"my_name_is":{"en":"My name is …","he":"שמי …","tile":-1,"icon":"💬"},"name":{"en":"name","he":"שם","tile":-1,"icon":"🪪"},"near":{"en":"near","he":"קרוב ל־","unit":2,"set":5,"tile":22,"icon":"🔤"},"need":{"en":"need","he":"צריך/ה","unit":1,"set":12,"tile":-1,"icon":"🙋"},"new":{"en":"new","he":"חדש","unit":1,"set":7,"tile":-1,"icon":"🆕"},"next_to":{"en":"next to","he":"ליד","unit":4,"set":9,"tile":-1,"icon":"↔️"},"nice":{"en":"nice","he":"נחמד","unit":1,"set":6,"tile":-1,"icon":"🤝"},"nine":{"en":"nine","he":"תשע","tile":-1,"icon":"🔢"},"no":{"en":"no","he":"לא","tile":-1,"icon":"🚫"},"noon":{"en":"noon","he":"שתים עשרה בצהריים","unit":5,"set":2,"tile":-1,"icon":"🕛"},"north":{"en":"north","he":"צפון","unit":5,"set":9,"tile":-1,"icon":"🧭"},"nose":{"en":"nose","he":"אף","unit":2,"set":11,"tile":23,"icon":"🔤"},"not":{"en":"not","he":"לא","tile":-1,"icon":"🚫"},"notebook":{"en":"notebook","he":"מחברת","unit":1,"set":1,"tile":50,"icon":"🔤"},"now":{"en":"now","he":"עכשיו","unit":4,"set":8,"tile":-1,"icon":"⌚"},"oclock":{"en":"o’clock","he":"השעה …","tile":-1,"icon":"⏰"},"okay":{"en":"okay","he":"בסדר","unit":2,"set":12,"tile":24,"icon":"🔤"},"old":{"en":"old","he":"זקן, ישן","unit":2,"set":10,"tile":25,"icon":"🔤"},"on":{"en":"on","he":"על","tile":-1,"icon":"🔤"},"one":{"en":"one","he":"אחת","tile":-1,"icon":"🔢"},"open":{"en":"open","he":"לפתוח","unit":5,"set":8,"tile":-1,"icon":"🔓"},"orange:color":{"en":"orange","he":"כתום","tile":-1,"icon":"🟠"},"orange:fruit":{"en":"orange","he":"תפוז","tile":-1,"icon":"🍊"},"page":{"en":"page","he":"עמוד","tile":-1,"icon":"📄"},"pajamas":{"en":"pajamas","he":"פיג׳מה","tile":-1,"icon":"🌙"},"pants":{"en":"pants","he":"מכנסיים","unit":2,"set":2,"tile":26,"icon":"🔤"},"paper":{"en":"paper","he":"נייר","unit":1,"set":2,"tile":55,"icon":"🔤"},"park":{"en":"park","he":"פארק","unit":2,"set":5,"tile":27,"icon":"🔤"},"party":{"en":"party","he":"מסיבה","unit":3,"set":9,"tile":-1,"icon":"🎉"},"pen":{"en":"pen","he":"עט","tile":-1,"icon":"🖊️"},"pencil":{"en":"pencil","he":"עיפרון","unit":1,"set":1,"tile":51,"icon":"🔤"},"penguin":{"en":"penguin","he":"פינגווין","unit":3,"set":8,"tile":77,"icon":"🔤"},"people":{"en":"people","he":"אנשים","unit":3,"set":4,"tile":-1,"icon":"👥"},"peru":{"en":"Peru","he":"פרו","tile":-1,"icon":"🇵🇪"},"pet":{"en":"pet","he":"חיית מחמד","tile":-1,"icon":"🐾"},"phone":{"en":"phone","he":"טלפון","tile":-1,"icon":"☎️"},"phone_number":{"en":"phone number","he":"מספר טלפון","unit":1,"set":7,"tile":-1,"icon":"☎️"},"picture":{"en":"picture","he":"תמונה","unit":2,"set":11,"tile":28,"icon":"🔤"},"pink":{"en":"pink","he":"ורוד","unit":4,"set":12,"tile":-1,"icon":"🩷"},"place":{"en":"place","he":"מקום","tile":-1,"icon":"📍"},"plane":{"en":"plane","he":"מטוס","unit":4,"set":10,"tile":95,"icon":"🔤"},"play":{"en":"play","he":"לשחק","unit":2,"set":5,"tile":29,"icon":"🔤"},"please":{"en":"please","he":"בבקשה","unit":1,"set":12,"tile":-1,"icon":"🙋"},"please_tell_me":{"en":"Please tell me …","he":"בבקשה ספרו לי …","tile":-1,"icon":"💬"},"police":{"en":"police","he":"משטרה","unit":4,"set":9,"tile":-1,"icon":"🚓"},"police_station":{"en":"police station","he":"תחנת משטרה","tile":-1,"icon":"🚓"},"policeman":{"en":"policeman","he":"שוטר","tile":-1,"icon":"🚓"},"policewoman":{"en":"policewoman","he":"שוטרת","tile":-1,"icon":"🚓"},"pool":{"en":"pool","he":"בריכה","unit":2,"set":12,"tile":30,"icon":"🔤"},"potato":{"en":"potato","he":"תפוח אדמה","unit":4,"set":2,"tile":84,"icon":"🔤"},"pupil":{"en":"pupil","he":"תלמיד/ה","unit":1,"set":3,"tile":58,"icon":"🔤"},"queen":{"en":"queen","he":"מלכה","unit":5,"set":3,"tile":101,"icon":"🔤"},"rabbit":{"en":"rabbit","he":"ארנב","tile":-1,"icon":"🐇"},"rain":{"en":"rain","he":"גשם","unit":4,"set":11,"tile":-1,"icon":"🌧️"},"rainy":{"en":"rainy","he":"גשום","tile":-1,"icon":"🌧️"},"read":{"en":"read","he":"לקרוא","tile":-1,"icon":"📖"},"red":{"en":"red","he":"אדום","tile":-1,"icon":"🔴"},"rest":{"en":"rest","he":"לנוח","tile":-1,"icon":"😴"},"ride":{"en":"ride","he":"לרכוב, לנסוע","unit":3,"set":5,"tile":-1,"icon":"🚴"},"right":{"en":"right","he":"ימין","unit":5,"set":10,"tile":-1,"icon":"👉"},"room":{"en":"room","he":"חדר","tile":-1,"icon":"🚪"},"run":{"en":"run","he":"לרוץ","tile":-1,"icon":"🏃"},"russia":{"en":"Russia","he":"רוסיה","tile":-1,"icon":"🇷🇺"},"sad":{"en":"sad","he":"עצוב","tile":-1,"icon":"😢"},"saturday":{"en":"Saturday","he":"שבת","tile":-1,"icon":"📅"},"say":{"en":"say","he":"להגיד","unit":5,"set":10,"tile":-1,"icon":"💬"},"scared":{"en":"scared","he":"מפחד","unit":3,"set":3,"tile":-1,"icon":"😨"},"school":{"en":"school","he":"בית ספר","unit":1,"set":3,"tile":57,"icon":"🔤"},"sea":{"en":"sea","he":"ים","unit":3,"set":8,"tile":-1,"icon":"🌊"},"see":{"en":"see","he":"לראות","unit":1,"set":5,"tile":-1,"icon":"👀"},"seven":{"en":"seven","he":"שבע","tile":-1,"icon":"🔢"},"she":{"en":"she","he":"היא","tile":-1,"icon":"👩"},"she_doesnt":{"en":"She doesn’t …","he":"היא לא …","tile":-1,"icon":"💬"},"shirt":{"en":"shirt","he":"חולצה","unit":2,"set":2,"tile":31,"icon":"🔤"},"shoes":{"en":"shoes","he":"נעליים","unit":2,"set":2,"tile":32,"icon":"🔤"},"short":{"en":"short","he":"קצר, נמוך","unit":5,"set":10,"tile":-1,"icon":"📏"},"show":{"en":"show","he":"מופע","unit":5,"set":11,"tile":-1,"icon":"🎪"},"show_me":{"en":"Show me …","he":"הראו לי …","tile":-1,"icon":"💬"},"sing":{"en":"sing","he":"לשיר","tile":-1,"icon":"🎵"},"sister":{"en":"sister","he":"אחות","unit":1,"set":4,"tile":60,"icon":"🔤"},"sit":{"en":"sit","he":"לשבת","tile":-1,"icon":"🪑"},"six":{"en":"six","he":"שש","tile":-1,"icon":"🔢"},"skateboard":{"en":"skateboard","he":"סקייטבורד","tile":-1,"icon":"🛹"},"sky":{"en":"sky","he":"שמיים","unit":2,"set":3,"tile":33,"icon":"🔤"},"sleep":{"en":"sleep","he":"לישון","unit":2,"set":7,"tile":34,"icon":"🔤"},"slow":{"en":"slow","he":"איטי","tile":-1,"icon":"🐌"},"slowly":{"en":"slowly","he":"לאט","unit":4,"set":8,"tile":-1,"icon":"🐌"},"small":{"en":"small","he":"קטן","tile":-1,"icon":"🐣"},"smile":{"en":"smile","he":"לחייך","unit":3,"set":3,"tile":68,"icon":"🔤"},"snow":{"en":"snow","he":"שלג","unit":2,"set":4,"tile":35,"icon":"🔤"},"snowboard":{"en":"snowboard","he":"גלשן שלג","tile":-1,"icon":"🏂"},"snowman":{"en":"snowman","he":"איש שלג","tile":-1,"icon":"⛄"},"snowy":{"en":"snowy","he":"מושלג","tile":-1,"icon":"⛄"},"socks":{"en":"socks","he":"גרביים","unit":2,"set":2,"tile":36,"icon":"🔤"},"soft":{"en":"soft","he":"רך","tile":-1,"icon":"🧊"},"song":{"en":"song","he":"שיר","tile":-1,"icon":"🎵"},"soup":{"en":"soup","he":"מרק","unit":4,"set":2,"tile":85,"icon":"🔤"},"south":{"en":"south","he":"דרום","unit":5,"set":9,"tile":-1,"icon":"🧭"},"sports":{"en":"sports","he":"ספורט","unit":1,"set":9,"tile":-1,"icon":"🏅"},"spring":{"en":"spring","he":"אביב","unit":2,"set":4,"tile":37,"icon":"🔤"},"stand":{"en":"stand","he":"לעמוד","unit":2,"set":6,"tile":38,"icon":"🔤"},"star":{"en":"star","he":"כוכב","unit":5,"set":11,"tile":111,"icon":"🔤"},"start":{"en":"start","he":"להתחיל","unit":5,"set":10,"tile":-1,"icon":"🏁"},"station":{"en":"station","he":"תחנה","unit":4,"set":9,"tile":-1,"icon":"🚉"},"store":{"en":"store","he":"חנות","unit":2,"set":4,"tile":39,"icon":"🔤"},"story":{"en":"story","he":"סיפור","unit":5,"set":3,"tile":-1,"icon":"📖"},"street":{"en":"street","he":"רחוב","tile":-1,"icon":"🚦"},"summer":{"en":"summer","he":"קיץ","unit":2,"set":3,"tile":40,"icon":"🔤"},"sun":{"en":"sun","he":"שמש","tile":-1,"icon":"🌞"},"sunday":{"en":"Sunday","he":"יום ראשון","tile":-1,"icon":"📅"},"sunny":{"en":"sunny","he":"בהיר, שטוף שמש","unit":2,"set":3,"tile":41,"icon":"🔤"},"supermarket":{"en":"supermarket","he":"סופרמרקט","tile":-1,"icon":"🛒"},"swim":{"en":"swim","he":"לשחות","tile":-1,"icon":"🏊"},"swimsuit":{"en":"swimsuit","he":"בגד ים","unit":3,"set":10,"tile":-1,"icon":"🩱"},"table":{"en":"table","he":"שולחן","unit":3,"set":12,"tile":-1,"icon":"🪵"},"take":{"en":"take","he":"לקחת","unit":3,"set":11,"tile":-1,"icon":"🫴"},"talk":{"en":"talk","he":"לדבר","unit":1,"set":5,"tile":-1,"icon":"💬"},"tall":{"en":"tall","he":"גבוה","tile":-1,"icon":"⬆️"},"teacher":{"en":"teacher","he":"מורה","unit":1,"set":3,"tile":56,"icon":"🔤"},"tell":{"en":"tell","he":"לספר, להגיד","tile":-1,"icon":"💬"},"ten":{"en":"ten","he":"עשר","tile":-1,"icon":"🔢"},"test":{"en":"test","he":"מבחן","tile":-1,"icon":"📄"},"text":{"en":"text","he":"לשלוח הודעה","tile":-1,"icon":"💬"},"thank_you":{"en":"thank you","he":"תודה","tile":-1,"icon":"🙋"},"thanks":{"en":"thanks","he":"תודה","unit":1,"set":12,"tile":-1,"icon":"🙋"},"the":{"en":"the","he":"ה־","tile":-1,"icon":"🔤"},"there":{"en":"there","he":"שם","tile":-1,"icon":"📍"},"there_are":{"en":"There are …","he":"יש …","tile":-1,"icon":"💬"},"theres":{"en":"There’s …","he":"יש …","tile":-1,"icon":"💬"},"they":{"en":"they","he":"הם, הן","unit":2,"set":10,"tile":42,"icon":"🔤"},"thirsty":{"en":"thirsty","he":"צמא","unit":3,"set":2,"tile":-1,"icon":"🥤"},"this":{"en":"this","he":"זה, זאת","unit":3,"set":11,"tile":-1,"icon":"👉"},"three":{"en":"three","he":"שלוש","tile":-1,"icon":"🔢"},"thursday":{"en":"Thursday","he":"יום חמישי","tile":-1,"icon":"📅"},"time":{"en":"time","he":"זמן, שעה","tile":-1,"icon":"⏰"},"tired":{"en":"tired","he":"עייף","unit":3,"set":3,"tile":-1,"icon":"😴"},"to":{"en":"to","he":"אל, עד","tile":-1,"icon":"➡️"},"today_is":{"en":"Today is …","he":"היום …","tile":-1,"icon":"📅"},"together":{"en":"together","he":"ביחד","tile":-1,"icon":"👥"},"tomato":{"en":"tomato","he":"עגבנייה","unit":4,"set":2,"tile":86,"icon":"🔤"},"too":{"en":"too","he":"גם","tile":-1,"icon":"➕"},"town":{"en":"town","he":"עיר, יישוב","unit":1,"set":7,"tile":-1,"icon":"🏘️"},"train":{"en":"train","he":"רכבת","unit":4,"set":9,"tile":94,"icon":"🔤"},"tree":{"en":"tree","he":"עץ","tile":-1,"icon":"🌳"},"tricks":{"en":"tricks","he":"פעלולים","unit":3,"set":7,"tile":-1,"icon":"🎪"},"truck":{"en":"truck","he":"משאית","unit":4,"set":10,"tile":-1,"icon":"🚚"},"try":{"en":"try","he":"לנסות","unit":3,"set":7,"tile":-1,"icon":"🎯"},"tuesday":{"en":"Tuesday","he":"יום שלישי","tile":-1,"icon":"📅"},"turn":{"en":"turn","he":"לפנות","tile":-1,"icon":"↩️"},"turtle":{"en":"turtle","he":"צב","unit":3,"set":8,"tile":78,"icon":"🔤"},"twelve":{"en":"twelve","he":"שתים עשרה","tile":-1,"icon":"🔢"},"two":{"en":"two","he":"שתיים","tile":-1,"icon":"🔢"},"under":{"en":"under","he":"מתחת","tile":-1,"icon":"⬇️"},"van":{"en":"van","he":"טנדר","tile":-1,"icon":"🚚"},"very":{"en":"very","he":"מאוד","tile":-1,"icon":"🔤"},"wake_up":{"en":"wake up","he":"להתעורר","unit":3,"set":1,"tile":-1,"icon":"⏰"},"walk":{"en":"walk","he":"ללכת ברגל","unit":3,"set":5,"tile":-1,"icon":"🚶"},"wall":{"en":"wall","he":"קיר","tile":-1,"icon":"🧱"},"want":{"en":"want","he":"לרצות","unit":1,"set":11,"tile":-1,"icon":"🙋"},"warm":{"en":"warm","he":"חמים","tile":-1,"icon":"🌞"},"watch":{"en":"watch","he":"לצפות","tile":-1,"icon":"👀"},"water":{"en":"water","he":"מים","tile":-1,"icon":"💧"},"we":{"en":"we","he":"אנחנו","tile":-1,"icon":"👥"},"wear":{"en":"wear","he":"ללבוש","tile":-1,"icon":"👚"},"weather":{"en":"weather","he":"מזג אוויר","tile":-1,"icon":"☁️"},"wednesday":{"en":"Wednesday","he":"יום רביעי","tile":-1,"icon":"📅"},"week":{"en":"week","he":"שבוע","unit":1,"set":10,"tile":-1,"icon":"📅"},"west":{"en":"west","he":"מערב","tile":-1,"icon":"🧭"},"wet":{"en":"wet","he":"רטוב","tile":-1,"icon":"💧"},"what":{"en":"what","he":"מה","tile":-1,"icon":"❓"},"what_are_you_good_at":{"en":"What are you good at?","he":"במה את/ה טוב/ה?","tile":-1,"icon":"❓"},"what_do_you_want_to_do":{"en":"What do you want to do …?","he":"מה את/ה רוצה לעשות …?","tile":-1,"icon":"❓"},"what_time_is_it":{"en":"What time is it?","he":"מה השעה?","tile":-1,"icon":"⏰"},"whats_the_weather_today":{"en":"What’s the weather today?","he":"מה מזג האוויר היום?","tile":-1,"icon":"☁️"},"whats_your":{"en":"What’s your …?","he":"מה ה… שלך?","tile":-1,"icon":"❓"},"whats_your_favorite":{"en":"What’s your favorite …?","he":"מה ה… האהוב עליך?","tile":-1,"icon":"❓"},"whats_your_name":{"en":"What’s your name?","he":"מה שמך?","tile":-1,"icon":"❓"},"when":{"en":"when","he":"מתי","tile":-1,"icon":"⏰"},"where":{"en":"where","he":"היכן","tile":-1,"icon":"📍"},"where_do_you_live":{"en":"Where do you live?","he":"איפה את/ה גר/ה?","tile":-1,"icon":"❓"},"white":{"en":"white","he":"לבן","tile":-1,"icon":"⚪"},"who":{"en":"who","he":"מי","tile":-1,"icon":"❓"},"why":{"en":"why","he":"למה","tile":-1,"icon":"❓"},"win":{"en":"win","he":"לנצח","tile":-1,"icon":"🎯"},"wind":{"en":"wind","he":"רוח","tile":-1,"icon":"🌬️"},"window":{"en":"window","he":"חלון","tile":-1,"icon":"🪟"},"windy":{"en":"windy","he":"עם רוחות חזקות","tile":-1,"icon":"🌬️"},"winter":{"en":"winter","he":"חורף","tile":-1,"icon":"⛄"},"with":{"en":"with","he":"עם","tile":-1,"icon":"↔️"},"wolf":{"en":"wolf","he":"זאב","tile":-1,"icon":"🐺"},"woman":{"en":"woman","he":"אישה","tile":-1,"icon":"👩"},"women":{"en":"women","he":"נשים","tile":-1,"icon":"👥"},"wood":{"en":"wood","he":"עץ כחומר","tile":-1,"icon":"🪵"},"work":{"en":"work","he":"לעבוד","tile":-1,"icon":"💼"},"wow":{"en":"wow","he":"וואו","tile":-1,"icon":"🎊"},"write":{"en":"write","he":"לכתוב","unit":1,"set":10,"tile":-1,"icon":"✍️"},"yellow":{"en":"yellow","he":"צהוב","tile":-1,"icon":"🟡"},"yes":{"en":"yes","he":"כן","tile":-1,"icon":"✅"},"you":{"en":"you","he":"את, אתה, אתם, אתן","tile":-1,"icon":"🔤"},"your":{"en":"your","he":"שלך, שלכם, שלכן","tile":-1,"icon":"🔤"},"yourself":{"en":"yourself","he":"את עצמך","tile":-1,"icon":"🔤"},"zero":{"en":"zero","he":"אפס","tile":-1,"icon":"🔢"},"fly_a_kite":{"en":"fly a kite","he":"להעיף עפיפון","unit":2,"set":8,"tile":43,"icon":"🔤"},"play_football":{"en":"play football","he":"לשחק כדורגל","unit":2,"set":6,"tile":44,"icon":"🔤"},"read_a_book":{"en":"read a book","he":"לקרוא ספר","unit":2,"set":7,"tile":45,"icon":"🔤"}}, bird='<img src="./sprite.webp" alt="פיפ" class="',pip=bird+'pip">',mini=bird+'mini">';</script>
 <script>const $=id=>document.getElementById(id), app=$('app');let keys=Object.keys(data).filter(k=>data[k].unit===2)
@@ -533,18 +577,40 @@ function render(body){if(rush){cancelAnimationFrame(rush.raf);rush=null;} if(arc
 }
 const panel=body=>render('<section class="panel focus">'+body+'</section>')
 const back='<button class="pale" onclick="home()">מסך הבית</button>'
+const lastPlayerKey='skyPost:v1:lastPlayer'
+function rememberPlayer(){
+ try{localStorage.setItem(lastPlayerKey,pid)}catch{warn()}
+}
+function welcome(){
+ const ids=profiles()
+ if(!ids.length)return home()
+ let id
+ try{id=localStorage.getItem(lastPlayerKey)}catch{warn()}
+ // Older saves have no selection history. Suggest the most frequently saved profile.
+ if(!ids.includes(id))id=ids.reduce((best,k)=>read(k).rev>read(best).rev?k:best)
+ const p=read(id),name='<bdi>'+esc(p.name)+'</bdi>'
+ panel(`<div class="returnPlayer">
+ <div aria-hidden="true">${p.avatar}</div>
+ <button class="gold" onclick="selectPlayer('${id}')"><strong>להמשיך עם ${name}</strong> ◀</button>
+ <button class="pale" onclick="players()">לא ${name}? החלפת שחקן</button>
+ </div><div class="row">${mobileButton}${parentsButton}</div>`)
+}
 function players(){
- panel('<div class="between"><strong>מי משחק עכשיו?</strong>'+back+'</div><div class="row">'+mobileButton+parentsButton+'</div>'+profiles().map(id=>{
+ const saved=profiles()
+ panel('<div class="between"><strong>מי משחק עכשיו?</strong>'+back+'</div><div class="row">'+mobileButton+parentsButton+'</div>'+saved.map(id=>{
  let p=read(id);return '<button class="wide pale" onclick="selectPlayer(\''+id+'\')">'+p.avatar+' '+esc(p.name)+'<small dir="ltr">⭐ '+p.done.length+' / 18</small></button>'
- }).join('')+'<h3>שחקן חדש</h3><form onsubmit="create(event)"><input id="nickname" maxlength="12" placeholder="כינוי בלבד" aria-label="כינוי" required><p></p><div class="row">'+symbols.map((a,i)=>'<label><input style="min-height:auto" type="radio" name="avatar" value="'+i+'" '+(i===profiles().length%8?'checked':'')+'>'+a+'</label>').join('')+'</div><p></p><button class="gold">יוצאים לדרך</button></form><p class="quiet" style="margin-top:24px">ההתקדמות נשמרת בדפדפן הזה בלבד. כל מי שמשתמש בו יכול לפתוח את השמירה.</p>')
+ }).join('')+(saved.length?'<details class="newPlayer"><summary>＋ יצירת שחקן חדש</summary>':'<h3>שחקן חדש</h3>')+'<form onsubmit="create(event)"><input id="nickname" maxlength="12" placeholder="כינוי בלבד" aria-label="כינוי" required><p></p><div class="row">'+symbols.map((a,i)=>'<label><input style="min-height:auto" type="radio" name="avatar" value="'+i+'" '+(i===saved.length%8?'checked':'')+'>'+a+'</label>').join('')+'</div><p></p><button class="gold">יוצאים לדרך</button></form>'+(saved.length?'</details>':'')+'<p class="quiet" style="margin-top:24px">ההתקדמות נשמרת בדפדפן הזה בלבד. כל מי שמשתמש בו יכול לפתוח את השמירה.</p>')
 }
 function create(e){
  e.preventDefault();let name=$('nickname').value.trim();if(!name)return
  pid=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)
  player={v:1,rev:0,name,avatar:symbols[+new FormData(e.target).get('avatar')],done:[],words:{},runs:{},current:null}
- save();applyUnit();if(pendingGame==='worlds')selectWorld();else if(pendingGame==='dictionary')dictionary();else if(pendingGame==='daily')daily();else if(pendingGame==='book')book();else if(pendingGame==='journey')journey();else if(pendingGame==='arcade')arcade();else if(pendingGame==='shop')shop();else if(pendingGame==='dive')dive();else takeoff()
+ save();rememberPlayer();applyUnit();if(pendingGame==='worlds')selectWorld();else if(pendingGame==='dictionary')dictionary();else if(pendingGame==='daily')daily();else if(pendingGame==='book')book();else if(pendingGame==='journey')journey();else if(pendingGame==='arcade')arcade();else if(pendingGame==='shop')shop();else if(pendingGame==='dive')dive();else takeoff()
 }
-function selectPlayer(id){pid=id;player=read(id);applyUnit();if(pendingGame==='worlds')selectWorld();else if(pendingGame==='dictionary')dictionary();else if(pendingGame==='daily')daily();else if(pendingGame==='book')book();else if(pendingGame==='journey')journey();else if(pendingGame==='arcade')arcade();else if(pendingGame==='shop')shop();else if(pendingGame==='dive')dive();else home()}
+function selectPlayer(id){
+ const selected=read(id)
+ if(!selected)return players()
+ pid=id;player=selected;rememberPlayer();applyUnit();if(pendingGame==='worlds')selectWorld();else if(pendingGame==='dictionary')dictionary();else if(pendingGame==='daily')daily();else if(pendingGame==='book')book();else if(pendingGame==='journey')journey();else if(pendingGame==='arcade')arcade();else if(pendingGame==='shop')shop();else if(pendingGame==='dive')dive();else home()}
 function next(){return player?.current??missions.findIndex((_,n)=>!player?.done.includes(n))}
 function practiceMap(){
  let n=next(),count=player?.done.length||0
@@ -998,14 +1064,14 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)reefPause()
 
 
 let arc=null
-const titles=['מרוץ טורבו','אי המטמון','מטבח משוגע','קסם הדרקון','מסלולי טיסה','לגונת המילים','כביש העננים','נהר הפלא','זנב ניאון','מגדל הקרח']
+const titles=['מרוץ טורבו','אי המטמון','מטבח משוגע','קסם הדרקון','מסלולי טיסה','לגונת המילים','כביש העננים','נהר הפלא','זנב ניאון','מגדל הקרח','דבורת הרוח','בעיטות עונשין']
 const tips=['עוברים נתיב בחצים או בלחיצה על הכביש. מתחמקים מהמחסומים ואוספים את התרגום הנכון.','הופכים שני קלפים בכל תור. מצאו זוגות באנגלית ובעברית כדי לפתוח את תיבת האוצר.','זוכרים את ההזמנה משמאל לימין. גוררים תוספות אל הפיצה או לוחצים עליהן לפי התרגומים ומגישים לפני שהפיצה מתקררת לקבלת בונוס.','כשהאור הזהוב מגיע לתרגום הנכון לוחצים על כפתור הקסם או על רווח. כל הצלחה מחזקת את הדרקון.']
 const pos=i=>['0% 0%','100% 0%','0% 100%','100% 100%'][i]
 const shopBtn='<button onclick="shop()">🛍️ חנות</button>'
 function arcade(){
  if(!player){pendingGame='arcade';return players()}
  pendingGame=null
- render('<section class="panel" id="arcade"><div class="between">'+back+shopBtn+'<strong>★ '+(player.stars||0)+'</strong></div><button onclick="selectWorld()">עולמות · יחידה '+unit+'</button><h2>אתגרי מיומנות</h2><div class="rushGrid">'+[6,7,8,9].map(rushCard).join('')+'</div><h2>משחקי הפארק</h2><div class="arcgrid">'+[4,5,0,1,2,3].map(i=>`<button onclick="pickGame(${i})"><span class="thumb ${i===4?'sky':i===5?'ocean':''}" style="--pos:${pos(i)}">${i===4?'<span class="coverPip"></span>':i===2?plate(0):art([0,5,0,12,0,8][i])}</span><strong>${titles[i]}</strong></button>`).join('')+'</div><p></p><button class="pale" onclick="practice()">תרגול נוסף</button></section>')
+ render('<section class="panel" id="arcade"><div class="between">'+back+shopBtn+'<strong>★ '+(player.stars||0)+'</strong></div><button onclick="selectWorld()">עולמות · יחידה '+unit+'</button><h2>אתגרי מיומנות</h2><div class="rushGrid">'+[6,7,8,9,10,11].map(rushCard).join('')+'</div><h2>משחקי הפארק</h2><div class="arcgrid">'+[4,5,0,1,2,3].map(i=>`<button onclick="pickGame(${i})"><span class="thumb ${i===4?'sky':i===5?'ocean':''}" style="--pos:${pos(i)}">${i===4?'<span class="coverPip"></span>':i===2?plate(0):art([0,5,0,12,0,8][i])}</span><strong>${titles[i]}</strong></button>`).join('')+'</div><p></p><button class="pale" onclick="practice()">תרגול נוסף</button></section>')
 }
 function pickGame(i){
  if(i>=6)return panel('<div class="between"><button onclick="arcade()">המשחקים</button>'+titles[i]+'</div><p>'+rushTips[i-6]+'</p>'+themes.map((t,z)=>'<button class="wide pale" onclick="startRush('+i+','+z+')">'+t+'</button>').join(''))
@@ -1768,7 +1834,13 @@ class Highway{
 class Rafts{
  constructor(g){
  this.g=g;this.x=4.5;this.y=9;this.delay=0
- this.lanes=Array.from({length:10},(_,i)=>({vel:(i%2?1:-1)*(gameGear(7)==='current'?.75:1)*(1.05+Math.random()*.75+(i>5?.65:0)),offset:Math.random()*5,spacing:i>5?4.6:4.15,width:i>5?1.6:2.75-g.level*.14+(gameGear(7)==='logs'?.5:0)}))
+ const speed=gameGear(7)==='current'?.75:1
+ const extraWidth=gameGear(7)==='logs'?.5:0
+ this.lanes=Array.from({length:10},(_,i)=>({
+  vel:(i%2?1:-1)*speed*(1.05+Math.random()*.75),
+  offset:Math.random()*4.15,spacing:4.15,
+  width:(i>5?2.25:1.85)-g.level*.14+extraWidth
+ }))
  }
  key(k){
  if(this.delay>0)return
@@ -1781,10 +1853,10 @@ class Rafts{
  this.delay=Math.max(0,this.delay-dt)
  let y=this.y,l=this.lanes[y]
  if([0,1,5,9].includes(y))return
- if(y<5)this.x+=dt*l.vel
+ this.x+=dt*l.vel
  let dist=wrap(this.x-l.offset-this.g.time*l.vel,l.spacing)
  let aboard=dist>.03&&dist<l.width-.03
- if(this.x<.14||this.x>8.86||(y<5?!aboard:aboard))rushResult('crash')
+ if(this.x<.14||this.x>8.86||!aboard)rushResult('crash')
  }
  draw(c){
  let t=this.g.time
@@ -1800,17 +1872,13 @@ class Rafts{
  for(let j=0;j<16;j++)box(c,wrap(t*l.vel*42+j*141,570)-30,y+7+j*17%41,25,3,'#b1faff6e',2)
  for(let x=wrap(l.offset+t*l.vel,l.spacing)-l.spacing;x<9;x+=l.spacing){
  let a=x*60,w=l.width*60
- if(i<5){
- box(c,a,y+8,w,43,'#743529',14);box(c,a,y+5,w,35,'#e88f42',14)
- box(c,a+12,y+11,w-24,5,'#ffd28d',3)
- for(let j of [15,w-22])box(c,a+j,y+6,7,38,'#984223')
- }else{
  c.save();c.translate(a+w/2,y+27);c.scale(Math.sign(l.vel),1)
- poly(c,[[-46,-20],[15,-20],[48,0],[15,20],[-46,20]],'#fc4755')
- box(c,-25,-16,39,32,'white',9);box(c,-13,-11,22,22,'#183b66',6)
- for(let j of [-11,11])box(c,-67,j,19,4,'#fff9',2)
+ const half=w/2
+ for(let j of [-11,11])box(c,-half-21,j,19,4,'#fff9',2)
+ poly(c,[[-half,-20],[half-18,-20],[half,0],[half-18,20],[-half,20]],'#164d71')
+ poly(c,[[6-half,-15],[half-20,-15],[half-6,0],[half-20,15],[6-half,15]],'#ffd077')
+ for(let j of [-12,10])box(c,10-half,j,w-35,3,'#fff4c7',2)
  c.restore()
- }
  }
  }
  for(let i=0;i<3;i++)jewel(c,i*180+90,26,i)
@@ -1820,7 +1888,8 @@ class Rafts{
 }
 class GlowTrail{
  constructor(g){
- this.g=g;this.body=Array.from({length:3+(gameGear(8)==='tail'?0:g.correct)},(_,i)=>[wrap(7-i,15),7]);this.dir=1;this.queue=[];this.clock=-.6;this.walls=new Set()
+ this.g=g;this.body=Array.from({length:3+(gameGear(8)==='tail'?0:g.correct)},(_,i)=>[wrap(7-i,15),7]);this.dir=1;this.queue=[];this.clock=0;this.walls=new Set()
+ this.readyTicks=90 // One second at the fixed frame step, independent of difficulty.
  for(let x of [3,11])for(let y of [3,11]){
  for(let i=0;i<3;i++){
  this.walls.add((x+(x===3?i:-i))+','+y)
@@ -1928,32 +1997,37 @@ class CloudClimb{
 let rush=null
 const rushTips=[
  'מחליפים נתיבים בחצים או בהחלקה. קופצים מעל הפער הסגול באמצעות רווח או נגיעה. עקפו את המחסומים ועברו בשער המתאים לתרגום.',
- 'קופצים בחצים או בהחלקה. התחמקו מהסירות, נחתו על בולי העץ וקפצו מהגדה אל התרגום הנכון.',
+ 'קופצים בחצים או בהחלקה. קפצו מסירה לסירה בשני חלקי הנהר, היזהרו לא ליפול למים וקפצו מהגדה אל התרגום הנכון.',
  'מנווטים בחצים או בהחלקה אל הגביש המתאים. היזהרו מהזנב הגדל ומהקירות! הפתחים בצדדים מחוברים.',
- 'הארנב קופץ בעצמו. מחזיקים ימינה או שמאלה, בחצים או בצידי המסך. נוחתים על מדפי הקרח ובפסגה בוחרים תרגום. אפשר לעבור דרך הצדדים.'
+ 'הארנב קופץ בעצמו. מחזיקים ימינה או שמאלה, בחצים או בצידי המסך. נוחתים על מדפי הקרח ובפסגה בוחרים תרגום. אפשר לעבור דרך הצדדים.',
+ 'נוגעים במסך או לוחצים על רווח כדי לעוף. עברו בין הפרחים והגיעו לשער עם מספר התרגום הנכון. הדבורה מחכה ללחיצה הראשונה.',
+ 'קראו את המילה באנגלית ובחרו את התרגום הנכון באחת מארבע הפינות. לחצו על הפינה או על מקש 1 עד 4 כדי לבעוט.'
 ]
 const levels=['רגוע','מהיר','אלופים'],tones=['#ffbf35','#39e6ef','#ff82cf']
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v)),wrap=(v,n)=>(v%n+n)%n
 function rushCard(i){
+ if(i>=10)return sportsCard(i)
  return `<button onclick="pickGame(${i})"><span class="thumb" style="background-image:var(--rushArt);--pos:${pos(i-6)}"></span><strong>${titles[i]}</strong></button>`
 }
 function startRush(game,z){
  try{audioCtx??=new AudioContext();audioCtx.resume()}catch{}
  const mode=game-6,pool=specialPool||ids(3*z+2)
- render(`<div id="rush" style="--pos:${pos(mode)}"><div class="rbar"><button onclick="rushPause()" aria-label="הפסקה">Ⅱ</button><button id="rtarget" onclick="rushPause(true)"></button><span id="health"></span></div>
- <div id="legend"></div><canvas id="field" width="1080" height="1080"></canvas>
- <div id="pad" dir="ltr">${(mode===0?['←','⤒','→']:mode===3?['←','→']:['←','↑','↓','→']).map(d=>'<button data-key="'+d+'">'+d+'</button>').join('')}</div>
+ render(`<div id="rush" class="skill${mode}" style="--pos:${pos(mode%4)}"><div class="rbar"><button onclick="rushPause()" aria-label="הפסקה">Ⅱ</button><button id="rtarget" onclick="rushPause(true)"></button><span id="health"></span></div>
+ <div id="legend"></div>${mode===5?'<div id="pitch">':''}<canvas id="field" width="1080" height="1080"></canvas>${mode===5?'<div id="corners"></div></div>':''}
+ <div id="pad" dir="ltr">${(mode===5?[]:mode===4?['⤒']:mode===0?['←','⤒','→']:mode===3?['←','→']:['←','↑','↓','→']).map(d=>'<button data-key="'+d+'">'+d+'</button>').join('')}</div>
  <div id="rstatus"></div><div id="audioMsg"></div><div id="veil"></div></div>`)
  document.body.className='flying'
  const g=rush={game,mode,z,pool,mixed:mixStart,dailyId:specialPool?today():null,deck:adaptive(pool),level:player.pace?.[game]??1,hearts:gameGear(game)==='airbag'?4:3,score:0,chain:0,correct:0,held:{},paused:true,time:0,ctx:$('field').getContext('2d')}
  g.ctx.scale(2,2);loadHeroes()
+ if(mode===4)$('pad').firstChild.textContent='לעוף ↑'
+ if(mode===5){g.level=1;g.earned=0}
  rushQuestion()
  for(const b of $('pad').children){
  b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);rushKey(b.dataset.key)}
  b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>delete g.held[b.dataset.key]
  }
  let origin
- $('field').onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);origin=[e.clientX,e.clientY];if(mode===3)rushKey(e.clientX<innerWidth/2?'←':'→')}
+ $('field').onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);if(mode===4)return rushKey('⤒');if(mode===5)return;origin=[e.clientX,e.clientY];if(mode===3)rushKey(e.clientX<innerWidth/2?'←':'→')}
  $('field').onpointerup=e=>{
  if(!origin)return
  g.held={};let x=e.clientX-origin[0],y=e.clientY-origin[1];origin=null
@@ -1965,6 +2039,7 @@ function startRush(game,z){
 }
 function rushIntro(){
  let g=rush
+ if(g.mode===5)return rushDialog('<h2>⚽ '+titles[g.game]+'</h2><p>'+rushTips[g.mode]+'</p><p>שיא אישי: '+(player.rushBest?.[rushId()]||0)+'</p>','למגרש','rushStart()')
  rushDialog(`<h2>${titles[g.game]}</h2><p>${rushTips[g.mode]}</p><p class="quiet">לחיצה על המילה עוצרת את המשחק ומגלה את התרגום</p><div class="row">${levels.map((l,i)=>`<button class="${i===g.level?'chosen':'pale'}" onclick="rush.level=${i};rushIntro()">${l}</button>`).join('')}</div><p>שיא אישי: ${player.rushBest?.[rushId()]||0}</p>`,'יוצאים לדרך','rushStart()')
 }
 function rushId(){return [rush.game,rush.mixed?'mix':rush.dailyId?'daily':rush.z,rush.level].join('-')}
@@ -1986,14 +2061,15 @@ function rushResume(){
  g.raf=requestAnimationFrame(rushFrame)
 }
 function rushQuestion(){
- let g=rush;g.key=g.deck[0];g.help=false;g.opts=shuffle([g.key,...shuffle(g.pool.filter(k=>k!==g.key)).slice(0,2)])
+ let g=rush;g.key=g.deck[0];g.help=false;g.opts=g.mode>=4?sportsChoices(g):shuffle([g.key,...shuffle(g.pool.filter(k=>k!==g.key)).slice(0,2)])
  $('rtarget').textContent=data[g.key].en
- $('legend').innerHTML=g.opts.map((k,i)=>'<span style="--c:'+tones[i]+'"><b>'+(i+1)+'</b>'+data[k].he+'</span>').join('')
+ $('legend').innerHTML=g.mode===5?'':g.opts.map((k,i)=>'<span style="--c:'+tones[i]+'"><b>'+(i+1)+'</b>'+data[k].he+'</span>').join('')
  rushReset()
 }
 function rushReset(){
  let g=rush;g.wait=0;g.time=0;g.held={};g.speed=[.8,1,1.21][g.level]*(1+g.correct*.042)
- g.world=new [Highway,Rafts,GlowTrail,CloudClimb][g.mode](g)
+ g.world=new [Highway,Rafts,GlowTrail,CloudClimb,BeeFlight,Penalties][g.mode](g)
+ if(g.mode===5)return penaltyStatus(g)
  $('health').textContent='♥'.repeat(g.hearts)
  $('rstatus').textContent=levels[g.level]+' · '+g.correct+' מתוך '+g.pool.length+' · '+g.score+' נקודות'
 }
@@ -2003,11 +2079,20 @@ function rushResult(kind,n){
  if(crash){g.hearts--;g.chain=0;$('health').textContent='♥'.repeat(g.hearts)||'–'}
  else{
  noteWord(g.key,ok,'read',g.help)
- if(ok){g.deck.shift();g.correct++;g.chain++;g.score+=(100+g.chain*10)*(g.level+1);bank(5)}
+ if(ok){
+ g.deck.shift();g.correct++;g.chain++;g.score+=(100+g.chain*10)*(g.level+1)
+ const stars=g.mode===5&&!g.help&&gameGear(11)==='boots'?7:5
+ if(g.mode===5)g.earned+=stars
+ bank(stars)
+ }
  else{g.help=true;g.chain=0;save()}
  }
  g.wait=crash?.85:1.35;g.out=crash?'crash':ok?'win':'retry'
  g.message=crash?'עוד ניסיון!':data[g.key].en+' = '+data[g.key].he
+ if(g.mode===5){
+ g.message=(ok?'גול! ':'השוער עצר! ')+g.message
+ penaltyStatus(g)
+ }
  chime(ok?710:170)
  if(ok)glitter($('field'),'#ffe77b')
 }
@@ -2021,7 +2106,7 @@ function rushNext(){
  let id=rushId();player.rushBest??={}
  let best=player.rushBest[id]||0;player.rushBest[id]=Math.max(best,g.score)
  const gain=completeGame(g.game,g.z)
- panel('<h2>'+titles[g.game]+' · '+(g.score>best?'שיא חדש!':'סיימת!')+'</h2><p>'+g.score+' נקודות · ★ '+g.correct*5+'</p>'+gain+'<div class="row"><button onclick="arcade()">משחקים</button><button class="gold" onclick="startRush('+g.game+','+g.z+')">שוב</button></div>')
+ panel('<h2>'+titles[g.game]+' · '+(g.score>best?'שיא חדש!':'סיימת!')+'</h2><p>'+g.score+' נקודות · ★ '+(g.earned??g.correct*5)+'</p>'+gain+'<div class="row"><button onclick="arcade()">משחקים</button><button class="gold" onclick="startRush('+g.game+','+g.z+')">שוב</button></div>')
  return
  }
  if(g.out==='win'){
@@ -2033,13 +2118,14 @@ function rushNext(){
 }
 function rushKey(key){
  let g=rush;if(!g||g.paused||g.wait)return
+ if(g.mode===5)return g.world.key(key)
  g.held[key]=true;g.world.key(key)
 }
 const controls={ArrowLeft:'←',ArrowRight:'→',ArrowDown:'↓',ArrowUp:'↑',' ':'⤒',a:'←',d:'→',s:'↓',w:'↑'}
 addEventListener('keydown',e=>{
  if(!rush||rush.paused)return
  if(e.key==='Escape')return rushPause()
- let key=controls[e.key];if(!key)return
+ let key=rush.mode===5&&/^[1-4]$/.test(e.key)?e.key:controls[e.key];if(!key)return
  e.preventDefault();if(!e.repeat)rushKey(key)
 })
 addEventListener('keyup',e=>{if(rush)delete rush.held[controls[e.key]]})
@@ -2051,14 +2137,19 @@ function rushFrame(t){
  while(g.acc>=1/90&&rush===g&&!g.paused){
  g.acc-=1/90
  if(g.wait){g.wait-=1/90;if(g.wait<=0)rushNext()}
- else{const dt=g.speed/90;g.time+=dt;g.world.tick(dt)}
+ else if(g.world.readyTicks)g.world.readyTicks--
+ else{const dt=g.mode===5?1/90:g.speed/90;g.time+=dt;g.world.tick(dt)}
  }
  if(rush!==g||g.paused)return
  rushPaint();g.raf=requestAnimationFrame(rushFrame)
 }
 function rushPaint(){
  let g=rush,c=g.ctx;c.save();g.world.draw(c);c.restore()
- if(g.wait){box(c,30,231,480,76,g.out==='win'?'#057966f5':'#412563f5',23);txt(c,g.message,270,270,26)}
+ if(g.world.readyTicks){
+ box(c,173,5,194,52,'#70ffda',20)
+ txt(c,'מוכנים?',270,31,34,'#180c40')
+ }
+ if(g.wait){const y=g.mode===5?395:231;box(c,30,y,480,76,g.out==='win'?'#057966f5':'#412563f5',23);txt(c,g.message,270,y+38,26)}
 }
 function box(c,x,y,w,h,col,r=0){c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
 function dot(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
@@ -2081,6 +2172,212 @@ function hero(c,i,x,y,size){
  if(!heroes.naturalWidth)return dot(c,x,y,size*.35,'#fdbe36')
  const w=heroes.width/2,h=heroes.height/2
  c.drawImage(heroes,i%2*w,Math.floor(i/2)*h,w,h,x-size/2,y-size/2,size,size)
+}
+
+// Keep the selected vocabulary as the question pool, even when a short list needs distractors.
+function sportsChoices(g){
+ const choices=[g.key],count=g.mode===5?4:3
+ for(const k of [...shuffle(g.pool),...shuffle(keys)]){
+ if(choices.every(id=>data[id].he!==data[k].he&&data[id].en!==data[k].en))choices.push(k)
+ if(choices.length===count)break
+ }
+ return shuffle(choices)
+}
+function sportsCard(i){
+ const canvas=document.createElement('canvas')
+ canvas.width=canvas.height=540
+ const c=canvas.getContext('2d')
+ if(i===10){
+ meadow(c,0);flowers(c,420,240,190)
+ c.translate(205,248);c.scale(4.2,4.2);bee(c,0)
+ }else{
+ return '<button onclick="pickGame(11)"><span class="thumb cupCard"></span><strong>'+titles[i]+'</strong></button>'
+ }
+ return '<button onclick="pickGame('+i+')"><img alt="" class="thumb" src="'+canvas.toDataURL()+'"><strong>'+titles[i]+'</strong></button>'
+}
+function meadow(c,scroll){
+ skyFill(c,'#309deb','#fff7be')
+ dot(c,431,89,51,'#fff4a2')
+ for(let i=0;i<5;i++){
+ const x=wrap(i*189-scroll*.22,740)-100,y=62+i%3*76
+ for(let j=-1;j<=1;j++)dot(c,x+j*31,y+Math.abs(j)*11,31-Math.abs(j)*9,'#ffffffbb')
+ }
+ for(let i=0;i<8;i++)dot(c,wrap(i*156-scroll*.4,940)-200,570+i%3*25,122,'#76c9a6')
+ for(let i=0;i<12;i++)dot(c,wrap(i*82-scroll*.65,820)-140,555+i%2*12,74,'#329d82')
+}
+function flowers(c,x,y,gap){
+ for(const d of [-1,1]){
+ const cy=y+d*(gap/2+30)
+ box(c,x-17,d<0?0:cy,34,d<0?cy:540-cy,'#14736a',10)
+ box(c,x-9,d<0?0:cy,9,d<0?cy:540-cy,'#87dc5d',5)
+ for(let i=0;i<8;i++)dot(c,x+Math.cos(i*Math.PI/4)*21,cy+Math.sin(i*Math.PI/4)*21,11,'#f45a87')
+ dot(c,x,cy,17,'#ffdc55');dot(c,x-4,cy-5,6,'#fff2ae')
+ }
+}
+function bee(c,t){
+ c.save();c.rotate(-.6+Math.sin(t*27)*.42)
+ box(c,-11,-30,16,29,'#eaffff',8);c.restore()
+ dot(c,0,0,20,'#452546');dot(c,0,0,17,'#ffd33d')
+ box(c,-10,-16,6,32,'#542942',3)
+ dot(c,9,-4,6,'white');dot(c,11,-4,3,'#222342');dot(c,8,6,3,'#ff9463')
+}
+class BeeFlight{
+ constructor(g){
+ this.g=g;this.y=270;this.v=0;this.distance=0;this.flying=false
+ this.gap=210-g.level*16+(gameGear(10)==='bloom'?44:0)
+ this.gates=[440,760].map(x=>({x,y:195+Math.random()*150}))
+ }
+ key(k){
+ if(k!=='⤒'&&k!=='↑')return
+ this.flying=true;this.v=-280
+ }
+ tick(dt){
+ if(!this.flying)return
+ this.distance+=dt*175
+ this.v=Math.min(gameGear(10)==='feather'?185:340,this.v+920*dt)
+ this.y+=this.v*dt
+ if(this.y<16||this.y>524)return rushResult('crash')
+ for(const gate of this.gates){
+ if(Math.abs(gate.x-this.distance-110)<42&&Math.abs(this.y-gate.y)>this.gap/2-16)return rushResult('crash')
+ }
+ if(this.distance>=990)rushResult('answer',Math.floor(this.y/180))
+ }
+ draw(c){
+ meadow(c,this.distance)
+ for(const gate of this.gates)flowers(c,gate.x-this.distance,gate.y,this.gap)
+ const finish=1100-this.distance
+ if(finish<540)for(const y of [180,360])box(c,finish-50,y-2,100,4,'#ffffffcc',2)
+ for(let i=0;i<3;i++){
+ box(c,finish-24,180*i+3,48,174,tones[i]+'dc',16)
+ jewel(c,finish,90+180*i,i,25)
+ }
+ c.save();c.translate(110,this.y);c.rotate(this.v*.0012);bee(c,this.g.time);c.restore()
+ if(!this.flying){
+ box(c,146,368,248,58,'#102553e8',22)
+ txt(c,'לחצו כדי לעוף',270,397,28)
+ }
+ }
+}
+const cupArt={}
+function loadCupArt(){
+ for(const key of ['nightPitch','tigerKit']){
+ if(cupArt[key])continue
+ const img=cupArt[key]=new Image()
+ img.onload=()=>{if(rush?.mode===5)rushPaint()}
+ img.src=getComputedStyle(document.documentElement).getPropertyValue('--'+key).trim().slice(4,-1).replace(/["']/g,'')
+ }
+}
+function turfShadow(c,x,y,w,h){
+ c.save();c.translate(x,y);c.scale(w,h)
+ const shade=c.createRadialGradient(0,0,0,0,0,1)
+ shade.addColorStop(0,'#061530a8');shade.addColorStop(1,'#06153000')
+ dot(c,0,0,1,shade);c.restore()
+}
+function stadium(c,impact,x,y){
+ if(cupArt.nightPitch.naturalWidth)c.drawImage(cupArt.nightPitch,0,0,540,540)
+ else skyFill(c,'#123568','#4cc155')
+ // The mesh bows around the point of impact and springs back.
+ const pulse=impact>0?Math.sin(impact*19)*Math.exp(-impact*4):0
+ box(c,16,91,508,260,'#08194c99')
+ c.beginPath()
+ for(const vertical of [true,false]){
+ for(let line=0;line<=(vertical?24:12);line++){
+ for(let step=0;step<=(vertical?12:24);step++){
+ const a=18+21*(vertical?line:step),b=93+21*(vertical?step:line)
+ const d=pulse*Math.exp(-((a-x)**2+(b-y)**2)/9000)*.26
+ const u=a+(270-a)*d,v=b+(217-b)*d
+ if(step)c.lineTo(u,v);else c.moveTo(u,v)
+ }
+ }
+ }
+ c.strokeStyle='#d5efff69';c.lineWidth=1.6;c.stroke()
+ box(c,0,345,540,6,'#fff9')
+ for(const a of [12,514]){
+ const paint=c.createLinearGradient(a,0,a+14,0)
+ paint.addColorStop(0,'#91b8de');paint.addColorStop(.5,'white');paint.addColorStop(1,'#d4f3ff')
+ box(c,a,87,14,267,paint,5)
+ }
+ box(c,12,85,516,16,'#8ebae4',6);box(c,12,85,516,11,'#fff',5)
+}
+function tiger(c,dir,high,t,idle){
+ const kit=cupArt.tigerKit
+ if(!kit.naturalWidth)return
+ const d=Math.sin(Math.max(0,(t-.13)/.87)*Math.PI/2)
+ const x=270+dir*(high?91:67)*d
+ turfShadow(c,x,348,102-26*d,18)
+ c.save();c.translate(x,0)
+ if(t<.2){
+ const h=187+4*Math.sin(idle*4)-t*90
+ c.drawImage(kit,83,48,472,527,-h*.448,349-h,h*.896,h)
+ }else{
+ c.scale(dir,1)
+ if(high)c.drawImage(kit,50,633,567,609,-105,125+42*(1-d)-40*Math.sin(Math.PI*d),210,226)
+ else c.drawImage(kit,630,102,624,390,-125,203-31*Math.sin(Math.PI*d),250,156)
+ }
+ c.restore()
+}
+function cupBall(c,x,y,r,angle){
+ c.save();c.translate(x,y);c.rotate(angle)
+ if(cupArt.tigerKit.naturalWidth)c.drawImage(cupArt.tigerKit,721,716,433,434,-r,-r,r*2,r*2)
+ else dot(c,0,0,r,'white')
+ c.restore()
+}
+function cupParty(c,t){
+ for(let i=0;i<62;i++){
+ const x=270+(i%2?1:-1)*(240-(i*73%285)*t)
+ const y=300-(340+i*47%530)*t+440*t*t
+ c.save();c.translate(x,y);c.rotate(i+t*8)
+ box(c,-4,-8,8,16,['#ffdc33','#3cf6ee','#fff','#ff598c'][i%4],2)
+ c.restore()
+ }
+}
+function penaltyStatus(g){
+ $('health').textContent='⚽ '+g.correct
+ $('rstatus').textContent='שערים '+g.correct+' מתוך '+g.pool.length+' · ★ '+g.earned
+}
+class Penalties{
+ constructor(g){
+ loadCupArt();this.g=g;this.shot=null
+ const blocked=gameGear(11)==='coach'?shuffle([0,1,2,3].filter(i=>g.opts[i]!==g.key))[0]:-1
+ $('corners').classList.remove('shooting')
+ $('corners').innerHTML=g.opts.map((k,i)=>'<button dir="rtl" '+(i===blocked?'disabled':'')+'><small>'+(i+1)+'</small> '+esc(data[k].he)+'</button>').join('')
+ this.buttons=[...$('corners').children]
+ this.buttons.forEach((button,i)=>button.onclick=()=>this.key(String(i+1)))
+ }
+ key(k){
+ const i=Number(k)-1
+ if(this.g.paused||this.g.wait||this.shot||!this.buttons[i]||this.buttons[i].disabled)return
+ const ok=this.g.opts[i]===this.g.key
+ this.shot={i,ok,t:0,help:this.g.help}
+ $('corners').classList.add('shooting')
+ chime(260,.09)
+ }
+ tick(dt){
+ const s=this.shot
+ if(!s)return
+ s.t+=dt
+ if(s.t>=.72){
+ this.g.help=s.help
+ if(!s.ok)this.buttons.forEach((b,i)=>{if(this.g.opts[i]===this.g.key)b.classList.add('goalWord')})
+ rushResult('answer',s.i)
+ }
+ }
+ draw(c){
+ const s=this.shot,t=s?Math.min(1,s.t/.65):0
+ const side=s&&s.i%2===1?1:-1,high=s&&s.i<2
+ const targetY=high?148:280
+ const impact=s?.ok&&!lessMotion()?Math.max(0,s.t-.65+(this.g.wait?1.35-this.g.wait:0)):0
+ stadium(c,impact,270+side*164,targetY)
+ tiger(c,s?.ok?-side:side,high,t,this.g.time)
+ const pos=p=>[270+side*164*p,458+(targetY-458)*p-75*Math.sin(p*Math.PI)]
+ const [x,y]=pos(t)
+ turfShadow(c,x,495-150*t,57-30*t,14)
+ if(t>0&&t<1&&!lessMotion()){
+ for(let i=7;i>0;i--)dot(c,...pos(Math.max(0,t-i*.026)),23-i*2,'#ffe57470')
+ }
+ cupBall(c,x,y,48-26*t,side*t*8)
+ if(impact)cupParty(c,impact)
+ }
 }
 
 const worlds=[
@@ -2418,9 +2715,13 @@ const goods=[['🐲','דרקון',30],['🦁','אריה',45],['🦋','פרפר',
  ["🦸","גיבור על",135,"avatar"],
  ["👑","כתר המלוכה",200,"avatar"]]
 const hangarTabs={craft:'כלי טיס',course:'אתגרים',sky:'שמיים',style:'סגנון',crew:'צוות'}
-const gameBadges=['🏎️','🏴‍☠️','🍕','🐉','✈️','🐠','🛣️','🛶','🐍','🧊']
+const gameBadges=['🏎️','🏴‍☠️','🍕','🐉','✈️','🐠','🛣️','🛶','🐍','🧊','🐝','⚽']
 const gameGear=game=>player?.hangar?.['game'+game]
 const hangarItems=[
+ ['bloom','game10','פרחי ענק',75,'המרווח בין הפרחים גדל כדי שיהיה קל יותר לעבור.','🌻'],
+ ['feather','game10','כנפי משי',110,'הדבורה יורדת לאט יותר בין הלחיצות.','🪶'],
+ ['coach','game11','עצת המאמן',90,'המאמן פוסל פינה שגויה אחת לפני כל בעיטה.','📋'],
+ ['boots','game11','נעלי זהב',155,'גול בלי עזרה בניסיון הראשון שווה שבעה כוכבים במקום חמישה.','👟'],
  ['brakes','game0','בלמי זמן',65,'עוד שנייה לבחירת הנתיב עם התרגום הנכון.','⏱️'],
  ['rims','game0','גלגלי זהב',145,'ארבעה כוכבים במקום שניים על כל מעבר בטוח במחסום.','🛞'],
  ['lens','game1','זכוכית מגדלת',45,'קלפים שלא התאימו נשארים גלויים לשתי שניות.','🔎'],
@@ -2433,8 +2734,8 @@ const hangarItems=[
  ['net','game5','רשת בזק',135,'הרשת מגיעה לדגים בחצי מהזמן.','⚡'],
  ['steer','game6','הגה ספורט',85,'עוברים בין נתיבים מהר יותר.','🏎️'],
  ['airbag','game6','כרית אוויר',160,'מתחילים את המשחק עם ארבעה לבבות במקום שלושה.','❤️'],
- ['logs','game7','רפסודה רחבה',95,'הרפסודות בנהר רחבות יותר בחצי משבצת.','🪵'],
- ['current','game7','עוגן קסום',125,'הזרם והמכשולים נעים לאט יותר ב־25%.','⚓'],
+ ['logs','game7','סירה רחבה',95,'הסירות בשני חלקי הנהר רחבות יותר בחצי משבצת.','🛶'],
+ ['current','game7','עוגן קסום',125,'הזרם והסירות נעים לאט יותר ב־25%.','⚓'],
  ['snail','game8','שעון חילזון',75,'הזנב נע לאט יותר ב־25%.','🐌'],
  ['tail','game8','זנב קצר',155,'הזנב חוזר לאורך ההתחלתי בתחילת כל סיבוב.','🦎'],
  ['ledge','game9','מדפי קרח',90,'משטחי הקפיצה רחבים יותר.','❄️'],
@@ -2525,7 +2826,7 @@ function shop(tab='game0',message=''){
  <h3>${gear.join(' · ')||'פיפ בשמי הפארק'}</h3><button class="gold" onclick="takeoff()">לטיסה ◀</button></div></div>`}
  <div class="departments" ${flightTab?'':'style="grid-template-columns:1fr 1fr"'}>${Object.entries(hangarTabs).filter(([key])=>flightTab||['style','crew'].includes(key)).map(([key,label])=>`<button aria-pressed="${(style?'style':tab)===key}" onclick="shop('${key}')">${label}</button>`).join('')}</div>
  ${style?`<div class="departments" style="grid-template-columns:1fr 1fr"><button aria-pressed="${tab==='style'}" onclick="shop('style')">דמויות</button><button aria-pressed="${tab==='trail'}" onclick="shop('trail')">שובלים</button></div>`:''}
- <div role="status">${message||(tab==='crew'?'בוחרים חבר צוות אחד לכל עשרת המשחקים':'בחרו פריט לתצוגה מקדימה · כל קנייה נשארת באוסף')}</div>
+ <div role="status">${message||(tab==='crew'?'בוחרים חבר צוות אחד לכל המשחקים':'בחרו פריט לתצוגה מקדימה · כל קנייה נשארת באוסף')}</div>
  <div class="stock">${items.map(it=>{
  const owned=hasItem(it),active=wearing(it)
  return `<button class="stockItem" data-item="${it.id}" onclick="inspectItem(${hangarItems.indexOf(it)},'${tab}')">
@@ -2668,7 +2969,7 @@ function validateProfile(payload){
  const list=(a,f=id)=>Array.isArray(a)&&a.every(f)
  const zone=n=>num(n)&&n<6
  const mission=n=>num(n)&&n<18
- const game=n=>num(n)&&n<10
+ const game=n=>num(n)&&n<titles.length
  check(payload?.format==='SkyPost.player'&&payload.version===1)
  const p=payload.profile
  check(obj(p)&&p.v===1&&typeof p.name==='string'&&p.name.trim()&&p.name.length<=12)
@@ -2699,7 +3000,7 @@ function validateProfile(payload){
  if('unlocks' in p)check(list(p.unlocks,k=>typeof k==='string'&&!!hangarItem(k)))
  if('hangar' in p){
  check(obj(p.hangar))
- for(const [slot,id] of Object.entries(p.hangar))check((['craft','sky','course','crew'].includes(slot)||/^game[0-35-9]$/.test(slot))&&p.unlocks?.includes(id)&&hangarItem(id)?.slot===slot)
+ for(const [slot,id] of Object.entries(p.hangar))check((['craft','sky','course','crew'].includes(slot)||/^game(?:[0-35-9]|10|11)$/.test(slot))&&p.unlocks?.includes(id)&&hangarItem(id)?.slot===slot)
  }
  if(p.pace)check(Object.values(p.pace).every(v=>num(v)&&v<3))
  if('learning' in p){
@@ -2769,4 +3070,4 @@ async function loadSave(input){
 }
 prepareOffline()
 
-if(profiles().length)players();else home()</script></html>
+welcome()</script></html>

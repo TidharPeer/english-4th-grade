@@ -23,9 +23,13 @@ const goods=[['🐲','דרקון',30],['🦁','אריה',45],['🦋','פרפר',
  ["🦸","גיבור על",135,"avatar"],
  ["👑","כתר המלוכה",200,"avatar"]]
 const hangarTabs={craft:'כלי טיס',course:'אתגרים',sky:'שמיים',style:'סגנון',crew:'צוות'}
-const gameBadges=['🏎️','🏴‍☠️','🍕','🐉','✈️','🐠','🛣️','🛶','🐍','🧊']
+const gameBadges=['🏎️','🏴‍☠️','🍕','🐉','✈️','🐠','🛣️','🛶','🐍','🧊','🐝','⚽']
 const gameGear=game=>player?.hangar?.['game'+game]
 const hangarItems=[
+ ['bloom','game10','פרחי ענק',75,'המרווח בין הפרחים גדל כדי שיהיה קל יותר לעבור.','🌻'],
+ ['feather','game10','כנפי משי',110,'הדבורה יורדת לאט יותר בין הלחיצות.','🪶'],
+ ['coach','game11','עצת המאמן',90,'המאמן פוסל פינה שגויה אחת לפני כל בעיטה.','📋'],
+ ['boots','game11','נעלי זהב',155,'גול בלי עזרה בניסיון הראשון שווה שבעה כוכבים במקום חמישה.','👟'],
  ['brakes','game0','בלמי זמן',65,'עוד שנייה לבחירת הנתיב עם התרגום הנכון.','⏱️'],
  ['rims','game0','גלגלי זהב',145,'ארבעה כוכבים במקום שניים על כל מעבר בטוח במחסום.','🛞'],
  ['lens','game1','זכוכית מגדלת',45,'קלפים שלא התאימו נשארים גלויים לשתי שניות.','🔎'],
@@ -38,8 +42,8 @@ const hangarItems=[
  ['net','game5','רשת בזק',135,'הרשת מגיעה לדגים בחצי מהזמן.','⚡'],
  ['steer','game6','הגה ספורט',85,'עוברים בין נתיבים מהר יותר.','🏎️'],
  ['airbag','game6','כרית אוויר',160,'מתחילים את המשחק עם ארבעה לבבות במקום שלושה.','❤️'],
- ['logs','game7','רפסודה רחבה',95,'הרפסודות בנהר רחבות יותר בחצי משבצת.','🪵'],
- ['current','game7','עוגן קסום',125,'הזרם והמכשולים נעים לאט יותר ב־25%.','⚓'],
+ ['logs','game7','סירה רחבה',95,'הסירות בשני חלקי הנהר רחבות יותר בחצי משבצת.','🛶'],
+ ['current','game7','עוגן קסום',125,'הזרם והסירות נעים לאט יותר ב־25%.','⚓'],
  ['snail','game8','שעון חילזון',75,'הזנב נע לאט יותר ב־25%.','🐌'],
  ['tail','game8','זנב קצר',155,'הזנב חוזר לאורך ההתחלתי בתחילת כל סיבוב.','🦎'],
  ['ledge','game9','מדפי קרח',90,'משטחי הקפיצה רחבים יותר.','❄️'],
@@ -130,7 +134,7 @@ function shop(tab='game0',message=''){
  <h3>${gear.join(' · ')||'פיפ בשמי הפארק'}</h3><button class="gold" onclick="takeoff()">לטיסה ◀</button></div></div>`}
  <div class="departments" ${flightTab?'':'style="grid-template-columns:1fr 1fr"'}>${Object.entries(hangarTabs).filter(([key])=>flightTab||['style','crew'].includes(key)).map(([key,label])=>`<button aria-pressed="${(style?'style':tab)===key}" onclick="shop('${key}')">${label}</button>`).join('')}</div>
  ${style?`<div class="departments" style="grid-template-columns:1fr 1fr"><button aria-pressed="${tab==='style'}" onclick="shop('style')">דמויות</button><button aria-pressed="${tab==='trail'}" onclick="shop('trail')">שובלים</button></div>`:''}
- <div role="status">${message||(tab==='crew'?'בוחרים חבר צוות אחד לכל עשרת המשחקים':'בחרו פריט לתצוגה מקדימה · כל קנייה נשארת באוסף')}</div>
+ <div role="status">${message||(tab==='crew'?'בוחרים חבר צוות אחד לכל המשחקים':'בחרו פריט לתצוגה מקדימה · כל קנייה נשארת באוסף')}</div>
  <div class="stock">${items.map(it=>{
  const owned=hasItem(it),active=wearing(it)
  return `<button class="stockItem" data-item="${it.id}" onclick="inspectItem(${hangarItems.indexOf(it)},'${tab}')">

@@ -70,7 +70,13 @@ class Highway{
 class Rafts{
  constructor(g){
  this.g=g;this.x=4.5;this.y=9;this.delay=0
- this.lanes=Array.from({length:10},(_,i)=>({vel:(i%2?1:-1)*(gameGear(7)==='current'?.75:1)*(1.05+Math.random()*.75+(i>5?.65:0)),offset:Math.random()*5,spacing:i>5?4.6:4.15,width:i>5?1.6:2.75-g.level*.14+(gameGear(7)==='logs'?.5:0)}))
+ const speed=gameGear(7)==='current'?.75:1
+ const extraWidth=gameGear(7)==='logs'?.5:0
+ this.lanes=Array.from({length:10},(_,i)=>({
+  vel:(i%2?1:-1)*speed*(1.05+Math.random()*.75),
+  offset:Math.random()*4.15,spacing:4.15,
+  width:(i>5?2.25:1.85)-g.level*.14+extraWidth
+ }))
  }
  key(k){
  if(this.delay>0)return
@@ -83,10 +89,10 @@ class Rafts{
  this.delay=Math.max(0,this.delay-dt)
  let y=this.y,l=this.lanes[y]
  if([0,1,5,9].includes(y))return
- if(y<5)this.x+=dt*l.vel
+ this.x+=dt*l.vel
  let dist=wrap(this.x-l.offset-this.g.time*l.vel,l.spacing)
  let aboard=dist>.03&&dist<l.width-.03
- if(this.x<.14||this.x>8.86||(y<5?!aboard:aboard))rushResult('crash')
+ if(this.x<.14||this.x>8.86||!aboard)rushResult('crash')
  }
  draw(c){
  let t=this.g.time
@@ -102,17 +108,13 @@ class Rafts{
  for(let j=0;j<16;j++)box(c,wrap(t*l.vel*42+j*141,570)-30,y+7+j*17%41,25,3,'#b1faff6e',2)
  for(let x=wrap(l.offset+t*l.vel,l.spacing)-l.spacing;x<9;x+=l.spacing){
  let a=x*60,w=l.width*60
- if(i<5){
- box(c,a,y+8,w,43,'#743529',14);box(c,a,y+5,w,35,'#e88f42',14)
- box(c,a+12,y+11,w-24,5,'#ffd28d',3)
- for(let j of [15,w-22])box(c,a+j,y+6,7,38,'#984223')
- }else{
  c.save();c.translate(a+w/2,y+27);c.scale(Math.sign(l.vel),1)
- poly(c,[[-46,-20],[15,-20],[48,0],[15,20],[-46,20]],'#fc4755')
- box(c,-25,-16,39,32,'white',9);box(c,-13,-11,22,22,'#183b66',6)
- for(let j of [-11,11])box(c,-67,j,19,4,'#fff9',2)
+ const half=w/2
+ for(let j of [-11,11])box(c,-half-21,j,19,4,'#fff9',2)
+ poly(c,[[-half,-20],[half-18,-20],[half,0],[half-18,20],[-half,20]],'#164d71')
+ poly(c,[[6-half,-15],[half-20,-15],[half-6,0],[half-20,15],[6-half,15]],'#ffd077')
+ for(let j of [-12,10])box(c,10-half,j,w-35,3,'#fff4c7',2)
  c.restore()
- }
  }
  }
  for(let i=0;i<3;i++)jewel(c,i*180+90,26,i)
@@ -122,7 +124,8 @@ class Rafts{
 }
 class GlowTrail{
  constructor(g){
- this.g=g;this.body=Array.from({length:3+(gameGear(8)==='tail'?0:g.correct)},(_,i)=>[wrap(7-i,15),7]);this.dir=1;this.queue=[];this.clock=-.6;this.walls=new Set()
+ this.g=g;this.body=Array.from({length:3+(gameGear(8)==='tail'?0:g.correct)},(_,i)=>[wrap(7-i,15),7]);this.dir=1;this.queue=[];this.clock=0;this.walls=new Set()
+ this.readyTicks=90 // One second at the fixed frame step, independent of difficulty.
  for(let x of [3,11])for(let y of [3,11]){
  for(let i=0;i<3;i++){
  this.walls.add((x+(x===3?i:-i))+','+y)
@@ -230,32 +233,37 @@ class CloudClimb{
 let rush=null
 const rushTips=[
  'מחליפים נתיבים בחצים או בהחלקה. קופצים מעל הפער הסגול באמצעות רווח או נגיעה. עקפו את המחסומים ועברו בשער המתאים לתרגום.',
- 'קופצים בחצים או בהחלקה. התחמקו מהסירות, נחתו על בולי העץ וקפצו מהגדה אל התרגום הנכון.',
+ 'קופצים בחצים או בהחלקה. קפצו מסירה לסירה בשני חלקי הנהר, היזהרו לא ליפול למים וקפצו מהגדה אל התרגום הנכון.',
  'מנווטים בחצים או בהחלקה אל הגביש המתאים. היזהרו מהזנב הגדל ומהקירות! הפתחים בצדדים מחוברים.',
- 'הארנב קופץ בעצמו. מחזיקים ימינה או שמאלה, בחצים או בצידי המסך. נוחתים על מדפי הקרח ובפסגה בוחרים תרגום. אפשר לעבור דרך הצדדים.'
+ 'הארנב קופץ בעצמו. מחזיקים ימינה או שמאלה, בחצים או בצידי המסך. נוחתים על מדפי הקרח ובפסגה בוחרים תרגום. אפשר לעבור דרך הצדדים.',
+ 'נוגעים במסך או לוחצים על רווח כדי לעוף. עברו בין הפרחים והגיעו לשער עם מספר התרגום הנכון. הדבורה מחכה ללחיצה הראשונה.',
+ 'קראו את המילה באנגלית ובחרו את התרגום הנכון באחת מארבע הפינות. לחצו על הפינה או על מקש 1 עד 4 כדי לבעוט.'
 ]
 const levels=['רגוע','מהיר','אלופים'],tones=['#ffbf35','#39e6ef','#ff82cf']
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v)),wrap=(v,n)=>(v%n+n)%n
 function rushCard(i){
+ if(i>=10)return sportsCard(i)
  return `<button onclick="pickGame(${i})"><span class="thumb" style="background-image:var(--rushArt);--pos:${pos(i-6)}"></span><strong>${titles[i]}</strong></button>`
 }
 function startRush(game,z){
  try{audioCtx??=new AudioContext();audioCtx.resume()}catch{}
  const mode=game-6,pool=specialPool||ids(3*z+2)
- render(`<div id="rush" style="--pos:${pos(mode)}"><div class="rbar"><button onclick="rushPause()" aria-label="הפסקה">Ⅱ</button><button id="rtarget" onclick="rushPause(true)"></button><span id="health"></span></div>
- <div id="legend"></div><canvas id="field" width="1080" height="1080"></canvas>
- <div id="pad" dir="ltr">${(mode===0?['←','⤒','→']:mode===3?['←','→']:['←','↑','↓','→']).map(d=>'<button data-key="'+d+'">'+d+'</button>').join('')}</div>
+ render(`<div id="rush" class="skill${mode}" style="--pos:${pos(mode%4)}"><div class="rbar"><button onclick="rushPause()" aria-label="הפסקה">Ⅱ</button><button id="rtarget" onclick="rushPause(true)"></button><span id="health"></span></div>
+ <div id="legend"></div>${mode===5?'<div id="pitch">':''}<canvas id="field" width="1080" height="1080"></canvas>${mode===5?'<div id="corners"></div></div>':''}
+ <div id="pad" dir="ltr">${(mode===5?[]:mode===4?['⤒']:mode===0?['←','⤒','→']:mode===3?['←','→']:['←','↑','↓','→']).map(d=>'<button data-key="'+d+'">'+d+'</button>').join('')}</div>
  <div id="rstatus"></div><div id="audioMsg"></div><div id="veil"></div></div>`)
  document.body.className='flying'
  const g=rush={game,mode,z,pool,mixed:mixStart,dailyId:specialPool?today():null,deck:adaptive(pool),level:player.pace?.[game]??1,hearts:gameGear(game)==='airbag'?4:3,score:0,chain:0,correct:0,held:{},paused:true,time:0,ctx:$('field').getContext('2d')}
  g.ctx.scale(2,2);loadHeroes()
+ if(mode===4)$('pad').firstChild.textContent='לעוף ↑'
+ if(mode===5){g.level=1;g.earned=0}
  rushQuestion()
  for(const b of $('pad').children){
  b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);rushKey(b.dataset.key)}
  b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>delete g.held[b.dataset.key]
  }
  let origin
- $('field').onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);origin=[e.clientX,e.clientY];if(mode===3)rushKey(e.clientX<innerWidth/2?'←':'→')}
+ $('field').onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);if(mode===4)return rushKey('⤒');if(mode===5)return;origin=[e.clientX,e.clientY];if(mode===3)rushKey(e.clientX<innerWidth/2?'←':'→')}
  $('field').onpointerup=e=>{
  if(!origin)return
  g.held={};let x=e.clientX-origin[0],y=e.clientY-origin[1];origin=null
@@ -267,6 +275,7 @@ function startRush(game,z){
 }
 function rushIntro(){
  let g=rush
+ if(g.mode===5)return rushDialog('<h2>⚽ '+titles[g.game]+'</h2><p>'+rushTips[g.mode]+'</p><p>שיא אישי: '+(player.rushBest?.[rushId()]||0)+'</p>','למגרש','rushStart()')
  rushDialog(`<h2>${titles[g.game]}</h2><p>${rushTips[g.mode]}</p><p class="quiet">לחיצה על המילה עוצרת את המשחק ומגלה את התרגום</p><div class="row">${levels.map((l,i)=>`<button class="${i===g.level?'chosen':'pale'}" onclick="rush.level=${i};rushIntro()">${l}</button>`).join('')}</div><p>שיא אישי: ${player.rushBest?.[rushId()]||0}</p>`,'יוצאים לדרך','rushStart()')
 }
 function rushId(){return [rush.game,rush.mixed?'mix':rush.dailyId?'daily':rush.z,rush.level].join('-')}
@@ -288,14 +297,15 @@ function rushResume(){
  g.raf=requestAnimationFrame(rushFrame)
 }
 function rushQuestion(){
- let g=rush;g.key=g.deck[0];g.help=false;g.opts=shuffle([g.key,...shuffle(g.pool.filter(k=>k!==g.key)).slice(0,2)])
+ let g=rush;g.key=g.deck[0];g.help=false;g.opts=g.mode>=4?sportsChoices(g):shuffle([g.key,...shuffle(g.pool.filter(k=>k!==g.key)).slice(0,2)])
  $('rtarget').textContent=data[g.key].en
- $('legend').innerHTML=g.opts.map((k,i)=>'<span style="--c:'+tones[i]+'"><b>'+(i+1)+'</b>'+data[k].he+'</span>').join('')
+ $('legend').innerHTML=g.mode===5?'':g.opts.map((k,i)=>'<span style="--c:'+tones[i]+'"><b>'+(i+1)+'</b>'+data[k].he+'</span>').join('')
  rushReset()
 }
 function rushReset(){
  let g=rush;g.wait=0;g.time=0;g.held={};g.speed=[.8,1,1.21][g.level]*(1+g.correct*.042)
- g.world=new [Highway,Rafts,GlowTrail,CloudClimb][g.mode](g)
+ g.world=new [Highway,Rafts,GlowTrail,CloudClimb,BeeFlight,Penalties][g.mode](g)
+ if(g.mode===5)return penaltyStatus(g)
  $('health').textContent='♥'.repeat(g.hearts)
  $('rstatus').textContent=levels[g.level]+' · '+g.correct+' מתוך '+g.pool.length+' · '+g.score+' נקודות'
 }
@@ -305,11 +315,20 @@ function rushResult(kind,n){
  if(crash){g.hearts--;g.chain=0;$('health').textContent='♥'.repeat(g.hearts)||'–'}
  else{
  noteWord(g.key,ok,'read',g.help)
- if(ok){g.deck.shift();g.correct++;g.chain++;g.score+=(100+g.chain*10)*(g.level+1);bank(5)}
+ if(ok){
+ g.deck.shift();g.correct++;g.chain++;g.score+=(100+g.chain*10)*(g.level+1)
+ const stars=g.mode===5&&!g.help&&gameGear(11)==='boots'?7:5
+ if(g.mode===5)g.earned+=stars
+ bank(stars)
+ }
  else{g.help=true;g.chain=0;save()}
  }
  g.wait=crash?.85:1.35;g.out=crash?'crash':ok?'win':'retry'
  g.message=crash?'עוד ניסיון!':data[g.key].en+' = '+data[g.key].he
+ if(g.mode===5){
+ g.message=(ok?'גול! ':'השוער עצר! ')+g.message
+ penaltyStatus(g)
+ }
  chime(ok?710:170)
  if(ok)glitter($('field'),'#ffe77b')
 }
@@ -323,7 +342,7 @@ function rushNext(){
  let id=rushId();player.rushBest??={}
  let best=player.rushBest[id]||0;player.rushBest[id]=Math.max(best,g.score)
  const gain=completeGame(g.game,g.z)
- panel('<h2>'+titles[g.game]+' · '+(g.score>best?'שיא חדש!':'סיימת!')+'</h2><p>'+g.score+' נקודות · ★ '+g.correct*5+'</p>'+gain+'<div class="row"><button onclick="arcade()">משחקים</button><button class="gold" onclick="startRush('+g.game+','+g.z+')">שוב</button></div>')
+ panel('<h2>'+titles[g.game]+' · '+(g.score>best?'שיא חדש!':'סיימת!')+'</h2><p>'+g.score+' נקודות · ★ '+(g.earned??g.correct*5)+'</p>'+gain+'<div class="row"><button onclick="arcade()">משחקים</button><button class="gold" onclick="startRush('+g.game+','+g.z+')">שוב</button></div>')
  return
  }
  if(g.out==='win'){
@@ -335,13 +354,14 @@ function rushNext(){
 }
 function rushKey(key){
  let g=rush;if(!g||g.paused||g.wait)return
+ if(g.mode===5)return g.world.key(key)
  g.held[key]=true;g.world.key(key)
 }
 const controls={ArrowLeft:'←',ArrowRight:'→',ArrowDown:'↓',ArrowUp:'↑',' ':'⤒',a:'←',d:'→',s:'↓',w:'↑'}
 addEventListener('keydown',e=>{
  if(!rush||rush.paused)return
  if(e.key==='Escape')return rushPause()
- let key=controls[e.key];if(!key)return
+ let key=rush.mode===5&&/^[1-4]$/.test(e.key)?e.key:controls[e.key];if(!key)return
  e.preventDefault();if(!e.repeat)rushKey(key)
 })
 addEventListener('keyup',e=>{if(rush)delete rush.held[controls[e.key]]})
@@ -353,14 +373,19 @@ function rushFrame(t){
  while(g.acc>=1/90&&rush===g&&!g.paused){
  g.acc-=1/90
  if(g.wait){g.wait-=1/90;if(g.wait<=0)rushNext()}
- else{const dt=g.speed/90;g.time+=dt;g.world.tick(dt)}
+ else if(g.world.readyTicks)g.world.readyTicks--
+ else{const dt=g.mode===5?1/90:g.speed/90;g.time+=dt;g.world.tick(dt)}
  }
  if(rush!==g||g.paused)return
  rushPaint();g.raf=requestAnimationFrame(rushFrame)
 }
 function rushPaint(){
  let g=rush,c=g.ctx;c.save();g.world.draw(c);c.restore()
- if(g.wait){box(c,30,231,480,76,g.out==='win'?'#057966f5':'#412563f5',23);txt(c,g.message,270,270,26)}
+ if(g.world.readyTicks){
+ box(c,173,5,194,52,'#70ffda',20)
+ txt(c,'מוכנים?',270,31,34,'#180c40')
+ }
+ if(g.wait){const y=g.mode===5?395:231;box(c,30,y,480,76,g.out==='win'?'#057966f5':'#412563f5',23);txt(c,g.message,270,y+38,26)}
 }
 function box(c,x,y,w,h,col,r=0){c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
 function dot(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()}

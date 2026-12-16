@@ -1,12 +1,12 @@
 let arc=null
-const titles=['מרוץ טורבו','אי המטמון','מטבח משוגע','קסם הדרקון','מסלולי טיסה','לגונת המילים','כביש העננים','נהר הפלא','זנב ניאון','מגדל הקרח']
+const titles=['מרוץ טורבו','אי המטמון','מטבח משוגע','קסם הדרקון','מסלולי טיסה','לגונת המילים','כביש העננים','נהר הפלא','זנב ניאון','מגדל הקרח','דבורת הרוח','בעיטות עונשין']
 const tips=['עוברים נתיב בחצים או בלחיצה על הכביש. מתחמקים מהמחסומים ואוספים את התרגום הנכון.','הופכים שני קלפים בכל תור. מצאו זוגות באנגלית ובעברית כדי לפתוח את תיבת האוצר.','זוכרים את ההזמנה משמאל לימין. גוררים תוספות אל הפיצה או לוחצים עליהן לפי התרגומים ומגישים לפני שהפיצה מתקררת לקבלת בונוס.','כשהאור הזהוב מגיע לתרגום הנכון לוחצים על כפתור הקסם או על רווח. כל הצלחה מחזקת את הדרקון.']
 const pos=i=>['0% 0%','100% 0%','0% 100%','100% 100%'][i]
 const shopBtn='<button onclick="shop()">🛍️ חנות</button>'
 function arcade(){
  if(!player){pendingGame='arcade';return players()}
  pendingGame=null
- render('<section class="panel" id="arcade"><div class="between">'+back+shopBtn+'<strong>★ '+(player.stars||0)+'</strong></div><button onclick="selectWorld()">עולמות · יחידה '+unit+'</button><h2>אתגרי מיומנות</h2><div class="rushGrid">'+[6,7,8,9].map(rushCard).join('')+'</div><h2>משחקי הפארק</h2><div class="arcgrid">'+[4,5,0,1,2,3].map(i=>`<button onclick="pickGame(${i})"><span class="thumb ${i===4?'sky':i===5?'ocean':''}" style="--pos:${pos(i)}">${i===4?'<span class="coverPip"></span>':i===2?plate(0):art([0,5,0,12,0,8][i])}</span><strong>${titles[i]}</strong></button>`).join('')+'</div><p></p><button class="pale" onclick="practice()">תרגול נוסף</button></section>')
+ render('<section class="panel" id="arcade"><div class="between">'+back+shopBtn+'<strong>★ '+(player.stars||0)+'</strong></div><button onclick="selectWorld()">עולמות · יחידה '+unit+'</button><h2>אתגרי מיומנות</h2><div class="rushGrid">'+[6,7,8,9,10,11].map(rushCard).join('')+'</div><h2>משחקי הפארק</h2><div class="arcgrid">'+[4,5,0,1,2,3].map(i=>`<button onclick="pickGame(${i})"><span class="thumb ${i===4?'sky':i===5?'ocean':''}" style="--pos:${pos(i)}">${i===4?'<span class="coverPip"></span>':i===2?plate(0):art([0,5,0,12,0,8][i])}</span><strong>${titles[i]}</strong></button>`).join('')+'</div><p></p><button class="pale" onclick="practice()">תרגול נוסף</button></section>')
 }
 function pickGame(i){
  if(i>=6)return panel('<div class="between"><button onclick="arcade()">המשחקים</button>'+titles[i]+'</div><p>'+rushTips[i-6]+'</p>'+themes.map((t,z)=>'<button class="wide pale" onclick="startRush('+i+','+z+')">'+t+'</button>').join(''))
